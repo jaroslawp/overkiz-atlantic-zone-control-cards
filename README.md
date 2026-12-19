@@ -40,6 +40,8 @@ controls have nothing to talk to.
 
 ## Install
 
+[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jaroslawp&repository=overkiz-atlantic-zone-control-cards&category=plugin)
+
 With HACS: add this repository as a custom repository of type "Dashboard" and download it; HACS puts the file in
 `/config/www/community/overkiz-atlantic-zone-control-cards/` and adds the resource. (HACS only works with public
 repositories.)
