@@ -36,7 +36,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "44";
+const ZT_VERSION = "46";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -52,6 +52,7 @@ const ZT_ENTITIES = {
   cooling_on: ["switch", "core:CoolingOnOffState"],
   derogation: ["switch", "core:DerogationOnOffState"],
 };
+const ZT_DRYING_COLOR = "var(--overkiz-atlantic-zone-control-drying-color, var(--state-climate-dry-color, #efbd07))";
 const ZT_KIND_WORDS = { comfort: "Comfort", eco: "Eco", override: "Manual", holiday: "Holiday" };
 // a theme can set these for the cards only: --overkiz-atlantic-zone-control-<name>-color
 const ZT_COLORS = {
@@ -69,6 +70,7 @@ const ZT_ICONS = {
   history: "M9 17H7V10H9V17M13 17H11V7H13V17M17 17H15V13H17V17M19 19H5V5H19V19.1M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3Z",
   zc: "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", // thermostat, as in the Zone Control card's title
   // thermostat-auto, fire, snowflake, power: the icons Home Assistant uses for these modes
+  drying: "M12,3.25C12,3.25 6,10 6,14C6,17.32 8.69,20 12,20A6,6 0 0,0 18,14C18,10 12,3.25 12,3.25M14.47,9.97L15.53,11.03L9.53,17.03L8.47,15.97M9.75,10A1.25,1.25 0 0,1 11,11.25A1.25,1.25 0 0,1 9.75,12.5A1.25,1.25 0 0,1 8.5,11.25A1.25,1.25 0 0,1 9.75,10M14.25,14.5A1.25,1.25 0 0,1 15.5,15.75A1.25,1.25 0 0,1 14.25,17A1.25,1.25 0 0,1 13,15.75A1.25,1.25 0 0,1 14.25,14.5Z", // water-percent
   auto: "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22C12.4 22 12.7 22 13.1 21.9L15.4 15.3L14.8 14.7C15.5 14 16 13 16 11.9C16 11.2 15.8 10.5 15.4 9.9L17.6 7.7C18.5 9 19 10.4 19 12H20C20.3 12 20.6 12.1 20.8 12.2C20.8 12.2 20.9 12.2 20.9 12.3C21.3 12.5 21.7 12.9 21.9 13.4C22 12.9 22 12.5 22 12C22 6.5 17.5 2 12 2M14 8.6C13.4 8.2 12.7 8 12 8C9.8 8 8 9.8 8 12C8 13.1 8.4 14.1 9.2 14.8L7.1 16.9C5.8 15.7 5 13.9 5 12C5 8.1 8.1 5 12 5C13.6 5 15 5.5 16.2 6.4L14 8.6M20 14H18L14.8 23H16.7L17.4 21H20.6L21.3 23H23.2L20 14M17.8 19.7L19 16L20.2 19.7H17.8Z",
   heating: "M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2M14.5 17.5C14.22 17.74 13.76 18 13.4 18.1C12.28 18.5 11.16 17.94 10.5 17.28C11.69 17 12.4 16.12 12.61 15.23C12.78 14.43 12.46 13.77 12.33 13C12.21 12.26 12.23 11.63 12.5 10.94C12.69 11.32 12.89 11.7 13.13 12C13.9 13 15.11 13.44 15.37 14.8C15.41 14.94 15.43 15.08 15.43 15.23C15.46 16.05 15.1 16.95 14.5 17.5H14.5Z",
   cooling: "M20.79,13.95L18.46,14.57L16.46,13.44V10.56L18.46,9.43L20.79,10.05L21.31,8.12L19.54,7.65L20,5.88L18.07,5.36L17.45,7.69L15.45,8.82L13,7.38V5.12L14.71,3.41L13.29,2L12,3.29L10.71,2L9.29,3.41L11,5.12V7.38L8.5,8.82L6.5,7.69L5.92,5.36L4,5.88L4.47,7.65L2.7,8.12L3.22,10.05L5.55,9.43L7.55,10.56V13.45L5.55,14.58L3.22,13.96L2.7,15.89L4.47,16.36L4,18.12L5.93,18.64L6.55,16.31L8.55,15.18L11,16.62V18.88L9.29,20.59L10.71,22L12,20.71L13.29,22L14.7,20.59L13,18.88V16.62L15.5,15.17L17.5,16.3L18.12,18.63L20,18.12L19.53,16.35L21.3,15.88L20.79,13.95M9.5,10.56L12,9.11L14.5,10.56V13.44L12,14.89L9.5,13.44V10.56Z",
@@ -197,7 +199,7 @@ class ZoneThermostatCard extends HTMLElement {
     const st = this._st;
     if (!st) return null;
     if (st.attributes.auto_switch === "on" || st.state === "auto") return "auto";
-    return { heating: "heating", cooling: "cooling", stop: "off" }[st.attributes.operating_mode] || { heat: "heating", cool: "cooling", off: "off" }[st.state] || null;
+    return { heating: "heating", cooling: "cooling", drying: "drying", stop: "off" }[st.attributes.operating_mode] || { heat: "heating", cool: "cooling", dry: "drying", off: "off" }[st.state] || null;
   }
 
   _zoneList() {
@@ -207,13 +209,13 @@ class ZoneThermostatCard extends HTMLElement {
       .sort((x, y) => String(h.states[x].attributes.friendly_name).localeCompare(String(h.states[y].attributes.friendly_name)));
   }
 
-  // heating | cooling | stop | null (unknown)
+  // heating | cooling | drying | stop | null (unknown)
   _mode() {
     const m = this._main;
     if (!m) return null;
     const op = m.attributes.operating_mode;
-    if (op === "heating" || op === "cooling" || op === "stop") return op;
-    return { heat: "heating", cool: "cooling", off: "stop" }[m.state] || null;
+    if (op === "heating" || op === "cooling" || op === "drying" || op === "stop") return op;
+    return { heat: "heating", cool: "cooling", dry: "drying", off: "stop" }[m.state] || null;
   }
 
   _view() { return this._viewSel || (this._mode() === "cooling" ? "cooling" : "heating"); }
@@ -344,6 +346,7 @@ class ZoneThermostatCard extends HTMLElement {
     const mode = this._mode();
     if (!this._st || this._st.state === "unavailable") return { state: "unavailable" };
     if (mode === "stop") return { state: "sysoff" };
+    if (mode === "drying") return { state: "sysdry" };
     if (mode !== "heating" && mode !== "cooling") return { state: "unknown" };
     if (this._dev(mode === "cooling" ? "cooling_on" : "heating_on") === false) return { state: "zoneoff" };
     const hol = this._holiday();
@@ -397,6 +400,7 @@ class ZoneThermostatCard extends HTMLElement {
       .zt.cooling { --zt-cur: ${this._colors.cooling}; }
       .zt { --zt-acc: ${this._colors.heating}; } .zt.fc { --zt-acc: ${this._colors.cooling}; }
       .zt.idle { --zt-cur: ${this._colors.away}; }
+      .zt.drying { --zt-cur: ${ZT_DRYING_COLOR}; --zt-acc: ${ZT_DRYING_COLOR}; }
       .hi { margin-left: auto; display: inline-flex; gap: 2px; align-self: center; }
       button.ib { width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center;
                   color: var(--secondary-text-color, var(--ha-color-text-secondary)); }
@@ -408,7 +412,7 @@ class ZoneThermostatCard extends HTMLElement {
       .head { align-items: center; }
       .muted { color: var(--secondary-text-color, var(--ha-color-text-secondary)); font-size: var(--ha-font-size-s, 12px); }
       .dial { position: relative; max-width: 320px; margin: 0 auto; }
-      .zt.heating .dial::before, .zt.cooling .dial::before { content: ""; position: absolute; left: 12%; width: 76%; top: 14.1%; aspect-ratio: 1; border-radius: 50%;
+      .zt.heating .dial::before, .zt.cooling .dial::before, .zt.drying .dial::before { content: ""; position: absolute; left: 12%; width: 76%; top: 14.1%; aspect-ratio: 1; border-radius: 50%;
         background: radial-gradient(closest-side, var(--zt-acc) 0%, transparent 100%); opacity: .15; pointer-events: none; }
       .dial svg { display: block; position: relative; width: 100%; height: auto; touch-action: pan-y; overflow: visible; }
       /* only the knob (with a wider invisible grip) keeps a touch for itself; everywhere else on the dial a swipe scrolls the page */
@@ -579,7 +583,7 @@ class ZoneThermostatCard extends HTMLElement {
     const pend = this._e.system !== undefined;
     const sent = !pend && !!this._sent.system && Date.now() - this._sent.system.at < ZT_SENT_TIMEOUT_MS && dev !== this._sent.system.value;
     if (this._sent.system && !sent) delete this._sent.system;
-    this._box.className = `zt ${op === "cooling" ? "cooling" : op === "heating" ? "heating" : "idle"} ${op === "cooling" ? "fc" : ""}`;
+    this._box.className = `zt ${op === "cooling" ? "cooling" : op === "heating" ? "heating" : op === "drying" ? "drying" : "idle"} ${op === "cooling" ? "fc" : ""}`;
     const name = this._cfg.name || a.friendly_name || this._cfg.entity;
     const banners = [];
     if (this._st.state === "unavailable") banners.push(`<div class="banner warn">${tr("The zone control is not available. Home Assistant shows the last known values; changes can't be sent.")}</div>`);
@@ -590,7 +594,7 @@ class ZoneThermostatCard extends HTMLElement {
     } else if (a.absence_planned && a.absence_start) {
       banners.push(`<div class="banner info">${tr("Holiday planned from {0}.", [new Date(a.absence_start).toLocaleString(this._hass.language || undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })])}</div>`);
     }
-    const words = { auto: tr("Auto"), heating: tr("Heating"), cooling: tr("Cooling"), off: tr("Off") };
+    const words = { auto: tr("Auto"), heating: tr("Heating"), cooling: tr("Cooling"), drying: tr("Drying"), off: tr("Off") };
     const sub = dev === "auto" ? (op === "cooling" ? "cooling" : op === "heating" ? "heating" : "") : "";
     const arc = ztArc(ZT_START, ZT_START + ZT_SWEEP);
     // per zone: name, room >>> target with the letter of what it does now, and the next change of its schedule
@@ -628,15 +632,15 @@ class ZoneThermostatCard extends HTMLElement {
           ${dev && dev !== "off" ? `<path class="fill sys" d="${arc}"/>` : ""}
         </svg>
         <div class="center">
-          <div class="kind sysfn">${sub ? this._fnIcon(sub) : ""}</div>
+          <div class="kind sysfn">${sub ? this._fnIcon(sub) : dev === "drying" ? this._icon("drying", tr("Drying")) : ""}</div>
           <div class="big word ${dev && dev !== "off" ? "acc" : ""}">${ztEsc(words[dev] || "–")}</div>
           <div class="cur">${this._zoneList().length} ${tr("zones")}</div>
         </div>
       </div>
       <div class="gap"></div>
-      <div class="rows"><span class="c mid"><span class="seg sys">${["auto", "heating", "cooling", "off"].map((m) =>
+      <div class="rows"><span class="c mid"><span class="seg sys">${["auto", "heating", "cooling", "drying", "off"].map((m) =>
         `<button data-act="system" data-v="${m}" class="${sel === m ? "sel" : ""}" aria-pressed="${sel === m}" ${this._busy ? "disabled" : ""}
-          title="${{ auto: tr("The heating chooses heating or cooling itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), off: tr("Switch the whole system off") }[m]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[m === "off" ? "power" : m]}"/></svg>${{ auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), off: tr("Off") }[m]}</button>`).join("")}</span></span>${act}</div>
+          title="${{ auto: tr("The heating chooses heating or cooling itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), drying: tr("Drying only"), off: tr("Switch the whole system off") }[m]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[m === "off" ? "power" : m]}"/></svg>${{ auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), drying: tr("Dry"), off: tr("Off") }[m]}</button>`).join("")}</span></span>${act}</div>
       ${this._msgHtml()}
       ${zones ? `<div class="zl">${zones}</div>
       <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>H</b> ${tr("holiday ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
@@ -667,11 +671,11 @@ class ZoneThermostatCard extends HTMLElement {
 
   _systemCalls(mode) {
     const id = this._cfg.entity;
-    const hvac = { auto: "auto", heating: "heat", cooling: "cool", off: "off" };
-    const desc = `System: ${{ auto: "auto (heating/cooling switch)", heating: "heating", cooling: "cooling", off: "off" }[mode]}`;
+    const hvac = { auto: "auto", heating: "heat", cooling: "cool", drying: "dry", off: "off" };
+    const desc = `System: ${{ auto: "auto (heating/cooling switch)", heating: "heating", cooling: "cooling", drying: "drying", off: "off" }[mode]}`;
     const calls = [];
-    // auto only turns the heating/cooling switch on, so from "off" start heating first
-    if (mode === "auto" && this._systemDev() === "off")
+    // auto only turns the heating/cooling switch on, so from "off" or drying start heating first
+    if (mode === "auto" && (this._systemDev() === "off" || this._systemDev() === "drying"))
       calls.push({ label: tr("the system mode (heating first)"), domain: "climate", service: "set_hvac_mode", data: { entity_id: id, hvac_mode: "heat" }, desc: "System: heating (before auto)" });
     calls.push({ label: tr("the system mode"), domain: "climate", service: "set_hvac_mode", data: { entity_id: id, hvac_mode: hvac[mode] }, desc });
     return calls;
@@ -689,6 +693,7 @@ class ZoneThermostatCard extends HTMLElement {
 
   _bannerHtml(now) {
     if (now.state === "unavailable") return `<div class="banner warn">${tr("The zone is not available. Home Assistant shows the last known values; changes can't be sent.")}</div>`;
+    if (now.state === "sysdry") return `<div class="banner info">${tr("The heating system is drying. Choose another mode in Zone Control to heat or cool this zone.")}</div>`;
     if (now.state === "sysoff") return `<div class="banner info">${tr("The heating system is off. Switch it on in Zone Control to heat or cool this zone.")}</div>`;
     if (now.state === "on" && now.kind === "holiday") {
       const end = this._holiday().end;
@@ -775,7 +780,7 @@ class ZoneThermostatCard extends HTMLElement {
       const [x, y] = ztPoint(this._angle(room, lim));
       roomDot = `<circle class="room" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"><title>${tr("Room: {0} °C", [ztT1(room)])}</title></circle>`;
     }
-    const words = { sysoff: tr("System off"), zoneoff: mode === "cooling" ? tr("Cooling off") : tr("Heating off"), unavailable: tr("Unavailable"), unknown: "" };
+    const words = { sysoff: tr("System off"), sysdry: tr("System drying"), zoneoff: mode === "cooling" ? tr("Cooling off") : tr("Heating off"), unavailable: tr("Unavailable"), unknown: "" };
     let kind;
     let big;
     const fn = this._fnIcon(mode); // what the system does (flame / snowflake), next to the zone's mode
@@ -1122,7 +1127,7 @@ class ZoneThermostatCard extends HTMLElement {
         for (const r of (res && res[main]) || []) {
           la = r.a || la;
           const t = Math.max(t0, (r.lu || r.lc) * 1000);
-          const op = r.s === "unavailable" ? "unavailable" : { heating: "heating", cooling: "cooling", stop: "off" }[la.operating_mode] || { heat: "heating", cool: "cooling", off: "off" }[r.s] || "unknown";
+          const op = r.s === "unavailable" ? "unavailable" : { heating: "heating", cooling: "cooling", drying: "drying", stop: "off" }[la.operating_mode] || { heat: "heating", cool: "cooling", dry: "drying", off: "off" }[r.s] || "unknown";
           if (!states.length || states[states.length - 1][1] !== op) states.push([t, op]);
         }
         const series = zones.map((id) => {
@@ -1310,7 +1315,7 @@ class ZoneThermostatCard extends HTMLElement {
     first.setHours(Math.ceil((first.getHours() + 1) / 6) * 6);
     for (let t = first.getTime(); t < d.t1; t += 6 * 3600e3)
       grid += `<line class="ax" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${bottom}"/><text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(new Date(t).getHours()).padStart(2, "0")}:00</text>`;
-    const fill = { heating: this._colors.heating, cooling: this._colors.cooling, off: this._colors.away, unavailable: "transparent", unknown: "transparent" };
+    const fill = { heating: this._colors.heating, cooling: this._colors.cooling, drying: ZT_DRYING_COLOR, off: this._colors.away, unavailable: "transparent", unknown: "transparent" };
     const strip = this._stripSvg(d.states, fill, x, bottom + 4, SH, d.t1);
     this._histMeta = { W, L, R, t0: d.t0, t1: d.t1, states: d.states, rows: d.series.map((z) => ({ label: z.name, pts: z.pts })) };
     // one line per zone: told apart by the dash pattern and named in the legend (the text colour, so it works in any theme)

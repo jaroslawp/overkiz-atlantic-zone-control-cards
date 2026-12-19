@@ -67,6 +67,7 @@ const BTN_ICONS = {
   auto: "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22C12.4 22 12.7 22 13.1 21.9L15.4 15.3L14.8 14.7C15.5 14 16 13 16 11.9C16 11.2 15.8 10.5 15.4 9.9L17.6 7.7C18.5 9 19 10.4 19 12H20C20.3 12 20.6 12.1 20.8 12.2C20.8 12.2 20.9 12.2 20.9 12.3C21.3 12.5 21.7 12.9 21.9 13.4C22 12.9 22 12.5 22 12C22 6.5 17.5 2 12 2M14 8.6C13.4 8.2 12.7 8 12 8C9.8 8 8 9.8 8 12C8 13.1 8.4 14.1 9.2 14.8L7.1 16.9C5.8 15.7 5 13.9 5 12C5 8.1 8.1 5 12 5C13.6 5 15 5.5 16.2 6.4L14 8.6M20 14H18L14.8 23H16.7L17.4 21H20.6L21.3 23H23.2L20 14M17.8 19.7L19 16L20.2 19.7H17.8Z",
   heating: "M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2M14.5 17.5C14.22 17.74 13.76 18 13.4 18.1C12.28 18.5 11.16 17.94 10.5 17.28C11.69 17 12.4 16.12 12.61 15.23C12.78 14.43 12.46 13.77 12.33 13C12.21 12.26 12.23 11.63 12.5 10.94C12.69 11.32 12.89 11.7 13.13 12C13.9 13 15.11 13.44 15.37 14.8C15.41 14.94 15.43 15.08 15.43 15.23C15.46 16.05 15.1 16.95 14.5 17.5H14.5Z",
   cooling: "M20.79,13.95L18.46,14.57L16.46,13.44V10.56L18.46,9.43L20.79,10.05L21.31,8.12L19.54,7.65L20,5.88L18.07,5.36L17.45,7.69L15.45,8.82L13,7.38V5.12L14.71,3.41L13.29,2L12,3.29L10.71,2L9.29,3.41L11,5.12V7.38L8.5,8.82L6.5,7.69L5.92,5.36L4,5.88L4.47,7.65L2.7,8.12L3.22,10.05L5.55,9.43L7.55,10.56V13.45L5.55,14.58L3.22,13.96L2.7,15.89L4.47,16.36L4,18.12L5.93,18.64L6.55,16.31L8.55,15.18L11,16.62V18.88L9.29,20.59L10.71,22L12,20.71L13.29,22L14.7,20.59L13,18.88V16.62L15.5,15.17L17.5,16.3L18.12,18.63L20,18.12L19.53,16.35L21.3,15.88L20.79,13.95M9.5,10.56L12,9.11L14.5,10.56V13.44L12,14.89L9.5,13.44V10.56Z",
+  drying: "M12,3.25C12,3.25 6,10 6,14C6,17.32 8.69,20 12,20A6,6 0 0,0 18,14C18,10 12,3.25 12,3.25M14.47,9.97L15.53,11.03L9.53,17.03L8.47,15.97M9.75,10A1.25,1.25 0 0,1 11,11.25A1.25,1.25 0 0,1 9.75,12.5A1.25,1.25 0 0,1 8.5,11.25A1.25,1.25 0 0,1 9.75,10M14.25,14.5A1.25,1.25 0 0,1 15.5,15.75A1.25,1.25 0 0,1 14.25,17A1.25,1.25 0 0,1 13,15.75A1.25,1.25 0 0,1 14.25,14.5Z", // water-percent, the icon Home Assistant uses for the dry mode
   power: "M16.56,5.44L15.11,6.89C16.84,7.94 18,9.83 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12C6,9.83 7.16,7.94 8.88,6.88L7.44,5.44C5.36,6.88 4,9.28 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12C20,9.28 18.64,6.88 16.56,5.44M13,3H11V13H13",
   cancel: "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z",
   apply: "M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z",
@@ -372,11 +373,11 @@ class ZoneControlCard extends HTMLElement {
     };
   }
 
-  // the system's mode as the switch shows it: auto (heating/cooling switch on), heating, cooling, off
+  // the system's mode as the switch shows it: auto (heating/cooling switch on), heating, cooling, drying, off
   _systemDev() {
     const a = (this._main && this._main.attributes) || {};
     if (a.auto_switch === "on") return "auto";
-    return { heating: "heating", cooling: "cooling", stop: "off" }[a.operating_mode] || null;
+    return { heating: "heating", cooling: "cooling", drying: "drying", stop: "off" }[a.operating_mode] || null;
   }
 
   _zoneOff(z, mode) {
@@ -788,8 +789,8 @@ class ZoneControlCard extends HTMLElement {
     const dev = this._systemDev();
     const pend = this._edits.system;
     const cur = pend || dev;
-    const names = { auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), off: tr("Off") };
-    const tips = { auto: tr("Switches between heating and cooling by itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), off: tr("No heating or cooling") };
+    const names = { auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), drying: tr("Dry"), off: tr("Off") };
+    const tips = { auto: tr("Switches between heating and cooling by itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), drying: tr("Drying only"), off: tr("No heating or cooling") };
     // what the switch is for, and in Auto what the system does right now
     const op = this._mode();
     const nowHtml = dev === "auto" && (op === "heating" || op === "cooling")
@@ -1710,14 +1711,14 @@ class ZoneControlCard extends HTMLElement {
     const e = this._edits;
     if (e.system) {
       const mode = e.system;
-      const desc = `System: ${{ auto: "auto (heating/cooling switch)", heating: "heating", cooling: "cooling", off: "off" }[mode]}`;
+      const desc = `System: ${{ auto: "auto (heating/cooling switch)", heating: "heating", cooling: "cooling", drying: "drying", off: "off" }[mode]}`;
       const expect = (c) => c.includes("setHeatingCoolingAutoSwitch") || c.includes("setPassAPCOperatingMode");
-      const hvac = { auto: "auto", heating: "heat", cooling: "cool", off: "off" };
+      const hvac = { auto: "auto", heating: "heat", cooling: "cool", drying: "dry", off: "off" };
       if (this._cfg.system_mode_action === "overkiz") {
         calls.push({ label: "system", service: "set_system_mode", data: { entity_id: main, mode }, ent: main, desc, expect, done: () => { delete this._edits.system; } });
       } else {
-        // the standard climate action; auto only turns the heating/cooling switch on, so from "off" start heating first
-        if (mode === "auto" && this._main.state === "off")
+        // the standard climate action; auto only turns the heating/cooling switch on, so from "off" or drying start heating first
+        if (mode === "auto" && (this._main.state === "off" || this._main.state === "dry"))
           calls.push({ label: "system", domain: "climate", service: "set_hvac_mode", data: { entity_id: main, hvac_mode: "heat" }, ent: main, desc: "System: heating (before auto)", expect, done: () => {} });
         calls.push({ label: "system", domain: "climate", service: "set_hvac_mode", data: { entity_id: main, hvac_mode: hvac[mode] }, ent: main, desc, expect, done: () => { delete this._edits.system; } });
       }
