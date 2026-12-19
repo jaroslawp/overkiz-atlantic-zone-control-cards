@@ -63,7 +63,7 @@ Both cards have a visual editor and offer themselves in "Add to dashboard → By
 `colors`, `look: material` (filled controls without outlines), `save_delay`, `default_view`, `show_settings`,
 `zone_control_path`.
 
-Theme variables: `--overkiz-atlantic-zone-control-{heating,cooling,pending,sent,error,away,now}-color`.
+Theme variables: `--overkiz-atlantic-zone-control-{heating,cooling,drying,pending,sent,error,away,now}-color`.
 
 Nothing is sent to the heating before Apply is pressed. The Atlantic cloud is strictly rate limited: each Apply is one
 request per changed schedule / zone / holiday.

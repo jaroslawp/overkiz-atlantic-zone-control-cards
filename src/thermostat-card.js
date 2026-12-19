@@ -24,7 +24,7 @@
  *   look: material                            # filled controls without outlines or separator lines, 40 px high (Material themes)
  *   show_name: true                           # false inside a popup that has its own title
  *   save_delay: 2                             # seconds between requests
- *   colors: { heating, cooling, error, away }   # as in the Zone Control card: HA colour names or CSS
+ *   colors: { heating, cooling, drying, error, away }   # as in the Zone Control card: HA colour names or CSS
  *                                             # colours; defaults are the theme's (away = off / unavailable)
  *   fill_strength: 100                        # 0-100: the dial's colour mixed with white (pastel), as in the Zone Control card
  *
@@ -36,7 +36,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "47";
+const ZT_VERSION = "48";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -52,12 +52,13 @@ const ZT_ENTITIES = {
   cooling_on: ["switch", "core:CoolingOnOffState"],
   derogation: ["switch", "core:DerogationOnOffState"],
 };
-const ZT_DRYING_COLOR = "var(--overkiz-atlantic-zone-control-drying-color, var(--state-climate-dry-color, #efbd07))";
 const ZT_KIND_WORDS = { comfort: "Comfort", eco: "Eco", override: "Manual", holiday: "Holiday" };
 // a theme can set these for the cards only: --overkiz-atlantic-zone-control-<name>-color
 const ZT_COLORS = {
   heating: "var(--overkiz-atlantic-zone-control-heating-color, var(--state-climate-heat-color, #ff8100))",
   cooling: "var(--overkiz-atlantic-zone-control-cooling-color, var(--state-climate-cool-color, #2b9af9))",
+  // not the theme's --state-climate-dry-color: that one is an orange close to heating
+  drying: "var(--overkiz-atlantic-zone-control-drying-color, #009688)",
   pending: "var(--overkiz-atlantic-zone-control-pending-color, var(--warning-color, #ffa600))",
   sent: "var(--overkiz-atlantic-zone-control-sent-color, var(--info-color, #039be5))",
   error: "var(--overkiz-atlantic-zone-control-error-color, var(--error-color, #db4437))",
@@ -400,7 +401,7 @@ class ZoneThermostatCard extends HTMLElement {
       .zt.cooling { --zt-cur: ${this._colors.cooling}; }
       .zt { --zt-acc: ${this._colors.heating}; } .zt.fc { --zt-acc: ${this._colors.cooling}; }
       .zt.idle { --zt-cur: ${this._colors.away}; }
-      .zt.drying { --zt-cur: ${ZT_DRYING_COLOR}; --zt-acc: ${ZT_DRYING_COLOR}; }
+      .zt.drying { --zt-cur: ${this._colors.drying}; --zt-acc: ${this._colors.drying}; }
       .hi { margin-left: auto; display: inline-flex; gap: 2px; align-self: center; }
       button.ib { width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center;
                   color: var(--secondary-text-color, var(--ha-color-text-secondary)); }
@@ -560,7 +561,7 @@ class ZoneThermostatCard extends HTMLElement {
     if (this._isSystem) { this._renderSystem(); return; }
     const mode = this._mode();
     const now = this._now();
-    this._box.className = `zt ${now.state === "on" || this._e.ovr !== undefined ? (mode === "cooling" ? "cooling" : "heating") : "idle"} ${mode === "cooling" ? "fc" : ""}`;
+    this._box.className = `zt ${now.state === "sysdry" ? "drying" : now.state === "on" || this._e.ovr !== undefined ? (mode === "cooling" ? "cooling" : "heating") : "idle"} ${mode === "cooling" ? "fc" : ""}`;
     const name = this._cfg.name || this._a.friendly_name || this._cfg.entity;
     this._box.innerHTML = `
       ${this._headHtml(this._cfg.name || tr("Zone: {0}", [name]))}
@@ -598,15 +599,16 @@ class ZoneThermostatCard extends HTMLElement {
     const sub = dev === "auto" ? (op === "cooling" ? "cooling" : op === "heating" ? "heating" : "") : "";
     const arc = ztArc(ZT_START, ZT_START + ZT_SWEEP);
     // per zone: name, room >>> target with the letter of what it does now, and the next change of its schedule
-    const letters = { comfort: "C", eco: "E", override: "M", holiday: "H" };
+    const letters = { comfort: "C", eco: "E", override: "M", holiday: "H", drying: "D" };
     const zones = this._zoneList().map((id) => {
       const za = this._hass.states[id].attributes;
       const m = op === "cooling" ? "cooling" : "heating";
       const off = op === "stop" || za[`${m}_on`] === false;
       let kind = "";
       let target = ztNum(za.current_target_temperature);
-      // while drying the zones run at their cooling targets, outside the schedule: no letter, no next change
-      if (!off && op !== "drying") {
+      // while drying the zones run at their cooling targets, outside the schedule: D, no next change
+      if (!off && op === "drying") kind = "drying";
+      else if (!off) {
         const c = ztNum(za[`comfort_${m}_temperature`]);
         const e = ztNum(za[`eco_${m}_temperature`]);
         if (a.absence_active || za.heating_profile === "absence") kind = "holiday";
@@ -620,7 +622,7 @@ class ZoneThermostatCard extends HTMLElement {
       const label = String(za.friendly_name || id).replace(new RegExp(`^${String(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "") || za.friendly_name || id;
       return `<span class="zn">${ztEsc(label)}</span>
         <span class="zv">${ztT1(ztNum(za.current_temperature))}°</span><span class="muted">&gt;&gt;</span><span class="zv">${off ? "–" : `${ztT1(target)}°`}</span>
-        <span class="zk" title="${ztEsc(tr(off ? "off" : kind === "override" ? "manual" : kind || ""))}">${off ? "O" : letters[kind] || ""}</span>
+        <span class="zk" ${kind === "drying" ? `style="color: ${this._colors.drying}"` : ""} title="${ztEsc(tr(off ? "off" : kind === "override" ? "manual" : kind === "drying" ? "dry" : kind || ""))}">${off ? "O" : letters[kind] || ""}</span>
         <span class="zx muted">${ztEsc(next)}</span>`;
     }).join("");
     const act = this._actHtml();
@@ -644,7 +646,7 @@ class ZoneThermostatCard extends HTMLElement {
           title="${{ auto: tr("The heating chooses heating or cooling itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), drying: tr("Drying only"), off: tr("Switch the whole system off") }[m]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[m === "off" ? "power" : m]}"/></svg>${{ auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), drying: tr("Dry"), off: tr("Off") }[m]}</button>`).join("")}</span></span>${act}</div>
       ${this._msgHtml()}
       ${zones ? `<div class="zl">${zones}</div>
-      <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>H</b> ${tr("holiday ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
+      <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>H</b> ${tr("holiday ·")} <b>D</b> ${tr("dry ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
       ${this._histHtml()}`;
   }
 
@@ -781,7 +783,7 @@ class ZoneThermostatCard extends HTMLElement {
       const [x, y] = ztPoint(this._angle(room, lim));
       roomDot = `<circle class="room" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"><title>${tr("Room: {0} °C", [ztT1(room)])}</title></circle>`;
     }
-    const words = { sysoff: tr("System off"), sysdry: tr("System drying"), zoneoff: mode === "cooling" ? tr("Cooling off") : tr("Heating off"), unavailable: tr("Unavailable"), unknown: "" };
+    const words = { sysoff: tr("System off"), zoneoff: mode === "cooling" ? tr("Cooling off") : tr("Heating off"), unavailable: tr("Unavailable"), unknown: "" };
     let kind;
     let big;
     const fn = this._fnIcon(mode); // what the system does (flame / snowflake), next to the zone's mode
@@ -803,7 +805,8 @@ class ZoneThermostatCard extends HTMLElement {
       const [i, f] = (+value).toFixed(1).split(".");
       big = `<div class="big" title="${pend ? tr("New manual temperature, not sent yet") : tr("The temperature this zone is driven to now")}">${i}<small>${oazcDecimal}${f}</small><sup>°C</sup></div>`;
     } else {
-      big = now.state === "zoneoff" || goingOff ? `<div class="big word wi">${this._icon("off")}${tr("Off")}</div>` : `<div class="big word">${ztEsc(words[now.state] ?? "–")}</div>`;
+      big = now.state === "zoneoff" || goingOff ? `<div class="big word wi">${this._icon("off")}${tr("Off")}</div>`
+        : now.state === "sysdry" ? `<div class="big word wi acc">${this._icon("drying")}${tr("Drying")}</div>` : `<div class="big word">${ztEsc(words[now.state] ?? "–")}</div>`;
     }
     return `
       <div class="dial ${dialCls}" data-dial="1">
@@ -1162,7 +1165,8 @@ class ZoneThermostatCard extends HTMLElement {
     const zone = this._cfg.entity;
     const comf = this._ent(`comfort_${mode}`);
     const eco = this._ent(`eco_${mode}`);
-    const ids = [zone, comf, eco].filter(Boolean);
+    const main = this._mainId;
+    const ids = [zone, comf, eco, main].filter(Boolean);
     const t1 = Date.now();
     const t0 = t1 - 24 * 3600e3;
     h.loading = true;
@@ -1199,6 +1203,23 @@ class ZoneThermostatCard extends HTMLElement {
           const pts = ((res && res[id]) || []).map((r) => [Math.max(t0, (r.lu || r.lc) * 1000), ztNum(r.s)]).filter((x) => x[1] !== null);
           return pts.length ? [...attr.filter((x) => x[0] < pts[0][0]), ...pts] : attr;
         };
+        // the stretches in which the system was drying replace what the zone did then
+        const dry = [];
+        let ma = {};
+        for (const r of (main && res && res[main]) || []) {
+          ma = r.a || ma;
+          const d = r.s !== "unavailable" && (ma.operating_mode === "drying" || r.s === "dry");
+          if (!dry.length || dry[dry.length - 1][1] !== d) dry.push([Math.max(t0, (r.lu || r.lc) * 1000), d]);
+        }
+        if (dry.some((x) => x[1])) {
+          const at = (list, t) => { let v; for (const x of list) { if (x[0] > t) break; v = x[1]; } return v; };
+          const zoneStates = states.slice();
+          states.length = 0;
+          for (const t of [...new Set([...zoneStates, ...dry].map((x) => x[0]))].sort((a, b) => a - b)) {
+            const k = at(dry, t) ? "drying" : at(zoneStates, t) ?? "unknown";
+            if (!states.length || states[states.length - 1][1] !== k) states.push([t, k]);
+          }
+        }
         h.data = { t0, t1, mode, room, states, comfort: ofEnt(comf, fromAttr.comfort), eco: ofEnt(eco, fromAttr.eco) };
         h.error = null;
       })
@@ -1241,7 +1262,7 @@ class ZoneThermostatCard extends HTMLElement {
       grid += `<line class="ax" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${bottom}"/><text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(new Date(t).getHours()).padStart(2, "0")}:00</text>`;
     const last = (pts) => (pts.length ? `${ztT1(pts[pts.length - 1][1])}°` : "–");
     const col = d.mode === "cooling" ? this._colors.cooling : this._colors.heating;
-    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", holiday: "var(--info-color, #039be5)", off: this._colors.away };
+    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away };
     const strip = this._stripSvg(d.states, fill, x, bottom + 4, SH, d.t1);
     const seen = [...new Set(d.states.map((st) => st[1]))].filter((k) => fill[k]);
     this._histMeta = { W, L, R, t0: d.t0, t1: d.t1, states: d.states,
@@ -1316,7 +1337,7 @@ class ZoneThermostatCard extends HTMLElement {
     first.setHours(Math.ceil((first.getHours() + 1) / 6) * 6);
     for (let t = first.getTime(); t < d.t1; t += 6 * 3600e3)
       grid += `<line class="ax" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${bottom}"/><text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(new Date(t).getHours()).padStart(2, "0")}:00</text>`;
-    const fill = { heating: this._colors.heating, cooling: this._colors.cooling, drying: ZT_DRYING_COLOR, off: this._colors.away, unavailable: "transparent", unknown: "transparent" };
+    const fill = { heating: this._colors.heating, cooling: this._colors.cooling, drying: this._colors.drying, off: this._colors.away, unavailable: "transparent", unknown: "transparent" };
     const strip = this._stripSvg(d.states, fill, x, bottom + 4, SH, d.t1);
     this._histMeta = { W, L, R, t0: d.t0, t1: d.t1, states: d.states, rows: d.series.map((z) => ({ label: z.name, pts: z.pts })) };
     // one line per zone: told apart by the dash pattern and named in the legend (the text colour, so it works in any theme)
@@ -1513,7 +1534,7 @@ class ZoneThermostatCard extends HTMLElement {
 }
 
 // Visual editor: plain inputs, the documented "config-changed" event.
-const ZT_EDITOR_COLORS = [["heating", "Heating"], ["cooling", "Cooling"], ["away", "Off / inactive"], ["error", "Error"]];
+const ZT_EDITOR_COLORS = [["heating", "Heating"], ["cooling", "Cooling"], ["drying", "Drying"], ["away", "Off / inactive"], ["error", "Error"]];
 
 class ZoneThermostatCardEditor extends HTMLElement {
   setConfig(config) {

@@ -22,7 +22,7 @@
  *   fill_strength: 100                      # optional, 0-100: % of the colour in fills, the rest is white (pastel); 100 = full colour
  *   fill_text: "rgba(0,0,0,.8)"             # optional, text colour on filled items
  *   colors:                                 # optional; HA colour names (primary, accent, red, deep-orange...) or CSS
- *     heating: ...  cooling: ...  pending: ...  sent: ...  error: ...  away: ...  now: ... (time line in the week chart)   (heating/cooling = current_heating/current_cooling)
+ *     heating: ...  cooling: ...  drying: ...  pending: ...  sent: ...  error: ...  away: ...  now: ... (time line in the week chart)   (heating/cooling = current_heating/current_cooling)
  * All options can also be set in the dashboard's visual card editor.
  *
  * Every edit stays in this browser tab until Save; Save sends one service call per changed programme,
@@ -55,7 +55,7 @@ const ALERT_ICONS = {
   warn: "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16",
   err: "M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z",
 };
-const TARGET_KINDS = { comfort: "C", eco: "E", override: "M", holiday: "H", off: "O" };
+const TARGET_KINDS = { comfort: "C", eco: "E", override: "M", holiday: "H", drying: "D", off: "O" };
 // mdi:thermostat (Material Design Icons, Apache 2.0), inlined so the card needs no HA-internal icon element
 // mdi: thermostat-auto, fire, snowflake, power, close, check, calendar-week, format-list-bulleted (as in the thermostat card)
 const BTN_ICONS = {
@@ -82,10 +82,12 @@ const TEMP_FIELDS = {
   cooling: { comfort: "comfort_cooling", eco: "eco_cooling" },
 };
 
-// a theme can set these for the cards only: --overkiz-atlantic-zone-control-<name>-color (heating, cooling, pending, sent, error, away, now)
+// a theme can set these for the cards only: --overkiz-atlantic-zone-control-<name>-color (heating, cooling, drying, pending, sent, error, away, now)
 const DEFAULT_COLORS = {
   current_heating: "var(--overkiz-atlantic-zone-control-heating-color, var(--state-climate-heat-color, #ff8100))",
   current_cooling: "var(--overkiz-atlantic-zone-control-cooling-color, var(--state-climate-cool-color, #2b9af9))",
+  // not the theme's --state-climate-dry-color: that one is an orange close to heating
+  drying: "var(--overkiz-atlantic-zone-control-drying-color, #009688)",
   pending: "var(--overkiz-atlantic-zone-control-pending-color, var(--warning-color, #ffa600))",
   sent: "var(--overkiz-atlantic-zone-control-sent-color, var(--info-color, #039be5))",
   error: "var(--overkiz-atlantic-zone-control-error-color, var(--error-color, #db4437))",
@@ -485,7 +487,7 @@ class ZoneControlCard extends HTMLElement {
             --zc-cur-fill: color-mix(in srgb, var(--zc-cur) ${this._fill}%, #fff);
             --zc-pend-fill: color-mix(in srgb, var(--zc-pend) ${this._fill}%, #fff);
             --zc-fill-text: ${this._fillText};
-            --zc-pend: ${this._colors.pending}; --zc-sent: ${this._colors.sent}; --zc-err: ${this._colors.error}; --zc-away: ${this._colors.away}; }
+            --zc-pend: ${this._colors.pending}; --zc-sent: ${this._colors.sent}; --zc-err: ${this._colors.error}; --zc-away: ${this._colors.away}; --zc-dry: ${this._colors.drying}; }
       .zc.heating { --zc-cur: ${this._colors.current_heating}; }
       .zc.cooling { --zc-cur: ${this._colors.current_cooling}; }
       .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px var(--ha-space-6, 24px); margin-bottom: var(--ha-space-3, 12px);
@@ -542,6 +544,7 @@ class ZoneControlCard extends HTMLElement {
       .zones { display: grid; grid-template-columns: minmax(64px, auto) auto auto auto auto auto auto; gap: 6px var(--ha-space-3, 12px); align-items: center; }
       .zones .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       .zones .kind { font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color, var(--ha-color-text-secondary)); font-weight: 600; margin-left: 2px; }
+      .zones .kind.dry { color: var(--zc-dry); }
       .act .ar { display: flex; gap: var(--ha-space-2, 8px); font-size: var(--ha-font-size-m, 14px); padding: 2px 0; align-items: baseline; flex-wrap: wrap; }
       .act .ar .at { color: var(--secondary-text-color, var(--ha-color-text-secondary)); font-variant-numeric: tabular-nums; min-width: 3.2em; }
       .act .ar.bad { color: var(--zc-err); }
@@ -867,10 +870,12 @@ class ZoneControlCard extends HTMLElement {
       };
       const off = this._zoneOff(z, mode);
       const onPend = e.heating_on !== undefined || e.cooling_on !== undefined;
-      const next = off || this._zoneMode(z, {}) === "off" ? "" : this._nextChange(z);
-      const stale = off || this._zoneMode(z, {}) === "off" ? "" : this._staleTip(z, mode);
+      // while the system dries the zones run at their cooling targets, outside the schedule
+      const drying = this._mode() === "drying";
+      const next = drying || off || this._zoneMode(z, {}) === "off" ? "" : this._nextChange(z);
+      const stale = drying || off || this._zoneMode(z, {}) === "off" ? "" : this._staleTip(z, mode);
       // in manual mode the zone aims for the manual temperature; the heating does not put it in the current target
-      const tgtKind = this._targetKind(z, mode);
+      const tgtKind = drying ? "drying" : this._targetKind(z, mode);
       const tgtVal = `${t1(tgtKind === "override" ? this._overrideBase(z) : z.a.current_target_temperature ?? z.a.target_temp_low)}° ${this._kindBadge(tgtKind)}`;
       // being switched on: the heating has no target for the zone yet (it reports 8)
       const comingOn = !off && this._zoneMode(z, {}) === "off";
@@ -896,7 +901,7 @@ class ZoneControlCard extends HTMLElement {
         <div class="h">${tr("Zone")}</div><div class="h" title="${tra("Room temperature now")}">${tr("Now")}</div><div class="h" title="${tra("What the zone aims for right now")}">${tr("Target")}</div><div class="h">${tr("Schedule")}</div><div class="h">${tr("Comfort")}</div><div class="h">${tr("Eco")}</div><div class="h">${tr("Mode")}</div>
         ${rows}
       </div>
-      <div class="klegend"><span>${tr("Target:")}</span>${Object.entries(TARGET_KINDS).map(([k, l]) => `<span><b>${l}</b> ${tr(k === "override" ? "manual" : k)}</span>`).join("")}<span>${tr("temperatures in °C")}</span></div>
+      <div class="klegend"><span>${tr("Target:")}</span>${Object.entries(TARGET_KINDS).map(([k, l]) => `<span><b>${l}</b> ${tr(k === "override" ? "manual" : k === "drying" ? "dry" : k)}</span>`).join("")}<span>${tr("temperatures in °C")}</span></div>
     </section>`;
   }
 
@@ -953,7 +958,7 @@ class ZoneControlCard extends HTMLElement {
   }
 
   _kindBadge(kind) {
-    return kind ? `<span class="kind" title="${esc(tr(kind === "override" ? "manual" : kind))}">${TARGET_KINDS[kind] || ""}</span>` : "";
+    return kind ? `<span class="kind${kind === "drying" ? " dry" : ""}" title="${esc(tr(kind === "override" ? "manual" : kind === "drying" ? "dry" : kind))}">${TARGET_KINDS[kind] || ""}</span>` : "";
   }
 
   _overrideBase(z) {
@@ -2050,7 +2055,7 @@ if (!customElements.get("overkiz-atlantic-zone-control-settings-card")) customEl
  * custom-card editor API (setConfig, hass, "config-changed" event). Entity fields suggest matching
  * entities while typing (any part of the id or the name).
  */
-const EDITOR_COLOR_DEFAULTS = { heating: "#ff8100", cooling: "#2b9af9", pending: "#ffa600", sent: "#039be5", now: "#03a9f4" };
+const EDITOR_COLOR_DEFAULTS = { heating: "#ff8100", cooling: "#2b9af9", drying: "#009688", pending: "#ffa600", sent: "#039be5", now: "#03a9f4" };
 
 class ZoneControlCardEditor extends HTMLElement {
   setConfig(config) {
@@ -2117,6 +2122,7 @@ class ZoneControlCardEditor extends HTMLElement {
         <h4>${tr("Colours")}</h4>
         ${colorRow("heating", tr("Heating"))}
         ${colorRow("cooling", tr("Cooling"))}
+        ${colorRow("drying", tr("Drying"))}
         ${colorRow("pending", tr("Pending"))}
         ${colorRow("sent", tr("Applied"))}
         ${colorRow("now", tr("Now line"))}

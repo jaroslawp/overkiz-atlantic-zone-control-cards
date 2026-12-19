@@ -10,7 +10,7 @@
  */
 // texts that reach tr() through a variable (day names, kinds…): listed here so build.sh puts them into translations/en.json
 const OAZC_VARIABLE_TEXTS = /*EXTRA*/["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Comfort", "Eco", "Manual", "Holiday", "comfort", "eco", "manual",
-  "holiday", "off", "on", "Heating", "Cooling", "Off / inactive", "Error", "heating", "cooling"]/*END-EXTRA*/;
+  "holiday", "off", "on", "Heating", "Cooling", "Off / inactive", "Error", "heating", "cooling", "dry", "drying", "Drying"]/*END-EXTRA*/;
 const OAZC_TRANSLATIONS = /*TRANSLATIONS*/{}/*END*/;
 let oazcLang = "en";
 let oazcDecimal = ".";
