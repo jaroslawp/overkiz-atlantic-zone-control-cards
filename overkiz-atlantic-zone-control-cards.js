@@ -2433,7 +2433,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "46";
+const ZT_VERSION = "47";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -3002,7 +3002,8 @@ class ZoneThermostatCard extends HTMLElement {
       const off = op === "stop" || za[`${m}_on`] === false;
       let kind = "";
       let target = ztNum(za.current_target_temperature);
-      if (!off) {
+      // while drying the zones run at their cooling targets, outside the schedule: no letter, no next change
+      if (!off && op !== "drying") {
         const c = ztNum(za[`comfort_${m}_temperature`]);
         const e = ztNum(za[`eco_${m}_temperature`]);
         if (a.absence_active || za.heating_profile === "absence") kind = "holiday";
