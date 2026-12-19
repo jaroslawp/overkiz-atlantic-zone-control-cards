@@ -20,6 +20,20 @@ Two Home Assistant dashboard cards for the Atlantic Pass APC Zone Control (Overk
 | Atlantic Zone Control Settings | `custom:overkiz-atlantic-zone-control-settings-card` | all zones: schedules, comfort / eco temperatures, mode, holiday, activity |
 | Atlantic Zone Control Thermostat | `custom:overkiz-atlantic-zone-control-thermostat-card` | one zone, or the whole system ("All Zones") |
 
+## Screenshots
+
+Home Assistant's default light theme.
+
+| All Zones thermostat | Zone thermostat |
+|---|---|
+| ![All Zones thermostat card](screenshots/thermostat-all-zones.png) | ![Zone thermostat card](screenshots/thermostat-zone.png) |
+
+Settings card:
+
+![Atlantic Zone Control Settings card](screenshots/settings.png)
+
+## Requirements
+
 They need the Zone Control entities and actions of the patched Overkiz integration (zone numbers / selects / switches,
 `overkiz.get_time_programs`, `overkiz.set_time_program`, `overkiz.set_absence`, …); with the stock integration most
 controls have nothing to talk to.
