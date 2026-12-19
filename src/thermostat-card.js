@@ -36,7 +36,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "43";
+const ZT_VERSION = "44";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -159,7 +159,13 @@ class ZoneThermostatCard extends HTMLElement {
     clearInterval(this._tick);
     clearInterval(this._histTick);
     clearInterval(this._settleTick);
-    this._closeSettings();
+    if (!this._ovDetached) this._closeSettings(); // an overlay that replaced a popup outlives the card in it
+  }
+
+  // true when the card sits in a dialog or popup (browser_mod popup, dialog): anything added to the page body would appear under it
+  _inDialog() {
+    for (let n = this; n; n = n.parentNode || n.host) if (n.nodeType === 1 && /dialog|popup/i.test(n.localName)) return true;
+    return false;
   }
 
   // ------------------------------------------------------------------ data
@@ -1009,7 +1015,7 @@ class ZoneThermostatCard extends HTMLElement {
         return;
       }
       case "open-zc":
-        if (!this._cfg.zone_control_path) { this._openSettings(); return; }
+        if (!this._cfg.zone_control_path) { this._openSettings(true); return; }
         this._closePopup();
         history.pushState(null, "", this._cfg.zone_control_path);
         window.dispatchEvent(new CustomEvent("location-changed", { bubbles: true, composed: true, detail: { replace: false } }));
@@ -1334,7 +1340,7 @@ class ZoneThermostatCard extends HTMLElement {
   // ------------------------------------------------------------------ the settings card in an overlay
   // The cards ship as a set: without a view path the cog opens the Atlantic Zone Control Settings card over the page.
 
-  async _openSettings() {
+  async _openSettings(replacePopup) {
     if (this._ov) return;
     if (!customElements.get("overkiz-atlantic-zone-control-settings-card")) { // both cards are in one file: only when this source file is loaded alone
       this._status = { error: true, text: tr("The Atlantic Zone Control Settings card is not loaded (install overkiz-atlantic-zone-control-cards.js).") };
@@ -1382,9 +1388,18 @@ class ZoneThermostatCard extends HTMLElement {
     document.addEventListener("keydown", this._ovKey);
     try { history.pushState({ ztSettings: true }, ""); window.addEventListener("popstate", this._ovPop); } catch (_) { /* no history step */ }
     close.focus();
+    if (replacePopup && window.browser_mod && this._inDialog()) {
+      // opened from a browser_mod popup (browser_mod is optional: without it nothing here changes): the popup is closed (it is above anything on the page) and the overlay replaces it. The card in the
+      // popup is removed with it, so the overlay's card gets hass from the page instead of from this card.
+      this._ovDetached = true;
+      this._ovHassTick = setInterval(() => { const h = document.querySelector("home-assistant")?.hass; if (h) card.hass = h; }, 1000);
+      this._closePopup();
+    }
   }
 
   _closeSettings(fromBack) {
+    clearInterval(this._ovHassTick);
+    this._ovDetached = false;
     if (!this._ov) return;
     document.removeEventListener("keydown", this._ovKey);
     window.removeEventListener("popstate", this._ovPop);
