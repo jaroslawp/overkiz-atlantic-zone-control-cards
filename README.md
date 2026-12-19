@@ -14,7 +14,11 @@ controls have nothing to talk to.
 
 ## Install
 
-Copy `overkiz-atlantic-zone-control-cards.js` to `/config/www/community/overkiz-atlantic-zone-control-cards/` and add
+With HACS: add this repository as a custom repository of type "Dashboard" and download it; HACS puts the file in
+`/config/www/community/overkiz-atlantic-zone-control-cards/` and adds the resource. (HACS only works with public
+repositories.)
+
+By hand: copy `overkiz-atlantic-zone-control-cards.js` to `/config/www/community/overkiz-atlantic-zone-control-cards/` and add
 ONE dashboard resource (JavaScript module):
 
     /local/community/overkiz-atlantic-zone-control-cards/overkiz-atlantic-zone-control-cards.js?v=1
