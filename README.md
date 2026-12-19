@@ -1,5 +1,17 @@
 # Overkiz Atlantic Zone Control cards
 
+> **Requirements.** These cards need Zone Control support in the Overkiz integration that is not in Home Assistant yet. It
+> is proposed in five pull requests to Home Assistant core:
+>
+> - [#198991](https://github.com/home-assistant/core/pull/198991): program selects, comfort / eco temperature numbers
+> - [#199004](https://github.com/home-assistant/core/pull/199004): HVAC mode as one execution
+> - [#199031](https://github.com/home-assistant/core/pull/199031): heating, cooling and override switches
+> - [#199104](https://github.com/home-assistant/core/pull/199104): time program actions
+> - [#199112](https://github.com/home-assistant/core/pull/199112): absence actions
+>
+> Until they are merged and released, a patched copy of the Overkiz integration with all of it is available at
+> [jaroslawp/ha-overkiz-atlantic-zone-control](https://github.com/jaroslawp/ha-overkiz-atlantic-zone-control).
+
 Two Home Assistant dashboard cards for the Atlantic Pass APC Zone Control (Overkiz integration), shipped as one file,
 `overkiz-atlantic-zone-control-cards.js`.
 
