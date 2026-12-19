@@ -52,3 +52,7 @@ cards), embeds the other `translations/<lang>.json` and joins everything into th
 English is the key. Copy `translations/en.json` to `translations/<lang>.json`, translate the values, run `./build.sh`.
 French and Polish are included (not yet reviewed by a native reader). Without rebuilding, a dashboard can also set
 `window.overkizAtlanticZoneControlCardsTranslations = { de: { "English text": "…" } }`.
+
+## Licence
+
+MIT, see `LICENSE`.
