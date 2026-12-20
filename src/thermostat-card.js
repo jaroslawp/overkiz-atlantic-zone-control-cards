@@ -36,7 +36,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "50";
+const ZT_VERSION = "51";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
