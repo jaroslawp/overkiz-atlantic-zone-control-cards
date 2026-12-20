@@ -2329,6 +2329,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
     type: "overkiz-atlantic-zone-control-settings-card",
     name: "Atlantic Zone Control Settings",
     description: "Atlantic Pass APC Zone Control (Overkiz integration): all zones with their schedule, comfort / eco temperatures and mode, the weekly schedules, holiday and system mode.",
+    preview: true,
     // offered in the card picker for the zone control itself (the climate entity that holds the schedules)
     getEntitySuggestion: (hass, entityId) => {
       const st = entityId && entityId.startsWith("climate.") && hass && hass.states[entityId];

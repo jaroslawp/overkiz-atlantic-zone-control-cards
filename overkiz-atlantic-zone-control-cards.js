@@ -2392,6 +2392,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
     type: "overkiz-atlantic-zone-control-settings-card",
     name: "Atlantic Zone Control Settings",
     description: "Atlantic Pass APC Zone Control (Overkiz integration): all zones with their schedule, comfort / eco temperatures and mode, the weekly schedules, holiday and system mode.",
+    preview: true,
     // offered in the card picker for the zone control itself (the climate entity that holds the schedules)
     getEntitySuggestion: (hass, entityId) => {
       const st = entityId && entityId.startsWith("climate.") && hass && hass.states[entityId];
@@ -2439,7 +2440,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "49";
+const ZT_VERSION = "50";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -3966,9 +3967,18 @@ class ZoneThermostatCardEditor extends HTMLElement {
       input[type=color] { width: 40px; height: 32px; padding: 0; border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-sm, 4px); background: none; flex: none; }
       input[type=range] { flex: 1; }
       .hint { grid-column: 1 / -1; color: var(--secondary-text-color); font-size: var(--ha-font-size-s, 12px); }
+      .ac { position: relative; }
+      .sug { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 2px); max-height: 240px; overflow: auto; padding: 4px 0;
+        background: var(--card-background-color, #fff); border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+      .sug[hidden] { display: none; }
+      .sug div { padding: 6px 10px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+      .sug div.act, .sug div:hover { background: color-mix(in srgb, var(--primary-color) 18%, transparent); }
+      .sug .id { color: var(--secondary-text-color); font-size: var(--ha-font-size-s, 12px); }
+      .sug .none { color: var(--secondary-text-color); cursor: default; }
+      mark { background: none; color: var(--primary-color); font-weight: 600; }
     </style>
     <div class="g">
-      <label for="entity">${tr("Entity")}</label><div><input type="text" id="entity" list="ents" autocomplete="off" placeholder="${tra("climate.…")}"><datalist id="ents"></datalist></div>
+      <label for="entity">${tr("Entity")}</label><div class="ac"><input type="text" id="entity" autocomplete="off" placeholder="${tra("climate.…")}"><div class="sug" hidden></div></div>
       <div class="hint">${tr("A zone of the Zone Control, or the zone control itself (then the card shows the system).")}</div>
       <label for="name">${tr("Name")}</label><input type="text" id="name" placeholder="${tra("All Zones / Zone: name")}">
       <label for="show_name">${tr("Show the name")}</label><div class="row"><input type="checkbox" id="show_name"></div>
@@ -3983,7 +3993,20 @@ class ZoneThermostatCardEditor extends HTMLElement {
       <label for="fill_strength">${tr("Colour strength")}</label><div class="row"><input type="range" id="fill_strength" min="20" max="100" step="5"><span id="fs"></span></div>
     </div>`;
     this._root.addEventListener("change", (ev) => this._onChange(ev));
-    this._root.addEventListener("input", (ev) => { if (ev.target.id === "fill_strength" || ev.target.dataset.pick) this._onChange(ev); });
+    this._root.addEventListener("input", (ev) => {
+      if (ev.target.id === "entity") this._suggest(ev.target);
+      else if (ev.target.id === "fill_strength" || ev.target.dataset.pick) this._onChange(ev);
+    });
+    this._root.addEventListener("focusin", (ev) => { if (ev.target.id === "entity") this._suggest(ev.target); });
+    this._root.addEventListener("focusout", (ev) => { if (ev.target.id === "entity") setTimeout(() => this._hideSug(ev.target), 150); });
+    this._root.addEventListener("keydown", (ev) => this._key(ev));
+    // mousedown (not click) so the pick happens before the field loses focus
+    this._root.addEventListener("mousedown", (ev) => {
+      const item = ev.target.closest && ev.target.closest(".sug div[data-id]");
+      if (!item) return;
+      ev.preventDefault();
+      this._pick(item.closest(".ac").querySelector("input"), item.dataset.id);
+    });
     this._fill();
   }
 
@@ -4008,11 +4031,66 @@ class ZoneThermostatCardEditor extends HTMLElement {
     const fs = Number.isFinite(Number(c.fill_strength)) && c.fill_strength !== undefined && c.fill_strength !== "" ? Number(c.fill_strength) : 100;
     set("fill_strength", fs);
     this._root.getElementById("fs").textContent = `${fs} %`;
-    if (this._hass) {
-      const st = this._hass.states;
-      const ids = Object.keys(st).filter((e) => e.startsWith("climate.") && (st[e].attributes.active_heating_time_program !== undefined || st[e].attributes.zones_number !== undefined)).sort();
-      this._root.getElementById("ents").innerHTML = ids.map((e) => `<option value="${ztEsc(e)}">${ztEsc(st[e].attributes.friendly_name || "")}</option>`).join("");
+  }
+
+  // ---- entity suggestions (zones and the zone control first, then the other climates)
+
+  _candidates() {
+    const st = this._hass ? this._hass.states : {};
+    const mine = (e) => st[e].attributes.active_heating_time_program !== undefined || st[e].attributes.zones_number !== undefined;
+    return Object.keys(st).filter((e) => e.startsWith("climate."))
+      .map((e) => ({ id: e, name: st[e].attributes.friendly_name || "", pref: mine(e) }))
+      .sort((a, b) => (b.pref - a.pref) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  }
+
+  _suggest(input) {
+    const box = input.parentElement.querySelector(".sug");
+    const q = input.value.trim().toLowerCase();
+    const all = this._candidates();
+    // a field that holds exactly an entity id shows everything (so it can be changed)
+    const exact = all.some((c) => c.id === input.value.trim());
+    const list = (q && !exact ? all.filter((c) => c.id.includes(q) || c.name.toLowerCase().includes(q)) : all).slice(0, 30);
+    const hl = (t) => {
+      if (!q || exact) return ztEsc(t);
+      const i = t.toLowerCase().indexOf(q);
+      return i < 0 ? ztEsc(t) : ztEsc(t.slice(0, i)) + "<mark>" + ztEsc(t.slice(i, i + q.length)) + "</mark>" + ztEsc(t.slice(i + q.length));
+    };
+    input._sug = list;
+    input._act = list.length ? 0 : -1;
+    box.innerHTML = list.length
+      ? list.map((c, i) => `<div data-id="${ztEsc(c.id)}" class="${i === 0 ? "act" : ""}"><span>${hl(c.name || c.id)}</span><span class="id">${hl(c.id)}</span></div>`).join("")
+      : `<div class="none">${tr("No matching climate entity")}</div>`;
+    box.hidden = false;
+  }
+
+  _hideSug(input) {
+    const box = input.parentElement.querySelector(".sug");
+    if (box) box.hidden = true;
+  }
+
+  _key(ev) {
+    const input = ev.target;
+    if (input.id !== "entity") return;
+    const box = input.parentElement.querySelector(".sug");
+    const list = input._sug || [];
+    if (ev.key === "Escape") { box.hidden = true; return; }
+    if (box.hidden || !list.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      input._act = (input._act + (ev.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+      box.querySelectorAll("div[data-id]").forEach((d, i) => d.classList.toggle("act", i === input._act));
+      box.querySelector("div.act")?.scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (input._act >= 0) this._pick(input, list[input._act].id);
     }
+  }
+
+  _pick(input, id) {
+    this._hideSug(input);
+    input.value = id;
+    this._cfg = { ...this._cfg, entity: id };
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._cfg }, bubbles: true, composed: true }));
   }
 
   // a colour (theme variable, HA colour name, CSS colour) as #rrggbb for the colour box
