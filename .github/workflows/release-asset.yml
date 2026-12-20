@@ -1,0 +1,18 @@
+name: Attach the built card to a release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  asset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - run: ./build.sh
+      - name: Upload the built file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" overkiz-atlantic-zone-control-cards.js --clobber

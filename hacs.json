@@ -1,4 +1,5 @@
 {
   "name": "Overkiz Atlantic Zone Control cards",
-  "filename": "overkiz-atlantic-zone-control-cards.js"
+  "filename": "overkiz-atlantic-zone-control-cards.js",
+  "homeassistant": "2026.12.2"
 }

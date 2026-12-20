@@ -1,0 +1,23 @@
+name: Validate
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: plugin
+  built-file-is-current:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and compare with the committed file
+        run: |
+          ./build.sh
+          git diff --exit-code -- overkiz-atlantic-zone-control-cards.js
