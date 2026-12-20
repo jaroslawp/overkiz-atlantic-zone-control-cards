@@ -611,6 +611,14 @@ class ZoneControlCard extends HTMLElement {
       .tp-m { display: grid; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); gap: var(--ha-space-1, 4px); }
       .tp-h button, .tp-m button { padding: var(--ha-space-1, 4px) 0; min-height: 32px; font-variant-numeric: tabular-nums; }
       .tp-h button.cur, .tp-m button.cur { background: var(--zc-cur-fill); color: var(--zc-fill-text); }
+      .pop.cal { width: 280px; }
+      .cal-h { display: flex; align-items: center; justify-content: space-between; gap: var(--ha-space-2, 8px); }
+      .cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+      .cal-g .wd { text-align: center; color: var(--secondary-text-color, var(--ha-color-text-secondary)); font-size: var(--ha-font-size-s, 12px); padding: 2px 0; }
+      .cal-g button { padding: 0; min-height: 32px; font-variant-numeric: tabular-nums; }
+      .cal-g button.o { opacity: .5; }
+      .cal-g button.td { border-color: var(--primary-color, var(--ha-color-fill-primary-loud-resting)); }
+      .cal-g button.cur { background: var(--zc-cur-fill); color: var(--zc-fill-text); opacity: 1; }
       .tp-w { color: var(--zc-err); font-size: var(--ha-font-size-m, 14px); font-weight: 500; white-space: nowrap; }
       .tp-a .grow { flex: 1; }
       .tp-a { border-top: 1px solid var(--oazc-line, var(--divider-color, var(--ha-color-border-neutral-quiet))); padding-top: var(--ha-space-2, 8px); display: flex; align-items: center; gap: var(--ha-space-2, 8px); }
@@ -1110,8 +1118,33 @@ class ZoneControlCard extends HTMLElement {
     const [date, time] = v ? v.split("T") : ["", ""];
     const dis = disabled ? "disabled" : "";
     // the date is shown in Home Assistant's date format; the browser's own date field (its format cannot be set) only opens the calendar
-    return `<span class="dt ${cls}"><button type="button" class="tchip dchip" data-act="date-open" data-for="${key}" ${dis} aria-label="${tra("{0} date", [esc(label)])}" title="${esc(tip)}">${date ? esc(oazcDate(date)) : "– – –"}</button><input type="date" class="dhid" data-in="${key}" data-part="d" value="${esc(date)}" ${dis} tabindex="-1" aria-hidden="true">
+    const id = `date|${key}`;
+    const open = this._tpOpen === id;
+    return `<span class="dt ${cls}"><span class="tpw"><button type="button" class="tchip dchip" data-act="tp-open" data-tp="${id}" ${dis} aria-haspopup="dialog" aria-expanded="${open}" aria-label="${tra("{0} date", [esc(label)])}" title="${esc(tip)}">${date ? esc(oazcDate(date)) : "– – –"}</button>${open ? this._datePopup(date) : ""}</span><input type="date" class="dhid" data-in="${key}" data-part="d" value="${esc(date)}" ${dis} tabindex="-1" aria-hidden="true">
       ${this._timeChip(key, time, `data-in="${key}"`, "", `${label} time`, disabled, this._absDevTime(key))}</span>`;
+  }
+
+  // calendar popup (own, same look as the time picker): month grid, Monday first; a day shows at once, OK closes, Cancel restores
+  _datePopup(date) {
+    const lang = oazcLang || undefined;
+    const [y, mo] = (this._calMonth || (date || localInput(new Date()).split("T")[0]).slice(0, 7)).split("-").map(Number);
+    const first = new Date(y, mo - 1, 1);
+    const start = new Date(y, mo - 1, 1 - ((first.getDay() + 6) % 7));
+    const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const today = ymd(new Date());
+    const wd = Array.from({ length: 7 }, (_, k) => `<span class="wd" aria-hidden="true">${esc(new Date(2024, 0, 1 + k).toLocaleDateString(lang, { weekday: "narrow" }))}</span>`).join("");
+    const days = Array.from({ length: 42 }, (_, k) => {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + k);
+      const v = ymd(d);
+      const cls = [d.getMonth() !== mo - 1 ? "o" : "", v === today ? "td" : "", v === date ? "cur" : ""].join(" ");
+      return `<button data-act="cal-day" data-d="${v}" class="${cls}" aria-pressed="${v === date}" aria-label="${esc(oazcDate(v))}">${d.getDate()}</button>`;
+    }).join("");
+    return `<div class="pop tp cal" role="dialog" aria-label="${tra("Pick a date")}">
+      <div class="cal-h"><button class="icon" data-act="cal-nav" data-d="-1" aria-label="${tra("Previous month")}">‹</button>
+        <span class="pop-t">${esc(first.toLocaleDateString(lang, { month: "long", year: "numeric" }))}</span>
+        <button class="icon" data-act="cal-nav" data-d="1" aria-label="${tra("Next month")}">›</button></div>
+      <div class="cal-g">${wd}${days}</div>
+      <div class="tp-a"><span class="grow"></span><button data-act="tp-cancel">${tr("Cancel")}</button><button data-act="tp-save" class="tp-ok">${tr("OK")}</button></div></div>`;
   }
 
   // time "chip": shows HH:MM, opens a small picker (hour grid + 00/15/30/45) like the date field's calendar
@@ -1475,11 +1508,6 @@ class ZoneControlCard extends HTMLElement {
       if (!b) return;
     }
     if (!b || b.disabled) return;
-    if (b.dataset.act === "date-open") {
-      const inp = this.shadowRoot.querySelector(`input[data-in="${b.dataset.for}"][data-part="d"]`);
-      try { inp.showPicker(); } catch (_) { inp.focus(); inp.click(); }
-      return;
-    }
     const act = b.dataset.act;
     const z = b.dataset.z ? this._zoneByEntity(b.dataset.z) : null;
     if (this._status && !this._saving && act !== "view" && act !== "ptab" && act !== "pview") this._status = null;
@@ -1517,6 +1545,10 @@ class ZoneControlCard extends HTMLElement {
         if (this._tpOpen === id) { this._tpOpen = null; break; }
         this._tpOpen = id;
         this._tpWarn = null;
+        if (id.startsWith("date|")) {
+          const inp = this.shadowRoot.querySelector(`input[data-in="${id.slice(5)}"][data-part="d"]`);
+          this._calMonth = ((inp && inp.value) || localInput(new Date()).split("T")[0]).slice(0, 7);
+        }
         // what Cancel puts back
         this._tpUndo = { programs: JSON.parse(JSON.stringify(this._edits.programs)), absence: JSON.parse(JSON.stringify(this._edits.absence)) };
         break;
@@ -1531,6 +1563,19 @@ class ZoneControlCard extends HTMLElement {
         const m = act === "tp-m" ? +b.dataset.m : v ? +v.slice(3, 5) : 0;
         this._applyTime(id, fmt(h * 60 + m)); // shown at once; Save closes, Cancel restores
         break;
+      }
+      case "cal-nav": {
+        const [y, m] = this._calMonth.split("-").map(Number);
+        const d = new Date(y, m - 1 + +b.dataset.d, 1);
+        this._calMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        break;
+      }
+      case "cal-day": {
+        const inp = this._tpOpen && this.shadowRoot.querySelector(`input[data-in="${this._tpOpen.slice(5)}"][data-part="d"]`);
+        if (!inp) break;
+        inp.value = b.dataset.d;
+        inp.dispatchEvent(new Event("change", { bubbles: true, composed: true })); // the same path as the browser's own date field
+        return;
       }
       case "tp-save":
         this._tpOpen = null;

@@ -282,5 +282,8 @@
  "{0} up": "augmenter {0}",
  "{0}: pick a colour": "{0} : choisir une couleur",
  "· outside the card": "· hors de la carte",
- "· target": "· consigne"
+ "· target": "· consigne",
+ "Pick a date": "Choisir une date",
+ "Previous month": "Mois précédent",
+ "Next month": "Mois suivant"
 }
