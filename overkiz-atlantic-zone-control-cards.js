@@ -660,14 +660,17 @@ class ZoneControlCard extends HTMLElement {
       .ovr-narrow { display: none; }
       .ovr-btn { width: 64px; padding: var(--ha-space-1, 4px) var(--ha-space-1, 4px); font-variant-numeric: tabular-nums; }
       .ovr-btn.on { background: var(--zc-cur-fill); color: var(--zc-fill-text); }
-      .pop { position: absolute; z-index: 5; right: 0; top: calc(100% + 4px); min-width: 200px; padding: 10px var(--ha-space-3, 12px); border-radius: var(--ha-border-radius-lg, 12px);
-             /* raised surface: the card colour moved 10 % toward the text colour (lighter on dark themes), a clearly visible frame and a two-layer shadow */
-             background: color-mix(in srgb, var(--primary-text-color, #000) 10%, var(--card-background-color, var(--ha-card-background, #fff)));
-             border: 2px solid var(--primary-color, var(--ha-color-fill-primary-loud-resting));
+      /* the popup's surface and frame are drawn by ::after, the page dimming by ::before, both with z-index -1 inside the popup's own stacking
+         context: so the dimming lies UNDER the surface (the popup is not dimmed, no dark square corners) and the surface is rounded */
+      .pop { position: absolute; z-index: 5; right: 0; top: calc(100% + 4px); min-width: 200px; padding: 12px calc(var(--ha-space-3, 12px) + 2px); border-radius: var(--ha-border-radius-lg, 12px);
              box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: var(--ha-space-2, 8px); }
       .pop.up { top: auto; bottom: calc(100% + 4px); }
-      /* dims the page behind the popup: fixed (so a card that clips its content cannot cut it off), behind the popup's own content, and transparent to clicks so a tap outside still closes the popup */
-      .pop::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,.45); pointer-events: none; }
+      /* dims the page behind the popup: fixed (so a card that clips its content cannot cut it off) and transparent to clicks so a tap outside still closes the popup */
+      .pop::before { content: ""; position: fixed; inset: 0; z-index: -2; background: rgba(0,0,0,.45); pointer-events: none; }
+      /* raised surface: the card colour moved 10 % toward the text colour (lighter on dark themes) with a primary-colour frame */
+      .pop::after { content: ""; position: absolute; inset: 0; z-index: -1; box-sizing: border-box; border-radius: inherit; pointer-events: none;
+             background: color-mix(in srgb, var(--primary-text-color, #000) 10%, var(--card-background-color, var(--ha-card-background, #fff)));
+             border: 2px solid var(--primary-color, var(--ha-color-fill-primary-loud-resting)); }
       .tpw { position: relative; display: inline-block; }
       .tchip { font-variant-numeric: tabular-nums; min-width: 62px; }
       .tchip[aria-expanded="true"] { border-color: var(--primary-color, var(--ha-color-fill-primary-loud-resting)); }
@@ -2444,7 +2447,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "53";
+const ZT_VERSION = "54";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
