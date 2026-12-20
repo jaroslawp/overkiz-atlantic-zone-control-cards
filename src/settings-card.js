@@ -600,8 +600,9 @@ class ZoneControlCard extends HTMLElement {
       .pop { position: absolute; z-index: 5; right: 0; top: calc(100% + 4px); min-width: 200px; padding: 10px var(--ha-space-3, 12px); border-radius: var(--ha-border-radius-lg, 12px);
              /* raised surface: the card colour moved 10 % toward the text colour (lighter on dark themes), a clearly visible frame and a two-layer shadow */
              background: color-mix(in srgb, var(--primary-text-color, #000) 10%, var(--card-background-color, var(--ha-card-background, #fff)));
-             border: 1px solid color-mix(in srgb, var(--primary-text-color, #000) 30%, transparent);
-             box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: var(--ha-space-2, 8px); }
+             border: 2px solid var(--primary-color, var(--ha-color-fill-primary-loud-resting));
+             /* the huge spread dims everything around the popup (a scrim without an extra element), then the drop shadows */
+             box-shadow: 0 0 0 100vmax rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: var(--ha-space-2, 8px); }
       .pop.up { top: auto; bottom: calc(100% + 4px); }
       .tpw { position: relative; display: inline-block; }
       .tchip { font-variant-numeric: tabular-nums; min-width: 62px; }
