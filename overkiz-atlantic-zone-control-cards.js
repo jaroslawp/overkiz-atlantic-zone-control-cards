@@ -558,6 +558,14 @@ class ZoneControlCard extends HTMLElement {
       .head + .banners { border-top: 0; margin-top: calc(-1 * var(--ha-space-3, 12px)); }
       .head .tl { display: flex; align-items: center; gap: var(--ha-space-3, 12px); min-width: 0; }
       .sysw { margin-left: auto; display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--ha-space-1, 4px) var(--ha-space-2, 8px); font-weight: normal; }
+      /* phones: the five system modes would be too wide for one line: own full-width line, 3 + 2 buttons in two rows */
+      @container (max-width: 520px) {
+        .sysw { margin-left: 0; width: 100%; justify-content: flex-start; }
+        .seg.sys { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; border-radius: var(--ha-border-radius-xl, 16px) !important; }
+        .seg.sys button { grid-column: span 2; }
+        .seg.sys button:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--oazc-line, var(--divider-color, var(--ha-color-border-neutral-quiet))); }
+        .seg.sys button:nth-child(4) { border-left: 0; }
+      }
       .sysnow { display: inline-flex; align-items: center; gap: 2px; font-size: var(--ha-font-size-s, 12px); font-weight: 500; }
       .sysnow .bi { width: 16px; height: 16px; }
       .notused { font-size: var(--ha-font-size-s, 12px); color: var(--zc-pend); }
@@ -2487,7 +2495,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "56";
+const ZT_VERSION = "57";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
