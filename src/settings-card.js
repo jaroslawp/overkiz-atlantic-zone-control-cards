@@ -55,13 +55,16 @@ const ALERT_ICONS = {
   warn: "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16",
   err: "M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z",
 };
-const TARGET_KINDS = { comfort: "C", eco: "E", override: "M", holiday: "H", drying: "D", off: "O" };
+const TARGET_KINDS = { comfort: "C", eco: "E", manual: "M", override: "T", holiday: "H", drying: "D", off: "O" };
+// what a kind letter stands for (legend, tooltips)
+const KIND_WORDS = { override: "override", drying: "dry" };
 // mdi:thermostat (Material Design Icons, Apache 2.0), inlined so the card needs no HA-internal icon element
 // mdi: thermostat-auto, fire, snowflake, power, close, check, calendar-week, format-list-bulleted (as in the thermostat card)
 const BTN_ICONS = {
   show: "M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z", // eye-outline
   hide: "M2,5.27L3.28,4L20,20.72L18.73,22L15.65,18.92C14.5,19.3 13.28,19.5 12,19.5C7,19.5 2.73,16.39 1,12C1.69,10.24 2.79,8.69 4.19,7.46L2,5.27M12,9A3,3 0 0,1 15,12C15,12.35 14.94,12.69 14.83,13L11,9.17C11.31,9.06 11.65,9 12,9M12,4.5C17,4.5 21.27,7.61 23,12C22.18,14.08 20.79,15.88 19,17.19L17.58,15.76C18.94,14.82 20.06,13.54 20.82,12C19.17,8.64 15.76,6.5 12,6.5C10.91,6.5 9.84,6.68 8.84,7L7.3,5.47C8.74,4.85 10.33,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C12.69,17.5 13.37,17.43 14,17.29L11.72,15C10.29,14.85 9.15,13.71 9,12.28L5.6,8.87C4.61,9.72 3.78,10.78 3.18,12Z", // eye-off-outline
   schedule: "M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z", // clock-outline
+  override: "M6,2H18V8H18V8L14,12L18,16V16H18V22H6V16H6V16L10,12L6,8V8H6V2M16,16.5L12,12.5L8,16.5V20H16V16.5M12,11.5L16,7.5V4H8V7.5L12,11.5M10,6H14V6.75L12,8.75L10,6.75V6Z", // timer-sand
   manual: "M21 7C21 5.62 19.88 4.5 18.5 4.5C18.33 4.5 18.16 4.5 18 4.55V4C18 2.62 16.88 1.5 15.5 1.5C15.27 1.5 15.04 1.53 14.83 1.59C14.46 .66 13.56 0 12.5 0C11.27 0 10.25 .89 10.04 2.06C9.87 2 9.69 2 9.5 2C8.12 2 7 3.12 7 4.5V10.39C6.66 10.08 6.24 9.85 5.78 9.73L5 9.5C4.18 9.29 3.31 9.61 2.82 10.35C2.44 10.92 2.42 11.66 2.67 12.3L5.23 18.73C6.5 21.91 9.57 24 13 24C17.42 24 21 20.42 21 16V7M19 16C19 19.31 16.31 22 13 22C10.39 22 8.05 20.41 7.09 18L4.5 11.45L5 11.59C5.5 11.71 5.85 12.05 6 12.5L7 15H9V4.5C9 4.22 9.22 4 9.5 4S10 4.22 10 4.5V12H12V2.5C12 2.22 12.22 2 12.5 2S13 2.22 13 2.5V12H15V4C15 3.72 15.22 3.5 15.5 3.5S16 3.72 16 4V12H18V7C18 6.72 18.22 6.5 18.5 6.5S19 6.72 19 7V16Z", // hand-back-right-outline
   zoff: "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4M9,9V15H15V9", // stop-circle-outline
   auto: "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22C12.4 22 12.7 22 13.1 21.9L15.4 15.3L14.8 14.7C15.5 14 16 13 16 11.9C16 11.2 15.8 10.5 15.4 9.9L17.6 7.7C18.5 9 19 10.4 19 12H20C20.3 12 20.6 12.1 20.8 12.2C20.8 12.2 20.9 12.2 20.9 12.3C21.3 12.5 21.7 12.9 21.9 13.4C22 12.9 22 12.5 22 12C22 6.5 17.5 2 12 2M14 8.6C13.4 8.2 12.7 8 12 8C9.8 8 8 9.8 8 12C8 13.1 8.4 14.1 9.2 14.8L7.1 16.9C5.8 15.7 5 13.9 5 12C5 8.1 8.1 5 12 5C13.6 5 15 5.5 16.2 6.4L14 8.6M20 14H18L14.8 23H16.7L17.4 21H20.6L21.3 23H23.2L20 14M17.8 19.7L19 16L20.2 19.7H17.8Z",
@@ -919,7 +922,7 @@ class ZoneControlCard extends HTMLElement {
         <div class="h">${tr("Zone")}</div><div class="h" title="${tra("Room temperature now")}">${tr("Now")}</div><div class="h" title="${tra("What the zone aims for right now")}">${tr("Target")}</div><div class="h">${tr("Schedule")}</div><div class="h">${tr("Comfort")}</div><div class="h">${tr("Eco")}</div><div class="h">${tr("Mode")}</div>
         ${rows}
       </div>
-      <div class="klegend"><span>${tr("Target:")}</span>${Object.entries(TARGET_KINDS).map(([k, l]) => `<span><b>${l}</b> ${tr(k === "override" ? "manual" : k === "drying" ? "dry" : k)}</span>`).join("")}<span>${tr("temperatures in °C")}</span></div>
+      <div class="klegend"><span>${tr("Target:")}</span>${Object.entries(TARGET_KINDS).map(([k, l]) => `<span><b>${l}</b> ${tr(KIND_WORDS[k] || k)}</span>`).join("")}<span>${tr("temperatures in °C")}</span></div>
     </section>`;
   }
 
@@ -928,6 +931,7 @@ class ZoneControlCard extends HTMLElement {
   _targetKind(z, view) { // view = the system's operating mode (the target belongs to it, not to the shown temperatures)
     if (z.a.derogation === true) return "override";
     if (this._absenceDev().active || z.a.heating_profile === "absence") return "holiday";
+    if (this._devManual(z)) return "manual";
     const t = num(z.a.current_target_temperature);
     const f = TEMP_FIELDS[view === "cooling" ? "cooling" : "heating"];
     const c = this._zoneDev(z, f.comfort);
@@ -976,7 +980,7 @@ class ZoneControlCard extends HTMLElement {
   }
 
   _kindBadge(kind) {
-    return kind ? `<span class="kind${kind === "drying" ? " dry" : ""}" title="${esc(tr(kind === "override" ? "manual" : kind === "drying" ? "dry" : kind))}">${TARGET_KINDS[kind] || ""}</span>` : "";
+    return kind ? `<span class="kind${kind === "drying" ? " dry" : ""}" title="${esc(tr(KIND_WORDS[kind] || kind))}">${TARGET_KINDS[kind] || ""}</span>` : "";
   }
 
   _overrideBase(z) {
@@ -985,26 +989,33 @@ class ZoneControlCard extends HTMLElement {
     return num(z.a.current_target_temperature) ?? num(mode === "cooling" ? z.a.target_temp_high : z.a.target_temp_low) ?? 20;
   }
 
-  // what a zone does, pending changes included: off | manual | schedule
+  // the zone's own mode on the heating: manual ("manu": one temperature, no schedule) or its schedule
+  _devManual(z) { return z.a.heating_mode === "manu" || z.a.cooling_mode === "manu"; }
+
+  // what a zone does, pending changes included: off | override | manual | schedule
+  // (override = the controller's temporary derogation over the schedule; manual = its manual mode, held until changed)
   _zoneMode(z, e) {
     const val = (f) => (e[f] !== undefined ? e[f] : this._zoneDev(z, f));
     const h = val("heating_on");
     const c = val("cooling_on");
     if ((h !== null || c !== null) && h !== true && c !== true) return "off";
-    if (e.derogation === false) return "schedule";
-    return e.derogation_temperature !== undefined || z.a.derogation === true ? "manual" : "schedule";
+    if (e.derogation_temperature !== undefined) return "override";
+    if (e.zmode) return e.zmode;
+    if (e.derogation === false) return this._devManual(z) ? "manual" : "schedule";
+    if (z.a.derogation === true) return "override";
+    return this._devManual(z) ? "manual" : "schedule";
   }
 
   _hasOnOff(z) { return this._zoneDev(z, "heating_on") !== null || this._zoneDev(z, "cooling_on") !== null; }
 
-  // the temperature a manual period starts with: the running or pending one, else the target, else (zone off: no
-  // target) the last manual temperature, else comfort
+  // the temperature manual mode or an override starts with: the running or pending one, else the target, else (zone off:
+  // no target) the last manual / override temperature, else comfort
   _manualTemp(z, e) {
     const mode = this._mode() === "cooling" ? "cooling" : "heating";
     const [lo, hi] = this._limits(z, mode);
     const ok = (v) => (v !== null && v !== undefined && v >= lo && v <= hi ? v : null);
     const last = num(mode === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
-    const v = e.derogation_temperature ?? (z.a.derogation === true ? ok(last) : null)
+    const v = e.manual_temperature ?? e.derogation_temperature ?? (z.a.derogation === true || this._devManual(z) ? ok(last) : null)
       ?? (this._zoneMode(z, {}) === "off" ? null : ok(num(z.a.current_target_temperature)))
       ?? ok(last) ?? ok(this._zoneDev(z, TEMP_FIELDS[mode].comfort)) ?? lo;
     return Math.min(hi, Math.max(lo, half(v)));
@@ -1013,13 +1024,19 @@ class ZoneControlCard extends HTMLElement {
   // set a zone's mode as pending changes (sent with Apply); choosing what the heating already does leaves nothing pending
   _setZoneMode(z, m, temp) {
     for (const f of ["heating_on", "cooling_on"]) if (this._zoneDev(z, f) !== null) this._setZoneEdit(z, f, m !== "off");
-    const on = z.a.derogation === true;
+    const set = (f, v) => this._setZoneEdit(z, f, v);
+    if (m === "off") { for (const f of ["derogation", "derogation_temperature", "zmode", "manual_temperature"]) set(f, undefined); return; }
+    const ovr = z.a.derogation === true;
+    const man = this._devManual(z);
     const dev = num(this._mode() === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
-    this._setZoneEdit(z, "derogation", m === "schedule" && on ? false : undefined);
-    this._setZoneEdit(z, "derogation_temperature", m === "manual" && !(on && temp === dev) ? temp : undefined);
+    // an override runs over the schedule: from manual mode it goes back to the schedule first (one request)
+    set("derogation", m !== "override" && ovr ? false : undefined);
+    set("derogation_temperature", m === "override" && !(ovr && !man && temp === dev) ? temp : undefined);
+    set("zmode", m === "override" ? (man ? "schedule" : undefined) : (m === "manual") !== man ? m : undefined);
+    set("manual_temperature", m === "manual" && !(man && !ovr && temp === dev) ? temp : undefined);
   }
 
-  _modePending(e) { return e.heating_on !== undefined || e.cooling_on !== undefined || e.derogation !== undefined || e.derogation_temperature !== undefined; }
+  _modePending(e) { return ["heating_on", "cooling_on", "derogation", "derogation_temperature", "zmode", "manual_temperature"].some((f) => e[f] !== undefined); }
 
   _modeHtml(z, e, mode) {
     if (mode !== "heating" && mode !== "cooling") return `<span class="muted">–</span>`;
@@ -1033,39 +1050,42 @@ class ZoneControlCard extends HTMLElement {
     const id = esc(z.entity);
     const pend = this._modePending(e);
     const sent = this._modeSent(z);
-    const label = { schedule: `${bi("schedule")}${tr("Schedule")}`, manual: `${bi("manual")}${t1(this._manualTemp(z, e))}°`, off: `${bi("zoff")}${tr("Off")}` }[m];
-    const tip = { schedule: tr("Follows its schedule"), manual: tr("Manual: holds this temperature until it is ended"), off: tr("This zone is off") }[m]
+    const label = { schedule: `${bi("schedule")}${tr("Schedule")}`, manual: `${bi("manual")}${t1(this._manualTemp(z, e))}°`, override: `${bi("override")}${t1(this._manualTemp(z, e))}°`, off: `${bi("zoff")}${tr("Off")}` }[m];
+    const tip = { schedule: tr("Follows its schedule"), manual: tr("Manual: holds this temperature, without the schedule, until the mode is changed"), override: tr("Override: this temperature over the schedule until it is ended"), off: tr("This zone is off") }[m]
       + (pend ? tr(" (changed, not applied yet)") : "") + tr(". Click to change.");
     const open = this._ovrOpen === z.entity;
-    return `<button class="ovr-btn mode ${pend ? "pend" : sent ? "sent" : m === "manual" ? "on" : ""}" data-act="ovr-open" data-z="${id}" aria-haspopup="dialog" aria-expanded="${open}" title="${esc(tip)}">${label}</button>
+    return `<button class="ovr-btn mode ${pend ? "pend" : sent ? "sent" : m === "manual" || m === "override" ? "on" : ""}" data-act="ovr-open" data-z="${id}" aria-haspopup="dialog" aria-expanded="${open}" title="${esc(tip)}">${label}</button>
       ${open ? this._modePopup(z) : ""}`;
   }
 
   // applied, the heating has not reported it yet
   _modeSent(z) {
-    return [["derogation", z.a.derogation === true], ["heating_on", this._zoneDev(z, "heating_on")], ["cooling_on", this._zoneDev(z, "cooling_on")]]
+    const dev = num(this._mode() === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
+    return [["derogation", z.a.derogation === true], ["heating_on", this._zoneDev(z, "heating_on")], ["cooling_on", this._zoneDev(z, "cooling_on")],
+      ["zmode", this._devManual(z) ? "manual" : "schedule"], ["manual_temperature", dev]]
       .map(([f, dev]) => this._sentState(`${z.entity}|${f}`, dev)).includes("sent");
   }
 
   _modeSeg(z, cur, act, pend, sent) {
     const id = esc(z.entity);
     const btn = (v, label, tip) => `<button data-act="${act}" data-z="${id}" data-v="${v}" class="${cur === v ? (pend ? "sel pend" : sent ? "sel sent" : "sel") : ""}" aria-pressed="${cur === v}" title="${tip}">${bi(v === "off" ? "zoff" : v)}${label}</button>`;
-    return `<span class="seg" role="radiogroup" aria-label="${tra("{0} mode", [esc(z.name)])}">
+    return `<span class="seg zmodes" role="radiogroup" aria-label="${tra("{0} mode", [esc(z.name)])}">
       ${btn("schedule", tr("Schedule"), tr("Follow the schedule (comfort and eco periods)"))}
-      ${btn("manual", tr("Manual"), tr("Hold one temperature until you go back to the schedule"))}
+      ${btn("manual", tr("Manual"), tr("Hold one temperature, without the schedule, until you change the mode"))}
+      ${btn("override", tr("Override"), tr("A temporary temperature over the schedule, until it is ended"))}
       ${this._hasOnOff(z) ? btn("off", tr("Off"), tr("Switch this zone off")) : ""}</span>`;
   }
 
   // the popup works on a draft: OK makes it a pending change, Cancel (Escape, a click outside) drops it
   _modePopup(z) {
     const d = this._md || {};
-    const man = d.mode === "manual";
-    const st = man && z.a.derogation === true ? this._overrideStart(z) : null;
+    const man = d.mode === "manual" || d.mode === "override";
+    const st = d.mode === "override" && z.a.derogation === true ? this._overrideStart(z) : null;
     return `<div class="pop mdp" role="dialog" aria-label="${tra("Mode {0}", [esc(z.name)])}">
       <div class="pop-t">${tr("Mode ·")} ${esc(z.name)}</div>
       ${this._modeSeg(z, d.mode, "md-mode", false)}
-      <div class="md-t ${man ? "" : "dis"}"><span class="muted">${tr("Temperature °C")}</span>${this._stepper("md-temp", z, "derogation_temperature", d.temp, "", tr("Manual"), man ? "" : "disabled", false)}</div>
-      ${st ? `<div class="muted" title="${tra("Manual lasts until it is ended")}">${tr("Manual since")} ${fmt(st.getHours() * 60 + st.getMinutes())}</div>` : ""}
+      <div class="md-t ${man ? "" : "dis"}"><span class="muted">${tr("Temperature °C")}</span>${this._stepper("md-temp", z, "derogation_temperature", d.temp, "", d.mode === "override" ? tr("Override") : tr("Manual"), man ? "" : "disabled", false)}</div>
+      ${st ? `<div class="muted" title="${tra("The heating reports no end time: an override lasts until it is ended")}">${tr("Override since")} ${fmt(st.getHours() * 60 + st.getMinutes())}</div>` : ""}
       <div class="pop-a"><button data-act="ovr-close">${tr("Cancel")}</button><button data-act="md-ok" data-z="${esc(z.entity)}" class="ok">${tr("OK")}</button></div>
     </div>`;
   }
@@ -1076,7 +1096,7 @@ class ZoneControlCard extends HTMLElement {
     const pend = this._modePending(e);
     const sent = !pend && this._modeSent(z);
     return `${this._modeSeg(z, m, "zmode", pend, sent)}
-      ${m === "manual" ? this._stepper("ovr", z, "derogation_temperature", this._manualTemp(z, e), e.derogation_temperature !== undefined ? "pend" : sent ? "sent" : "on-v", tr("Manual"), "", false) : ""}`;
+      ${m === "manual" || m === "override" ? this._stepper("ovr", z, m === "manual" ? "manual_temperature" : "derogation_temperature", this._manualTemp(z, e), e.derogation_temperature !== undefined || e.manual_temperature !== undefined ? "pend" : sent ? "sent" : "on-v", m === "manual" ? tr("Manual") : tr("Override"), "", false) : ""}`;
   }
 
   _holidayHtml(ab) {
@@ -1540,11 +1560,16 @@ class ZoneControlCard extends HTMLElement {
         const mode = this._mode();
         const [lo, hi] = this._limits(z, mode);
         const dev = num(mode === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
-        const cur = this._manualTemp(z, this._zoneEdit(z));
-        this._setZoneEdit(z, "derogation", undefined);
+        const e = this._zoneEdit(z);
+        const cur = this._manualTemp(z, e);
         const v = Math.min(hi, Math.max(lo, half(cur + +b.dataset.d)));
-        // back at the active override's value = no change (the controller rejects a no-op)
-        this._setZoneEdit(z, "derogation_temperature", z.a.derogation === true && v === dev ? undefined : v);
+        // back at the running value = no change (the controller rejects a no-op)
+        if (this._zoneMode(z, e) === "manual") {
+          this._setZoneEdit(z, "manual_temperature", this._devManual(z) && z.a.derogation !== true && !e.zmode && v === dev ? undefined : v);
+          break;
+        }
+        this._setZoneEdit(z, "derogation", undefined);
+        this._setZoneEdit(z, "derogation_temperature", z.a.derogation === true && !e.zmode && v === dev ? undefined : v);
         break;
       }
       case "tp-open": {
@@ -1606,7 +1631,7 @@ class ZoneControlCard extends HTMLElement {
       }
       case "zmode": {
         const e = this._zoneEdit(z);
-        this._setZoneMode(z, b.dataset.v, b.dataset.v === "manual" ? this._manualTemp(z, e) : undefined);
+        this._setZoneMode(z, b.dataset.v, b.dataset.v === "manual" || b.dataset.v === "override" ? this._manualTemp(z, e) : undefined);
         break;
       }
       case "md-mode":
@@ -1619,7 +1644,7 @@ class ZoneControlCard extends HTMLElement {
         break;
       }
       case "md-ok":
-        if (this._md) this._setZoneMode(z, this._md.mode, this._md.mode === "manual" ? this._md.temp : undefined);
+        if (this._md) this._setZoneMode(z, this._md.mode, this._md.mode === "manual" || this._md.mode === "override" ? this._md.temp : undefined);
         this._ovrOpen = null;
         break;
       case "ovr-open":
@@ -1840,13 +1865,15 @@ class ZoneControlCard extends HTMLElement {
         calls.push({ label: `${z.name} ${l}`, domain: "number", service: "set_value", data: { entity_id: numEnt, value: ze[f] },
           ent: z.entity, desc: `${z.name}: ${l} ${t1(ze[f])}°`, expect: (c) => c.some((x) => /^set(Comfort|Eco)(Heating|Cooling)TargetTemperature/.test(x)), done: sentField(f, ze[f]) });
       }
+      if (ze.zmode !== undefined) data.mode = ze.zmode;
+      if (ze.manual_temperature !== undefined) data.manual_temperature = ze.manual_temperature;
       if (ze.derogation_temperature !== undefined) data.derogation_temperature = ze.derogation_temperature;
       if (ze.derogation === false) {
         const ovrEnt = this._zoneEnt(z, "derogation");
         if (ovrEnt) {
           viaEntity.push("derogation");
-          calls.push({ label: `${z.name} manual`, domain: "switch", service: "turn_off", data: { entity_id: ovrEnt },
-            ent: z.entity, desc: `${z.name}: manual ended`, expect: (c) => c.includes("setDerogationOnOffState"), done: sentField("derogation", false) });
+          calls.push({ label: `${z.name} override`, domain: "switch", service: "turn_off", data: { entity_id: ovrEnt },
+            ent: z.entity, desc: `${z.name}: override ended`, expect: (c) => c.includes("setDerogationOnOffState"), done: sentField("derogation", false) });
         } else data.derogation = false;
       }
       for (const [f, l, cmd] of [["heating_on", "heating", "setHeatingOnOffState"], ["cooling_on", "cooling", "setCoolingOnOffState"]]) {
@@ -1862,14 +1889,16 @@ class ZoneControlCard extends HTMLElement {
       if (ze.program !== undefined && !viaEntity.includes("program")) parts.push(tr("schedule P{0}", [ze.program]));
       for (const [f, l] of [["comfort_heating", "comfort"], ["eco_heating", "eco"], ["comfort_cooling", "cooling comfort"], ["eco_cooling", "cooling eco"]])
         if (ze[f] !== undefined && !viaEntity.includes(f)) parts.push(`${l} ${t1(ze[f])}°`);
-      if (ze.derogation_temperature !== undefined) parts.push(tr("manual {0}°", [t1(ze.derogation_temperature)]));
-      if (ze.derogation === false && !viaEntity.includes("derogation")) parts.push("manual ended");
+      if (ze.zmode !== undefined) parts.push(ze.zmode === "manual" ? "manual mode" : "back to the schedule");
+      if (ze.manual_temperature !== undefined) parts.push(tr("manual {0}°", [t1(ze.manual_temperature)]));
+      if (ze.derogation_temperature !== undefined) parts.push(tr("override {0}°", [t1(ze.derogation_temperature)]));
+      if (ze.derogation === false && !viaEntity.includes("derogation")) parts.push("override ended");
       if (ze.heating_on !== undefined && !viaEntity.includes("heating_on")) parts.push(`heating ${ze.heating_on ? "on" : "off"}`);
       if (ze.cooling_on !== undefined && !viaEntity.includes("cooling_on")) parts.push(`cooling ${ze.cooling_on ? "on" : "off"}`);
       if (Object.keys(data).length > 1) calls.push({
         label: z.name, service: "set_zone_settings", data,
         ent: z.entity, desc: `${z.name}: ${parts.join(", ")}`,
-        expect: (c) => c.some((x) => /^set(Active|Comfort|Eco|Heating|Cooling|Derogation)/.test(x)),
+        expect: (c) => c.some((x) => /^set(Active|Comfort|Eco|Heating|Cooling|Derogation|PassAPC)/.test(x)),
         done: () => {
           const now = Date.now();
           const cur = this._edits.zones[z.entity] || {};
@@ -2050,8 +2079,12 @@ class ZoneControlCard extends HTMLElement {
               if ("auto_switch" in prev && (prev.auto_switch !== at.auto_switch || prev.operating_mode !== at.operating_mode))
                 out.push(`System: ${at.auto_switch === "on" ? "auto" : at.operating_mode === "stop" ? "off" : at.operating_mode}`);
             } else {
-              if (prev.derogation === false && at.derogation === true) out.push(`manual ${t1(at.heating_target_temperature)}° started`);
-              if (prev.derogation === true && at.derogation === false) out.push("manual ended");
+              if (prev.derogation === false && at.derogation === true) out.push(`override ${t1(at.heating_target_temperature)}° started`);
+              if (prev.derogation === true && at.derogation === false) out.push("override ended");
+              if (prev.heating_mode && at.heating_mode && prev.heating_mode !== at.heating_mode)
+                out.push(at.heating_mode === "manu" ? `manual mode ${t1(at.heating_target_temperature)}°` : "back to the schedule");
+              else if (at.heating_mode === "manu" && prev.heating_target_temperature !== undefined && prev.heating_target_temperature !== at.heating_target_temperature && !at.derogation)
+                out.push(`manual ${t1(prev.heating_target_temperature)}° → ${t1(at.heating_target_temperature)}°`);
               if ("heating_on" in prev && prev.heating_on !== at.heating_on) out.push(`heating ${at.heating_on ? "on" : "off"}`);
               if ("cooling_on" in prev && prev.cooling_on !== at.cooling_on) out.push(`cooling ${at.cooling_on ? "on" : "off"}`);
               if (prev.active_heating_time_program !== undefined && prev.active_heating_time_program !== at.active_heating_time_program)

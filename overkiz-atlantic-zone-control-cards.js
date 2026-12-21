@@ -11,9 +11,8 @@
  * translations/en.json lists every text (written by build.sh): copy it to <language>.json and replace the values.
  */
 // texts that reach tr() through a variable (day names, kinds…): listed here so build.sh puts them into translations/en.json
-const OAZC_VARIABLE_TEXTS = /*EXTRA*/["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Comfort", "Eco", "Manual", "Holiday", "comfort", "eco", "manual",
-  "holiday", "off", "on", "Heating", "Cooling", "Off / inactive", "Error", "heating", "cooling", "dry", "drying", "Drying"]/*END-EXTRA*/;
-const OAZC_TRANSLATIONS = {"fr":{" (changed, not applied yet)":" (modifié, pas encore appliqué)"," (it switches between heating and cooling by itself)":" (il bascule seul entre chauffage et rafraîchissement)"," The system is {0} now{1}.":" Le système est en mode {0} actuellement{1}.","(applied, waiting for the heating)":"(appliqué, en attente du chauffage)","(saved, but the heating has not confirmed it)":"(enregistré, mais le chauffage ne l'a pas confirmé)",". Click to change.":". Cliquez pour modifier.","0.5° higher":"0,5° de plus","0.5° lower":"0,5° de moins","7 days":"7 jours","A Home Assistant colour name (red, teal, deep-orange…) or a CSS colour. Empty = the theme's colour.":"Un nom de couleur Home Assistant (red, teal, deep-orange…) ou une couleur CSS. Vide = la couleur du thème.","A zone of the Zone Control, or the zone control itself (then the card shows the system).":"Une zone du Zone Control, ou le Zone Control lui-même (la carte affiche alors le système).","Activity":"Activité","Activity list":"Liste d'activité","Add a comfort period":"Ajouter une période confort","Add a zone…":"Ajouter une zone…","Advanced":"Avancé","All Zones":"Toutes les zones","All Zones / Zone: name":"Toutes les zones / Zone : nom","all zones at the holiday temperature":"toutes les zones à la température de vacances","Applied":"Appliqué","applied":"appliqué","Applied ({0} call{1}). Checking with the heating…":"Appliqué (requêtes : {0}). Vérification auprès du chauffage…","Applied. The heating confirms within a minute or two.":"Appliqué. Le chauffage confirme d'ici une à deux minutes.","Applied. The heating reports the new target in about a minute…":"Appliqué. Le chauffage indique la nouvelle consigne dans environ une minute…","Applied: confirmed by the heating ({0} requests).":"Appliqué : confirmé par le chauffage ({0} requêtes).","Applied: confirmed by the heating.":"Appliqué : confirmé par le chauffage.","Apply":"Appliquer","Apply delay (s)":"Délai entre requêtes (s)","Applying {0} ({1}/{2})…":"Application de {0} ({1}/{2})…","Applying {0} failed: {1}. Nothing after it was sent; the pending changes are kept.":"Échec de l'application de {0} : {1}. Rien n'a été envoyé ensuite ; les modifications en attente sont conservées.","Applying…":"Application…","Atlantic Zone Control Settings":"Réglages Atlantic Zone Control","Automatic (every zone of the controller); change it to fix the list":"Automatique (toutes les zones du régulateur) ; modifiez pour figer la liste","Cancel":"Annuler","Changed here, not applied yet":"Modifié ici, pas encore appliqué","Choose when the holiday ends.":"Choisissez la fin des vacances.","Close":"Fermer","Colour strength":"Intensité des couleurs","Colours":"Couleurs","Comfort":"Confort","comfort":"confort","Comfort / Eco for":"Confort / Éco pour","Comfort and eco temperatures shown":"Températures confort et éco affichées","comfort ·":"confort ·","Cool":"Froid","Cooling":"Rafraîchissement","cooling":"rafraîchissement","Cooling off":"Rafraîchissement arrêté","Cooling only":"Rafraîchissement uniquement","Copy Monday to Tuesday–Friday":"Copier lundi vers mardi–vendredi","Copy Saturday to Sunday":"Copier samedi vers dimanche","Copy:":"Copier :","could not be loaded":"chargement impossible","current":"actuel","Currently {0} °C":"Actuellement {0} °C","Days":"Jours","days":"jours","Days from the start (or from now) to the end. Changing it sets the end; with no holiday it starts one from now":"Jours du début (ou de maintenant) à la fin. Le modifier change la date de fin ; sans vacances, il en démarre dès maintenant","Delete this comfort period":"Supprimer cette période confort","Delete {0} comfort period {1}":"Supprimer la période confort {1} de {0}","drag it to move, drag its edges to resize, click an empty spot to add one, × to delete.":"faites-la glisser pour la déplacer, tirez ses bords pour la redimensionner, cliquez sur un espace vide pour en ajouter une, × pour supprimer.","Drop the change":"Abandonner la modification","Dry":"Sec","dry":"déshumidification","dry ·":"déshu. ·","Drying":"Déshumidification","drying":"déshumidification","Drying only":"Déshumidification uniquement","e.g. /lovelace/heating":"p. ex. /lovelace/heating","Each bar is a comfort period, up to {0} a day (eco outside them):":"Chaque barre est une période confort, jusqu'à {0} par jour (éco en dehors) :","eco":"éco","Eco":"Éco","eco ·":"éco ·","Empty: the settings icon opens the Atlantic Zone Control Settings card over this page. With a path, it opens that dashboard view instead: the part of the view's address after the host, for example /lovelace/heating or /my-dashboard/zone-control.":"Vide : l'icône des réglages ouvre la carte Réglages Atlantic Zone Control par-dessus cette page. Avec un chemin, elle ouvre cette vue du tableau de bord : la partie de l'adresse après l'hôte, par exemple /lovelace/heating ou /my-dashboard/zone-control.","End":"Fin","Entity":"Entité","Entity {0} not found":"Entité {0} introuvable","Error":"Erreur","Fill strength":"Intensité du remplissage","Fixed list":"Liste fixe","Follow the schedule (comfort and eco periods)":"Suivre le programme (périodes confort et éco)","Follows its schedule":"Suit son programme","Fri":"ven.","From":"Du","From now: the holiday starts when you press Apply. Pick a date and time to start later.":"Dès maintenant : les vacances commencent quand vous appuyez sur Appliquer. Choisissez une date et une heure pour commencer plus tard.","Heat":"Chaud","heating":"chauffage","Heating":"Chauffage","Heating off":"Chauffage arrêté","Heating only":"Chauffage uniquement","Hide":"Masquer","History of the last 24 hours":"Historique des dernières 24 heures","Hold one temperature until you go back to the schedule":"Maintenir une température jusqu'au retour au programme","Holiday":"Vacances","holiday":"vacances","Holiday end":"Fin des vacances","Holiday on: from now for the chosen number of days, or between the dates above":"Vacances activées : dès maintenant pour le nombre de jours choisi, ou entre les dates ci-dessus","Holiday planned from {0} to {1}, at {2}°.":"Vacances prévues du {0} au {1}, à {2}°.","Holiday planned from {0} to {1}.":"Vacances prévues du {0} au {1}.","Holiday planned from {0}.":"Vacances prévues à partir du {0}.","Holiday start":"Début des vacances","Holiday temperature down":"Baisser la température de vacances","Holiday temperature up":"Augmenter la température de vacances","Holiday until {0}: all zones at {1}°.":"Vacances jusqu'au {0} : toutes les zones à {1}°.","holiday ·":"vacances ·","Holiday{0}: all zones are kept at the holiday temperature.":"Vacances{0} : toutes les zones sont maintenues à la température de vacances.","Holiday{0}: the zone is kept at the holiday temperature. End the holiday in Zone Control to change it.":"Vacances{0} : la zone est maintenue à la température de vacances. Terminez les vacances dans Zone Control pour la modifier.","Hour":"Heure","How much colour in the fills; the rest is white (pastel). 100 = full colour.":"Part de couleur dans les remplissages ; le reste est blanc (pastel). 100 = couleur pleine.","In Auto the system is {0} now":"En Auto, le système est actuellement en mode {0}","Invalid date.":"Date invalide.","Last 24 hours: what the system did and the room temperature of each zone":"Dernières 24 heures : ce qu'a fait le système et la température ambiante de chaque zone","Last:":"Dernier :","Latest end 23:59":"Fin au plus tard 23:59","Leave the date empty to start when you press Apply":"Laissez la date vide pour commencer quand vous appuyez sur Appliquer","Length":"Durée","List":"Liste","List: pick the times":"Liste : choisir les heures","Loading data from the heating…":"Chargement des données du chauffage…","Loading the last 24 hours…":"Chargement des dernières 24 heures…","loading…":"chargement…","Look":"Apparence","Lower the manual temperature by 0.5°":"Baisser la température manuelle de 0,5°","manual":"manuel","Manual":"Manuel","Manual lasts until it is ended":"Le mode manuel dure jusqu'à ce qu'il soit arrêté","Manual since":"Manuel depuis","Manual temperature":"Température manuelle","manual {0}°":"manuel {0}°","manual ·":"manuel ·","Manual: holds this temperature until it is ended":"Manuel : maintient cette température jusqu'à son arrêt","Material (filled, no outlines)":"Material (formes pleines, sans contours)","Mon":"lun.","Mon › Tue–Fri":"lun. › mar.–ven.","Move down":"Descendre","Move up":"Monter","Name":"Nom","New manual temperature, not sent yet":"Nouvelle température manuelle, pas encore envoyée","next change {0}":"prochain changement {0}","Next month":"Mois suivant","Next schedule change":"Prochain changement du programme","no comfort period in this programme":"aucune période confort dans ce programme","No heating or cooling":"Ni chauffage ni rafraîchissement","No history for the last 24 hours.":"Pas d'historique pour les dernières 24 heures.","No holiday (cancels a running or planned one on Apply)":"Pas de vacances (annule des vacances en cours ou prévues à l'application)","No holiday planned.":"Pas de vacances prévues.","No matching climate entity":"Aucune entité climate correspondante","No overlap":"Pas de chevauchement","No pending changes":"Aucune modification en attente","no zone":"aucune zone","Not changed with this card (room control, app or automation)":"Non modifié avec cette carte (commande dans la pièce, application ou automatisation)","not in use now":"non utilisé actuellement","Nothing in this period.":"Rien sur cette période.","Now":"Actuel","Now line":"Ligne de l'heure actuelle","Now: heating {0}, cooling {1}. Choose a mode to set both.":"Actuellement : chauffage {0}, rafraîchissement {1}. Choisissez un mode pour régler les deux.","Off":"Arrêt","off":"arrêt","Off / inactive":"Arrêt / inactif","off · time = next change · temperatures in °C":"arrêt · heure = prochain changement · températures en °C","On":"Marche","on":"marche","On holiday since {0}, until {1}, at {2}°.":"En vacances depuis le {0}, jusqu'au {1}, à {2}°.","Open Home Assistant's History page":"Ouvrir la page Historique de Home Assistant","Pause between the requests of one Apply (one per changed schedule, zone and the holiday). The Atlantic cloud is rate limited and refuses bursts; 2 s is proven to work. Lower values are untested.":"Pause entre les requêtes d'une application (une par programme modifié, par zone et pour les vacances). Le cloud Atlantic limite le débit et refuse les rafales ; 2 s fonctionne de façon éprouvée. Les valeurs plus basses ne sont pas testées.","Pending":"En attente","pending":"en attente","Period":"Période","Pick a date":"Choisir une date","Pick a time":"Choisir une heure","Picker, a colour name (red, deep-orange, primary…) or any CSS colour; empty = theme.":"Sélecteur, un nom de couleur (red, deep-orange, primary…) ou toute couleur CSS ; vide = thème.","Previous month":"Mois précédent","Raise the manual temperature by 0.5°":"Augmenter la température manuelle de 0,5°","Rejected by the heating: {0}.":"Refusé par le chauffage : {0}.","Remove":"Retirer","Room":"Pièce","Room temperature now":"Température ambiante actuelle","Room temperature of the last 24 hours with the comfort and eco temperatures":"Température ambiante des dernières 24 heures avec les températures confort et éco","Room: {0} °C":"Pièce : {0} °C","Sat":"sam.","Sat › Sun":"sam. › dim.","Schedule":"Programme","schedule P{0}":"programme P{0}","Schedule view":"Vue des programmes","Schedule: {0} since {1}; the heating still reports {2}. The Atlantic cloud may not have reported the switch yet.":"Programme : {0} depuis {1} ; le chauffage indique encore {2}. Le cloud Atlantic n'a peut-être pas encore signalé le changement.","Schedules":"Programmes","Sending {0} failed: {1}. It was not applied.":"Échec de l'envoi de {0} : {1}. Non appliqué.","Sending {0}{1}…":"Envoi de {0}{1}…","Sent, waiting for the heating to confirm":"Envoyé, en attente de la confirmation du chauffage","Sent. Waiting for the heating to confirm…":"Envoyé. En attente de la confirmation du chauffage…","Settings view (optional)":"Vue des réglages (facultatif)","Show":"Afficher","Show and edit the {0} temperatures.":"Afficher et modifier les températures de {0}.","Show every zone of the controller again":"Afficher de nouveau toutes les zones du régulateur","Show more":"Afficher plus","Show the history icon":"Afficher l'icône d'historique","Show the name":"Afficher le nom","Show the settings icon":"Afficher l'icône des réglages","Shown in this order. Without a list the card shows every zone of the controller.":"Affichées dans cet ordre. Sans liste, la carte affiche toutes les zones du régulateur.","Start":"Début","Start before end, no overlap, last end 23:59":"Début avant la fin, pas de chevauchement, fin au plus tard 23:59","Status:":"État :","Sun":"dim.","Switch the whole system off":"Arrêter tout le système","Switch this zone off":"Arrêter cette zone","Switches between heating and cooling by itself":"Bascule seul entre chauffage et rafraîchissement","System mode":"Mode du système","System off":"Système arrêté","System: {0}":"Système : {0}","Target":"Consigne","Target:":"Consigne :","Temperature °C":"Température °C","temperatures in °C":"températures en °C","The Atlantic cloud is not responding: {0} unavailable, values may be old. Changes can't be saved until it is back.":"Le cloud Atlantic ne répond pas : {0} indisponible, les valeurs peuvent être anciennes. Les modifications ne peuvent pas être enregistrées avant son retour.","The Atlantic Zone Control Settings card is not loaded (install overkiz-atlantic-zone-control-cards.js).":"La carte Réglages Atlantic Zone Control n'est pas chargée (installez overkiz-atlantic-zone-control-cards.js).","The controller reports error {0}. Check the Cozytouch app or the controller for details.":"Le régulateur signale l'erreur {0}. Consultez l'application Cozytouch ou le régulateur pour plus de détails.","The heating chooses heating or cooling itself":"Le système choisit lui-même chauffage ou rafraîchissement","The heating did not confirm within {0} s. The card shows what it reports now.":"Le chauffage n'a pas confirmé en {0} s. La carte affiche ce qu'il indique maintenant.","The heating did not confirm {0} within 20 s. Nothing after it was sent; the other pending changes are kept.":"Le chauffage n'a pas confirmé {0} en 20 s. Rien n'a été envoyé ensuite ; les autres modifications en attente sont conservées.","The heating did not confirm {0} within {1} s. The rest was not sent; the card shows what it reports now.":"Le chauffage n'a pas confirmé {0} en {1} s. Le reste n'a pas été envoyé ; la carte affiche ce qu'il indique maintenant.","The heating reports error {0}. Check the controller or the Cozytouch app.":"Le chauffage signale l'erreur {0}. Consultez le régulateur ou l'application Cozytouch.","The heating system is drying. Choose another mode in Zone Control to heat or cool this zone.":"Le système de chauffage est en déshumidification. Choisissez un autre mode dans Zone Control pour chauffer ou rafraîchir cette zone.","The heating system is off. Switch it on in Zone Control to heat or cool this zone.":"Le système de chauffage est arrêté. Mettez-le en marche dans Zone Control pour chauffer ou rafraîchir cette zone.","The holiday end is in the past.":"La fin des vacances est dans le passé.","The holiday must end after it starts.":"Les vacances doivent se terminer après leur début.","The holiday will be cancelled on Apply.":"Les vacances seront annulées à l'application.","the manual temperature":"la température manuelle","the return to the schedule":"le retour au programme","The settings card could not be opened: {0}":"Impossible d'ouvrir la carte des réglages : {0}","The system is off: no heating or cooling. Choose Auto or Heat above and press Apply to turn it on.":"Le système est arrêté : ni chauffage ni rafraîchissement. Choisissez Auto ou Chaud ci-dessus et appuyez sur Appliquer pour le mettre en marche.","The system is {0} now: the {1} temperatures take effect when it is {2}":"Le système est actuellement en mode {0} : les températures de {1} s'appliquent quand il est en mode {2}","the system mode":"le mode du système","the system mode (heating first)":"le mode du système (chauffage d'abord)","The temperature this zone is driven to now":"La température visée actuellement par cette zone","The zone control is not available. Home Assistant shows the last known values; changes can't be sent.":"Le Zone Control n'est pas disponible. Home Assistant affiche les dernières valeurs connues ; les modifications ne peuvent pas être envoyées.","The zone is not available. Home Assistant shows the last known values; changes can't be sent.":"La zone n'est pas disponible. Home Assistant affiche les dernières valeurs connues ; les modifications ne peuvent pas être envoyées.","the zone on/off":"la marche/arrêt de la zone","theme":"thème","theme default":"valeur du thème","Thermostat dial":"Cadran du thermostat","Thermostat icon":"Icône de thermostat","This zone is off":"Cette zone est arrêtée","Thu":"jeu.","Title":"Titre","To":"Au","touch and hold a bar to select it (or an empty spot to add one), then drag it or its round handles; tap elsewhere to finish, × to delete.":"touchez une barre de façon prolongée pour la sélectionner (ou un espace vide pour en ajouter une), puis faites-la glisser, elle ou ses poignées rondes ; touchez ailleurs pour terminer, × pour supprimer.","Tue":"mar.","Unavailable":"Indisponible","Up to {0} comfort periods a day, 15-minute steps; eco outside them.":"Jusqu'à {0} périodes confort par jour, par pas de 15 minutes ; éco en dehors.","Use automatic":"Utiliser la liste automatique","used by":"utilisé par","Wed":"mer.","Week":"Semaine","Week (default)":"Semaine (par défaut)","Week chart: drag the comfort periods":"Vue semaine : faites glisser les périodes confort","What the heating has now":"Ce que le chauffage a actuellement","What the zone aims for right now":"Ce que la zone vise en ce moment","Zone control":"Zone Control","Zone Control settings":"Réglages Zone Control","Zone Control settings: schedules, comfort and eco temperatures, holiday, all zones":"Réglages Zone Control : programmes, températures confort et éco, vacances, toutes les zones","Zone {0} was not found. Check the entity of this card.":"Zone {0} introuvable. Vérifiez l'entité de cette carte.","Zone: {0}":"Zone : {0}","{0} (auto switch)":"{0} (bascule automatique)","{0} comfort period {1} {2}":"{0} période confort {1} {2}","{0} cooling schedule":"programme de rafraîchissement {0}","{0} date":"date {0}","{0} does not fit: comfort periods must not overlap and the last end is 23:59.":"{0} ne convient pas : les périodes confort ne doivent pas se chevaucher et la dernière fin est 23:59.","{0} down":"baisser {0}","{0} mode":"mode {0}","{0} pending change{1} (kept in this browser tab, also through a reload)":"Modifications en attente : {0} (conservées dans cet onglet, même après un rechargement)","{0} picker":"sélecteur {0}","{0} schedule":"programme {0}","{0} up":"augmenter {0}","{0}: pick a colour":"{0} : choisir une couleur","· outside the card":"· hors de la carte","· target":"· consigne"},"pl":{" (changed, not applied yet)":" (zmienione, jeszcze nie zastosowane)"," (it switches between heating and cooling by itself)":" (sam przełącza między ogrzewaniem a chłodzeniem)"," The system is {0} now{1}.":" System jest teraz w trybie: {0}{1}.","(applied, waiting for the heating)":"(zastosowano, oczekiwanie na ogrzewanie)","(saved, but the heating has not confirmed it)":"(zapisano, ale ogrzewanie tego nie potwierdziło)",". Click to change.":". Kliknij, aby zmienić.","0.5° higher":"0,5° wyżej","0.5° lower":"0,5° niżej","7 days":"7 dni","A Home Assistant colour name (red, teal, deep-orange…) or a CSS colour. Empty = the theme's colour.":"Nazwa koloru Home Assistant (red, teal, deep-orange…) lub kolor CSS. Puste = kolor motywu.","A zone of the Zone Control, or the zone control itself (then the card shows the system).":"Strefa Zone Control albo sam Zone Control (wtedy karta pokazuje system).","Activity":"Aktywność","Activity list":"Lista aktywności","Add a comfort period":"Dodaj okres komfortu","Add a zone…":"Dodaj strefę…","Advanced":"Zaawansowane","All Zones":"Wszystkie strefy","All Zones / Zone: name":"Wszystkie strefy / Strefa: nazwa","all zones at the holiday temperature":"wszystkie strefy w temperaturze urlopowej","Applied":"Zastosowane","applied":"zastosowane","Applied ({0} call{1}). Checking with the heating…":"Zastosowano (żądania: {0}). Sprawdzanie w ogrzewaniu…","Applied. The heating confirms within a minute or two.":"Zastosowano. Ogrzewanie potwierdzi w ciągu minuty lub dwóch.","Applied. The heating reports the new target in about a minute…":"Zastosowano. Ogrzewanie poda nową temperaturę zadaną za około minutę…","Applied: confirmed by the heating ({0} requests).":"Zastosowano: potwierdzone przez ogrzewanie (żądania: {0}).","Applied: confirmed by the heating.":"Zastosowano: potwierdzone przez ogrzewanie.","Apply":"Zastosuj","Apply delay (s)":"Odstęp między żądaniami (s)","Applying {0} ({1}/{2})…":"Stosowanie: {0} ({1}/{2})…","Applying {0} failed: {1}. Nothing after it was sent; the pending changes are kept.":"Nie udało się zastosować: {0}: {1}. Nic więcej nie wysłano; oczekujące zmiany zostały zachowane.","Applying…":"Stosowanie…","Atlantic Zone Control Settings":"Ustawienia Atlantic Zone Control","Automatic (every zone of the controller); change it to fix the list":"Automatycznie (wszystkie strefy sterownika); zmień, aby ustalić listę","Cancel":"Anuluj","Changed here, not applied yet":"Zmienione tutaj, jeszcze nie zastosowane","Choose when the holiday ends.":"Wybierz koniec urlopu.","Close":"Zamknij","Colour strength":"Intensywność kolorów","Colours":"Kolory","Comfort":"Komfort","comfort":"komfort","Comfort / Eco for":"Komfort / Eko dla","Comfort and eco temperatures shown":"Pokazywane temperatury komfortu i eko","comfort ·":"komfort ·","Cool":"Chłodzenie","Cooling":"Chłodzenie","cooling":"chłodzenie","Cooling off":"Chłodzenie wyłączone","Cooling only":"Tylko chłodzenie","Copy Monday to Tuesday–Friday":"Skopiuj poniedziałek na wtorek–piątek","Copy Saturday to Sunday":"Skopiuj sobotę na niedzielę","Copy:":"Kopiuj:","could not be loaded":"nie udało się wczytać","current":"bieżące","Currently {0} °C":"Obecnie {0} °C","Days":"Dni","days":"dni","Days from the start (or from now) to the end. Changing it sets the end; with no holiday it starts one from now":"Dni od początku (lub od teraz) do końca. Zmiana ustawia datę końca; bez urlopu zaczyna go od teraz","Delete this comfort period":"Usuń ten okres komfortu","Delete {0} comfort period {1}":"Usuń okres komfortu {1}: {0}","drag it to move, drag its edges to resize, click an empty spot to add one, × to delete.":"przeciągnij, aby przesunąć; przeciągnij krawędź, aby zmienić długość; kliknij puste miejsce, aby dodać; × usuwa.","Drop the change":"Porzuć zmianę","Dry":"Osuszanie","dry":"osuszanie","dry ·":"osuszanie ·","Drying":"Osuszanie","drying":"osuszanie","Drying only":"Tylko osuszanie","e.g. /lovelace/heating":"np. /lovelace/heating","Each bar is a comfort period, up to {0} a day (eco outside them):":"Każdy pasek to okres komfortu, do {0} dziennie (poza nimi eko):","eco":"eko","Eco":"Eko","eco ·":"eko ·","Empty: the settings icon opens the Atlantic Zone Control Settings card over this page. With a path, it opens that dashboard view instead: the part of the view's address after the host, for example /lovelace/heating or /my-dashboard/zone-control.":"Puste: ikona ustawień otwiera kartę Ustawienia Atlantic Zone Control nad tą stroną. Ze ścieżką otwiera ten widok pulpitu: część adresu po nazwie hosta, na przykład /lovelace/heating lub /my-dashboard/zone-control.","End":"Koniec","Entity":"Encja","Entity {0} not found":"Nie znaleziono encji {0}","Error":"Błąd","Fill strength":"Intensywność wypełnienia","Fixed list":"Stała lista","Follow the schedule (comfort and eco periods)":"Według harmonogramu (okresy komfortu i eko)","Follows its schedule":"Działa według harmonogramu","Fri":"pt.","From":"Od","From now: the holiday starts when you press Apply. Pick a date and time to start later.":"Od teraz: urlop zaczyna się po naciśnięciu Zastosuj. Wybierz datę i godzinę, aby zacząć później.","Heat":"Ogrzewanie","heating":"ogrzewanie","Heating":"Ogrzewanie","Heating off":"Ogrzewanie wyłączone","Heating only":"Tylko ogrzewanie","Hide":"Ukryj","History of the last 24 hours":"Historia z ostatnich 24 godzin","Hold one temperature until you go back to the schedule":"Utrzymuj jedną temperaturę do powrotu do harmonogramu","Holiday":"Urlop","holiday":"urlop","Holiday end":"Koniec urlopu","Holiday on: from now for the chosen number of days, or between the dates above":"Urlop włączony: od teraz na wybraną liczbę dni albo między powyższymi datami","Holiday planned from {0} to {1}, at {2}°.":"Urlop zaplanowany od {0} do {1}, {2}°.","Holiday planned from {0} to {1}.":"Urlop zaplanowany od {0} do {1}.","Holiday planned from {0}.":"Urlop zaplanowany od {0}.","Holiday start":"Początek urlopu","Holiday temperature down":"Obniż temperaturę urlopową","Holiday temperature up":"Podnieś temperaturę urlopową","Holiday until {0}: all zones at {1}°.":"Urlop do {0}: wszystkie strefy {1}°.","holiday ·":"urlop ·","Holiday{0}: all zones are kept at the holiday temperature.":"Urlop{0}: wszystkie strefy utrzymują temperaturę urlopową.","Holiday{0}: the zone is kept at the holiday temperature. End the holiday in Zone Control to change it.":"Urlop{0}: strefa utrzymuje temperaturę urlopową. Zakończ urlop w Zone Control, aby ją zmienić.","Hour":"Godzina","How much colour in the fills; the rest is white (pastel). 100 = full colour.":"Ile koloru w wypełnieniach; reszta to biel (pastel). 100 = pełny kolor.","In Auto the system is {0} now":"W trybie Auto system jest teraz w trybie: {0}","Invalid date.":"Nieprawidłowa data.","Last 24 hours: what the system did and the room temperature of each zone":"Ostatnie 24 godziny: co robił system i temperatura w każdej strefie","Last:":"Ostatnio:","Latest end 23:59":"Najpóźniejszy koniec 23:59","Leave the date empty to start when you press Apply":"Zostaw datę pustą, aby zacząć po naciśnięciu Zastosuj","Length":"Długość","List":"Lista","List: pick the times":"Lista: wybierz godziny","Loading data from the heating…":"Wczytywanie danych z ogrzewania…","Loading the last 24 hours…":"Wczytywanie ostatnich 24 godzin…","loading…":"wczytywanie…","Look":"Wygląd","Lower the manual temperature by 0.5°":"Obniż temperaturę ręczną o 0,5°","manual":"ręczny","Manual":"Ręczny","Manual lasts until it is ended":"Tryb ręczny trwa do jego zakończenia","Manual since":"Ręczny od","Manual temperature":"Temperatura ręczna","manual {0}°":"ręczny {0}°","manual ·":"ręczny ·","Manual: holds this temperature until it is ended":"Ręczny: utrzymuje tę temperaturę do zakończenia","Material (filled, no outlines)":"Material (wypełnione, bez obrysów)","Minutes":"Minuty","Mode":"Tryb","Mode {0}":"Tryb {0}","Mode ·":"Tryb ·","Mon":"pon.","Mon › Tue–Fri":"pon. › wt.–pt.","Move down":"W dół","Move up":"W górę","Name":"Nazwa","New manual temperature, not sent yet":"Nowa temperatura ręczna, jeszcze nie wysłana","next change {0}":"następna zmiana {0}","Next month":"Następny miesiąc","Next schedule change":"Następna zmiana harmonogramu","no comfort period in this programme":"brak okresu komfortu w tym harmonogramie","No heating or cooling":"Bez ogrzewania i chłodzenia","No history for the last 24 hours.":"Brak historii z ostatnich 24 godzin.","No holiday (cancels a running or planned one on Apply)":"Bez urlopu (po zastosowaniu anuluje trwający lub zaplanowany)","No holiday planned.":"Brak zaplanowanego urlopu.","No matching climate entity":"Brak pasującej encji climate","No overlap":"Bez nakładania","No pending changes":"Brak oczekujących zmian","no zone":"żadna strefa","Not changed with this card (room control, app or automation)":"Nie zmienione tą kartą (sterownik w pokoju, aplikacja lub automatyzacja)","not in use now":"obecnie nieużywane","Nothing in this period.":"Nic w tym okresie.","Now":"Teraz","Now line":"Linia bieżącej godziny","Now: heating {0}, cooling {1}. Choose a mode to set both.":"Teraz: ogrzewanie {0}, chłodzenie {1}. Wybierz tryb, aby ustawić oba.","Off":"Wył.","off":"wył.","Off / inactive":"Wyłączone / nieaktywne","off · time = next change · temperatures in °C":"wył. · godzina = następna zmiana · temperatury w °C","On":"Wł.","on":"wł.","On holiday since {0}, until {1}, at {2}°.":"Urlop od {0} do {1}, {2}°.","Open Home Assistant's History page":"Otwórz stronę Historia w Home Assistant","Pause between the requests of one Apply (one per changed schedule, zone and the holiday). The Atlantic cloud is rate limited and refuses bursts; 2 s is proven to work. Lower values are untested.":"Przerwa między żądaniami jednego zastosowania (jedno na zmieniony harmonogram, strefę i urlop). Chmura Atlantic ogranicza liczbę żądań i odrzuca serie; 2 s jest sprawdzone. Niższe wartości nie były testowane.","Pending":"Oczekujące","pending":"oczekujące","Period":"Okres","Pick a date":"Wybierz datę","Pick a time":"Wybierz godzinę","Picker, a colour name (red, deep-orange, primary…) or any CSS colour; empty = theme.":"Próbnik, nazwa koloru (red, deep-orange, primary…) lub dowolny kolor CSS; puste = motyw.","Previous month":"Poprzedni miesiąc","Programme P{0}":"Harmonogram P{0}","Raise the manual temperature by 0.5°":"Podnieś temperaturę ręczną o 0,5°","Rejected by the heating: {0}.":"Odrzucone przez ogrzewanie: {0}.","Remove":"Usuń","Room":"Pokój","Room temperature now":"Aktualna temperatura w pokoju","Room temperature of the last 24 hours with the comfort and eco temperatures":"Temperatura w pokoju z ostatnich 24 godzin z temperaturami komfortu i eko","Room: {0} °C":"Pokój: {0} °C","Sat":"sob.","Sat › Sun":"sob. › niedz.","Schedule":"Harmonogram","schedule P{0}":"harmonogram P{0}","Schedule view":"Widok harmonogramów","Schedule: {0} since {1}; the heating still reports {2}. The Atlantic cloud may not have reported the switch yet.":"Harmonogram: {0} od {1}; ogrzewanie nadal podaje {2}. Chmura Atlantic mogła jeszcze nie zgłosić zmiany.","Schedules":"Harmonogramy","Sending {0} failed: {1}. It was not applied.":"Nie udało się wysłać: {0}: {1}. Nie zastosowano.","Sending {0}{1}…":"Wysyłanie: {0}{1}…","Sent, waiting for the heating to confirm":"Wysłano, oczekiwanie na potwierdzenie ogrzewania","Sent. Waiting for the heating to confirm…":"Wysłano. Oczekiwanie na potwierdzenie ogrzewania…","Settings view (optional)":"Widok ustawień (opcjonalnie)","Show":"Pokaż","Show and edit the {0} temperatures.":"Pokaż i edytuj temperatury trybu: {0}.","Show every zone of the controller again":"Pokaż ponownie wszystkie strefy sterownika","Show more":"Pokaż więcej","Show the history icon":"Pokaż ikonę historii","Show the name":"Pokaż nazwę","Show the settings icon":"Pokaż ikonę ustawień","Shown in this order. Without a list the card shows every zone of the controller.":"Pokazywane w tej kolejności. Bez listy karta pokazuje wszystkie strefy sterownika.","Standard":"Standardowy","Start":"Początek","Start before end, no overlap, last end 23:59":"Początek przed końcem, bez nakładania, najpóźniejszy koniec 23:59","Status:":"Stan:","Sun":"niedz.","Switch the whole system off":"Wyłącz cały system","Switch this zone off":"Wyłącz tę strefę","Switches between heating and cooling by itself":"Sam przełącza między ogrzewaniem a chłodzeniem","System mode":"Tryb systemu","System off":"System wyłączony","Target":"Zadana","Target:":"Zadana:","Temperature °C":"Temperatura °C","temperatures in °C":"temperatury w °C","The Atlantic cloud is not responding: {0} unavailable, values may be old. Changes can't be saved until it is back.":"Chmura Atlantic nie odpowiada: {0} — niedostępne, wartości mogą być nieaktualne. Zmian nie można zapisać, dopóki nie wróci.","The Atlantic Zone Control Settings card is not loaded (install overkiz-atlantic-zone-control-cards.js).":"Karta Ustawienia Atlantic Zone Control nie jest wczytana (zainstaluj overkiz-atlantic-zone-control-cards.js).","The controller reports error {0}. Check the Cozytouch app or the controller for details.":"Sterownik zgłasza błąd {0}. Sprawdź szczegóły w aplikacji Cozytouch lub na sterowniku.","The heating chooses heating or cooling itself":"System sam wybiera ogrzewanie lub chłodzenie","The heating did not confirm within {0} s. The card shows what it reports now.":"Ogrzewanie nie potwierdziło w ciągu {0} s. Karta pokazuje to, co teraz podaje.","The heating did not confirm {0} within 20 s. Nothing after it was sent; the other pending changes are kept.":"Ogrzewanie nie potwierdziło: {0} w ciągu 20 s. Nic więcej nie wysłano; pozostałe oczekujące zmiany zostały zachowane.","The heating did not confirm {0} within {1} s. The rest was not sent; the card shows what it reports now.":"Ogrzewanie nie potwierdziło: {0} w ciągu {1} s. Reszty nie wysłano; karta pokazuje to, co teraz podaje.","The heating reports error {0}. Check the controller or the Cozytouch app.":"Ogrzewanie zgłasza błąd {0}. Sprawdź sterownik lub aplikację Cozytouch.","The heating system is drying. Choose another mode in Zone Control to heat or cool this zone.":"System ogrzewania osusza. Wybierz inny tryb w Zone Control, aby ogrzewać lub chłodzić tę strefę.","The heating system is off. Switch it on in Zone Control to heat or cool this zone.":"System ogrzewania jest wyłączony. Włącz go w Zone Control, aby ogrzewać lub chłodzić tę strefę.","The holiday end is in the past.":"Koniec urlopu jest w przeszłości.","The holiday must end after it starts.":"Urlop musi kończyć się po rozpoczęciu.","The holiday will be cancelled on Apply.":"Urlop zostanie anulowany po zastosowaniu.","the manual temperature":"temperatura ręczna","the return to the schedule":"powrót do harmonogramu","The settings card could not be opened: {0}":"Nie udało się otworzyć karty ustawień: {0}","The system is off: no heating or cooling. Choose Auto or Heat above and press Apply to turn it on.":"System jest wyłączony: bez ogrzewania i chłodzenia. Wybierz powyżej Auto lub Ogrzewanie i naciśnij Zastosuj, aby go włączyć.","The system is {0} now: the {1} temperatures take effect when it is {2}":"System jest teraz w trybie: {0}; temperatury trybu {1} obowiązują, gdy działa w trybie: {2}","the system mode":"tryb systemu","the system mode (heating first)":"tryb systemu (najpierw ogrzewanie)","The temperature this zone is driven to now":"Temperatura, do której strefa teraz dąży","The zone control is not available. Home Assistant shows the last known values; changes can't be sent.":"Zone Control jest niedostępny. Home Assistant pokazuje ostatnie znane wartości; zmian nie można wysłać.","The zone is not available. Home Assistant shows the last known values; changes can't be sent.":"Strefa jest niedostępna. Home Assistant pokazuje ostatnie znane wartości; zmian nie można wysłać.","the zone on/off":"włączenie/wyłączenie strefy","theme":"motyw","theme default":"domyślne motywu","Thermostat dial":"Pokrętło termostatu","Thermostat icon":"Ikona termostatu","This zone is off":"Ta strefa jest wyłączona","Thu":"czw.","Title":"Tytuł","To":"Do","touch and hold a bar to select it (or an empty spot to add one), then drag it or its round handles; tap elsewhere to finish, × to delete.":"dotknij i przytrzymaj pasek, aby go zaznaczyć (lub puste miejsce, aby dodać), potem przeciągnij pasek lub jego okrągłe uchwyty; dotknij obok, aby zakończyć, × usuwa.","Tue":"wt.","Unavailable":"Niedostępne","Up to {0} comfort periods a day, 15-minute steps; eco outside them.":"Do {0} okresów komfortu dziennie, co 15 minut; poza nimi eko.","Use automatic":"Użyj automatycznej","used by":"używany przez","Wed":"śr.","Week":"Tydzień","Week (default)":"Tydzień (domyślnie)","Week chart: drag the comfort periods":"Widok tygodnia: przeciągaj okresy komfortu","What the heating has now":"To, co ogrzewanie ma teraz","What the zone aims for right now":"Do czego strefa teraz dąży","Zone":"Strefa","Zone control":"Zone Control","Zone Control settings":"Ustawienia Zone Control","Zone Control settings: schedules, comfort and eco temperatures, holiday, all zones":"Ustawienia Zone Control: harmonogramy, temperatury komfortu i eko, urlop, wszystkie strefy","Zone {0} was not found. Check the entity of this card.":"Nie znaleziono strefy {0}. Sprawdź encję tej karty.","Zone: {0}":"Strefa: {0}","Zones":"Strefy","zones":"strefy","{0} (auto switch)":"{0} (przełączanie automatyczne)","{0} comfort period {1} {2}":"{0} okres komfortu {1} {2}","{0} cooling schedule":"harmonogram chłodzenia: {0}","{0} date":"data: {0}","{0} does not fit: comfort periods must not overlap and the last end is 23:59.":"{0} nie pasuje: okresy komfortu nie mogą się nakładać, a najpóźniejszy koniec to 23:59.","{0} down":"{0} w dół","{0} mode":"tryb: {0}","{0} pending change{1} (kept in this browser tab, also through a reload)":"Oczekujące zmiany: {0} (zachowane w tej karcie przeglądarki, także po odświeżeniu)","{0} picker":"próbnik: {0}","{0} schedule":"harmonogram: {0}","{0} up":"{0} w górę","{0}: pick a colour":"{0}: wybierz kolor","· outside the card":"· poza kartą","· target":"· zadana"}};
+const OAZC_VARIABLE_TEXTS = /*EXTRA*/["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Comfort", "Eco", "Manual", "Holiday", "comfort", "eco", "manual", "holiday", "off", "on", "Heating", "Cooling", "Off / inactive", "Error", "heating", "cooling", "dry", "drying", "Drying", "override"]/*END-EXTRA*/;
+const OAZC_TRANSLATIONS = {"fr":{" (changed, not applied yet)":" (modifié, pas encore appliqué)"," (it switches between heating and cooling by itself)":" (il bascule seul entre chauffage et rafraîchissement)"," The system is {0} now{1}.":" Le système est en mode {0} actuellement{1}.","(applied, waiting for the heating)":"(appliqué, en attente du chauffage)","(saved, but the heating has not confirmed it)":"(enregistré, mais le chauffage ne l'a pas confirmé)",". Click to change.":". Cliquez pour modifier.","0.5° higher":"0,5° de plus","0.5° lower":"0,5° de moins","7 days":"7 jours","A Home Assistant colour name (red, teal, deep-orange…) or a CSS colour. Empty = the theme's colour.":"Un nom de couleur Home Assistant (red, teal, deep-orange…) ou une couleur CSS. Vide = la couleur du thème.","A temporary temperature over the schedule, until it is ended":"Une température temporaire par-dessus le programme, jusqu'à ce qu'elle soit arrêtée","A zone of the Zone Control, or the zone control itself (then the card shows the system).":"Une zone du Zone Control, ou le Zone Control lui-même (la carte affiche alors le système).","Activity":"Activité","Activity list":"Liste d'activité","Add a comfort period":"Ajouter une période confort","Add a zone…":"Ajouter une zone…","Advanced":"Avancé","All Zones":"Toutes les zones","All Zones / Zone: name":"Toutes les zones / Zone : nom","all zones at the holiday temperature":"toutes les zones à la température de vacances","Applied":"Appliqué","applied":"appliqué","Applied ({0} call{1}). Checking with the heating…":"Appliqué (requêtes : {0}). Vérification auprès du chauffage…","Applied. The heating confirms within a minute or two.":"Appliqué. Le chauffage confirme d'ici une à deux minutes.","Applied. The heating reports the new target in about a minute…":"Appliqué. Le chauffage indique la nouvelle consigne dans environ une minute…","Applied: confirmed by the heating ({0} requests).":"Appliqué : confirmé par le chauffage ({0} requêtes).","Applied: confirmed by the heating.":"Appliqué : confirmé par le chauffage.","Apply":"Appliquer","Apply delay (s)":"Délai entre requêtes (s)","Applying {0} ({1}/{2})…":"Application de {0} ({1}/{2})…","Applying {0} failed: {1}. Nothing after it was sent; the pending changes are kept.":"Échec de l'application de {0} : {1}. Rien n'a été envoyé ensuite ; les modifications en attente sont conservées.","Applying…":"Application…","Atlantic Zone Control Settings":"Réglages Atlantic Zone Control","Automatic (every zone of the controller); change it to fix the list":"Automatique (toutes les zones du régulateur) ; modifiez pour figer la liste","Cancel":"Annuler","Changed here, not applied yet":"Modifié ici, pas encore appliqué","Choose when the holiday ends.":"Choisissez la fin des vacances.","Close":"Fermer","Colour strength":"Intensité des couleurs","Colours":"Couleurs","Comfort":"Confort","comfort":"confort","Comfort / Eco for":"Confort / Éco pour","Comfort and eco temperatures shown":"Températures confort et éco affichées","comfort ·":"confort ·","Cool":"Froid","Cooling":"Rafraîchissement","cooling":"rafraîchissement","Cooling off":"Rafraîchissement arrêté","Cooling only":"Rafraîchissement uniquement","Copy Monday to Tuesday–Friday":"Copier lundi vers mardi–vendredi","Copy Saturday to Sunday":"Copier samedi vers dimanche","Copy:":"Copier :","could not be loaded":"chargement impossible","current":"actuel","Currently {0} °C":"Actuellement {0} °C","Days":"Jours","days":"jours","Days from the start (or from now) to the end. Changing it sets the end; with no holiday it starts one from now":"Jours du début (ou de maintenant) à la fin. Le modifier change la date de fin ; sans vacances, il en démarre dès maintenant","Delete this comfort period":"Supprimer cette période confort","Delete {0} comfort period {1}":"Supprimer la période confort {1} de {0}","drag it to move, drag its edges to resize, click an empty spot to add one, × to delete.":"faites-la glisser pour la déplacer, tirez ses bords pour la redimensionner, cliquez sur un espace vide pour en ajouter une, × pour supprimer.","Drop the change":"Abandonner la modification","Dry":"Sec","dry":"déshumidification","dry ·":"déshu. ·","Drying":"Déshumidification","drying":"déshumidification","Drying only":"Déshumidification uniquement","e.g. /lovelace/heating":"p. ex. /lovelace/heating","Each bar is a comfort period, up to {0} a day (eco outside them):":"Chaque barre est une période confort, jusqu'à {0} par jour (éco en dehors) :","eco":"éco","Eco":"Éco","eco ·":"éco ·","Empty: the settings icon opens the Atlantic Zone Control Settings card over this page. With a path, it opens that dashboard view instead: the part of the view's address after the host, for example /lovelace/heating or /my-dashboard/zone-control.":"Vide : l'icône des réglages ouvre la carte Réglages Atlantic Zone Control par-dessus cette page. Avec un chemin, elle ouvre cette vue du tableau de bord : la partie de l'adresse après l'hôte, par exemple /lovelace/heating ou /my-dashboard/zone-control.","End":"Fin","Entity":"Entité","Entity {0} not found":"Entité {0} introuvable","Error":"Erreur","Fill strength":"Intensité du remplissage","Fixed list":"Liste fixe","Follow the schedule (comfort and eco periods)":"Suivre le programme (périodes confort et éco)","Follows its schedule":"Suit son programme","Fri":"ven.","From":"Du","From now: the holiday starts when you press Apply. Pick a date and time to start later.":"Dès maintenant : les vacances commencent quand vous appuyez sur Appliquer. Choisissez une date et une heure pour commencer plus tard.","Heat":"Chaud","heating":"chauffage","Heating":"Chauffage","Heating off":"Chauffage arrêté","Heating only":"Chauffage uniquement","Hide":"Masquer","History of the last 24 hours":"Historique des dernières 24 heures","Hold one temperature, without the schedule, until you change the mode":"Maintenir une température, sans programme, jusqu'au changement de mode","Holiday":"Vacances","holiday":"vacances","Holiday end":"Fin des vacances","Holiday on: from now for the chosen number of days, or between the dates above":"Vacances activées : dès maintenant pour le nombre de jours choisi, ou entre les dates ci-dessus","Holiday planned from {0} to {1}, at {2}°.":"Vacances prévues du {0} au {1}, à {2}°.","Holiday planned from {0} to {1}.":"Vacances prévues du {0} au {1}.","Holiday planned from {0}.":"Vacances prévues à partir du {0}.","Holiday start":"Début des vacances","Holiday temperature down":"Baisser la température de vacances","Holiday temperature up":"Augmenter la température de vacances","Holiday until {0}: all zones at {1}°.":"Vacances jusqu'au {0} : toutes les zones à {1}°.","holiday ·":"vacances ·","Holiday{0}: all zones are kept at the holiday temperature.":"Vacances{0} : toutes les zones sont maintenues à la température de vacances.","Holiday{0}: the zone is kept at the holiday temperature. End the holiday in Zone Control to change it.":"Vacances{0} : la zone est maintenue à la température de vacances. Terminez les vacances dans Zone Control pour la modifier.","Hour":"Heure","How much colour in the fills; the rest is white (pastel). 100 = full colour.":"Part de couleur dans les remplissages ; le reste est blanc (pastel). 100 = couleur pleine.","In Auto the system is {0} now":"En Auto, le système est actuellement en mode {0}","Invalid date.":"Date invalide.","Last 24 hours: what the system did and the room temperature of each zone":"Dernières 24 heures : ce qu'a fait le système et la température ambiante de chaque zone","Last:":"Dernier :","Latest end 23:59":"Fin au plus tard 23:59","Leave the date empty to start when you press Apply":"Laissez la date vide pour commencer quand vous appuyez sur Appliquer","Length":"Durée","List":"Liste","List: pick the times":"Liste : choisir les heures","Loading data from the heating…":"Chargement des données du chauffage…","Loading the last 24 hours…":"Chargement des dernières 24 heures…","loading…":"chargement…","Look":"Apparence","Lower the temperature by 0.5°":"Baisser la température de 0,5°","manual":"manuel","Manual":"Manuel","manual {0}°":"manuel {0}°","manual ·":"manuel ·","Manual: holds this temperature, without the schedule, until the mode is changed":"Manuel : maintient cette température, sans programme, jusqu'au changement de mode","Material (filled, no outlines)":"Material (formes pleines, sans contours)","Mon":"lun.","Mon › Tue–Fri":"lun. › mar.–ven.","Move down":"Descendre","Move up":"Monter","Name":"Nom","New temperature, not sent yet":"Nouvelle température, pas encore envoyée","next change {0}":"prochain changement {0}","Next month":"Mois suivant","Next schedule change":"Prochain changement du programme","no comfort period in this programme":"aucune période confort dans ce programme","No heating or cooling":"Ni chauffage ni rafraîchissement","No history for the last 24 hours.":"Pas d'historique pour les dernières 24 heures.","No holiday (cancels a running or planned one on Apply)":"Pas de vacances (annule des vacances en cours ou prévues à l'application)","No holiday planned.":"Pas de vacances prévues.","No matching climate entity":"Aucune entité climate correspondante","No overlap":"Pas de chevauchement","No pending changes":"Aucune modification en attente","no zone":"aucune zone","Not changed with this card (room control, app or automation)":"Non modifié avec cette carte (commande dans la pièce, application ou automatisation)","not in use now":"non utilisé actuellement","Nothing in this period.":"Rien sur cette période.","Now":"Actuel","Now line":"Ligne de l'heure actuelle","Now: heating {0}, cooling {1}. Choose a mode to set both.":"Actuellement : chauffage {0}, rafraîchissement {1}. Choisissez un mode pour régler les deux.","Off":"Arrêt","off":"arrêt","Off / inactive":"Arrêt / inactif","off · time = next change · temperatures in °C":"arrêt · heure = prochain changement · températures en °C","On":"Marche","on":"marche","On holiday since {0}, until {1}, at {2}°.":"En vacances depuis le {0}, jusqu'au {1}, à {2}°.","Open Home Assistant's History page":"Ouvrir la page Historique de Home Assistant","Override":"Dérogation","override":"dérogation","Override since":"Dérogation depuis","override {0}°":"dérogation {0}°","override ·":"dérogation ·","Override: this temperature over the schedule until it is ended":"Dérogation : cette température par-dessus le programme jusqu'à son arrêt","Pause between the requests of one Apply (one per changed schedule, zone and the holiday). The Atlantic cloud is rate limited and refuses bursts; 2 s is proven to work. Lower values are untested.":"Pause entre les requêtes d'une application (une par programme modifié, par zone et pour les vacances). Le cloud Atlantic limite le débit et refuse les rafales ; 2 s fonctionne de façon éprouvée. Les valeurs plus basses ne sont pas testées.","Pending":"En attente","pending":"en attente","Period":"Période","Pick a date":"Choisir une date","Pick a time":"Choisir une heure","Picker, a colour name (red, deep-orange, primary…) or any CSS colour; empty = theme.":"Sélecteur, un nom de couleur (red, deep-orange, primary…) ou toute couleur CSS ; vide = thème.","Previous month":"Mois précédent","Raise the temperature by 0.5°":"Monter la température de 0,5°","Rejected by the heating: {0}.":"Refusé par le chauffage : {0}.","Remove":"Retirer","Room":"Pièce","Room temperature now":"Température ambiante actuelle","Room temperature of the last 24 hours with the comfort and eco temperatures":"Température ambiante des dernières 24 heures avec les températures confort et éco","Room: {0} °C":"Pièce : {0} °C","Sat":"sam.","Sat › Sun":"sam. › dim.","Schedule":"Programme","schedule P{0}":"programme P{0}","Schedule view":"Vue des programmes","Schedule: {0} since {1}; the heating still reports {2}. The Atlantic cloud may not have reported the switch yet.":"Programme : {0} depuis {1} ; le chauffage indique encore {2}. Le cloud Atlantic n'a peut-être pas encore signalé le changement.","Schedules":"Programmes","Sending {0} failed: {1}. It was not applied.":"Échec de l'envoi de {0} : {1}. Non appliqué.","Sending {0}{1}…":"Envoi de {0}{1}…","Sent, waiting for the heating to confirm":"Envoyé, en attente de la confirmation du chauffage","Sent. Waiting for the heating to confirm…":"Envoyé. En attente de la confirmation du chauffage…","Settings view (optional)":"Vue des réglages (facultatif)","Show":"Afficher","Show and edit the {0} temperatures.":"Afficher et modifier les températures de {0}.","Show every zone of the controller again":"Afficher de nouveau toutes les zones du régulateur","Show more":"Afficher plus","Show the history icon":"Afficher l'icône d'historique","Show the name":"Afficher le nom","Show the settings icon":"Afficher l'icône des réglages","Shown in this order. Without a list the card shows every zone of the controller.":"Affichées dans cet ordre. Sans liste, la carte affiche toutes les zones du régulateur.","Start":"Début","Start before end, no overlap, last end 23:59":"Début avant la fin, pas de chevauchement, fin au plus tard 23:59","Status:":"État :","Sun":"dim.","Switch the whole system off":"Arrêter tout le système","Switch this zone off":"Arrêter cette zone","Switches between heating and cooling by itself":"Bascule seul entre chauffage et rafraîchissement","System mode":"Mode du système","System off":"Système arrêté","System: {0}":"Système : {0}","Target":"Consigne","Target:":"Consigne :","Temperature":"Température","Temperature °C":"Température °C","temperatures in °C":"températures en °C","The Atlantic cloud is not responding: {0} unavailable, values may be old. Changes can't be saved until it is back.":"Le cloud Atlantic ne répond pas : {0} indisponible, les valeurs peuvent être anciennes. Les modifications ne peuvent pas être enregistrées avant son retour.","The Atlantic Zone Control Settings card is not loaded (install overkiz-atlantic-zone-control-cards.js).":"La carte Réglages Atlantic Zone Control n'est pas chargée (installez overkiz-atlantic-zone-control-cards.js).","The controller reports error {0}. Check the Cozytouch app or the controller for details.":"Le régulateur signale l'erreur {0}. Consultez l'application Cozytouch ou le régulateur pour plus de détails.","The heating chooses heating or cooling itself":"Le système choisit lui-même chauffage ou rafraîchissement","The heating did not confirm within {0} s. The card shows what it reports now.":"Le chauffage n'a pas confirmé en {0} s. La carte affiche ce qu'il indique maintenant.","The heating did not confirm {0} within 20 s. Nothing after it was sent; the other pending changes are kept.":"Le chauffage n'a pas confirmé {0} en 20 s. Rien n'a été envoyé ensuite ; les autres modifications en attente sont conservées.","The heating did not confirm {0} within {1} s. The rest was not sent; the card shows what it reports now.":"Le chauffage n'a pas confirmé {0} en {1} s. Le reste n'a pas été envoyé ; la carte affiche ce qu'il indique maintenant.","The heating reports error {0}. Check the controller or the Cozytouch app.":"Le chauffage signale l'erreur {0}. Consultez le régulateur ou l'application Cozytouch.","The heating reports no end time: an override lasts until it is ended":"Le chauffage n'indique pas de fin : une dérogation dure jusqu'à son arrêt","The heating system is drying. Choose another mode in Zone Control to heat or cool this zone.":"Le système de chauffage est en déshumidification. Choisissez un autre mode dans Zone Control pour chauffer ou rafraîchir cette zone.","The heating system is off. Switch it on in Zone Control to heat or cool this zone.":"Le système de chauffage est arrêté. Mettez-le en marche dans Zone Control pour chauffer ou rafraîchir cette zone.","The holiday end is in the past.":"La fin des vacances est dans le passé.","The holiday must end after it starts.":"Les vacances doivent se terminer après leur début.","The holiday will be cancelled on Apply.":"Les vacances seront annulées à l'application.","the mode":"le mode","the override":"la dérogation","the return to the schedule":"le retour au programme","The settings card could not be opened: {0}":"Impossible d'ouvrir la carte des réglages : {0}","The system is off: no heating or cooling. Choose Auto or Heat above and press Apply to turn it on.":"Le système est arrêté : ni chauffage ni rafraîchissement. Choisissez Auto ou Chaud ci-dessus et appuyez sur Appliquer pour le mettre en marche.","The system is {0} now: the {1} temperatures take effect when it is {2}":"Le système est actuellement en mode {0} : les températures de {1} s'appliquent quand il est en mode {2}","the system mode":"le mode du système","the system mode (heating first)":"le mode du système (chauffage d'abord)","The temperature this zone is driven to now":"La température visée actuellement par cette zone","The zone control is not available. Home Assistant shows the last known values; changes can't be sent.":"Le Zone Control n'est pas disponible. Home Assistant affiche les dernières valeurs connues ; les modifications ne peuvent pas être envoyées.","The zone is not available. Home Assistant shows the last known values; changes can't be sent.":"La zone n'est pas disponible. Home Assistant affiche les dernières valeurs connues ; les modifications ne peuvent pas être envoyées.","the zone on/off":"la marche/arrêt de la zone","theme":"thème","theme default":"valeur du thème","Thermostat dial":"Cadran du thermostat","Thermostat icon":"Icône de thermostat","This zone is off":"Cette zone est arrêtée","Thu":"jeu.","Title":"Titre","To":"Au","touch and hold a bar to select it (or an empty spot to add one), then drag it or its round handles; tap elsewhere to finish, × to delete.":"touchez une barre de façon prolongée pour la sélectionner (ou un espace vide pour en ajouter une), puis faites-la glisser, elle ou ses poignées rondes ; touchez ailleurs pour terminer, × pour supprimer.","Tue":"mar.","Unavailable":"Indisponible","Up to {0} comfort periods a day, 15-minute steps; eco outside them.":"Jusqu'à {0} périodes confort par jour, par pas de 15 minutes ; éco en dehors.","Use automatic":"Utiliser la liste automatique","used by":"utilisé par","Wed":"mer.","Week":"Semaine","Week (default)":"Semaine (par défaut)","Week chart: drag the comfort periods":"Vue semaine : faites glisser les périodes confort","What the heating has now":"Ce que le chauffage a actuellement","What the zone aims for right now":"Ce que la zone vise en ce moment","Zone control":"Zone Control","Zone Control settings":"Réglages Zone Control","Zone Control settings: schedules, comfort and eco temperatures, holiday, all zones":"Réglages Zone Control : programmes, températures confort et éco, vacances, toutes les zones","Zone {0} was not found. Check the entity of this card.":"Zone {0} introuvable. Vérifiez l'entité de cette carte.","Zone: {0}":"Zone : {0}","{0} (auto switch)":"{0} (bascule automatique)","{0} comfort period {1} {2}":"{0} période confort {1} {2}","{0} cooling schedule":"programme de rafraîchissement {0}","{0} date":"date {0}","{0} does not fit: comfort periods must not overlap and the last end is 23:59.":"{0} ne convient pas : les périodes confort ne doivent pas se chevaucher et la dernière fin est 23:59.","{0} down":"baisser {0}","{0} mode":"mode {0}","{0} pending change{1} (kept in this browser tab, also through a reload)":"Modifications en attente : {0} (conservées dans cet onglet, même après un rechargement)","{0} picker":"sélecteur {0}","{0} schedule":"programme {0}","{0} up":"augmenter {0}","{0}: pick a colour":"{0} : choisir une couleur","· outside the card":"· hors de la carte","· target":"· consigne"},"pl":{" (changed, not applied yet)":" (zmienione, jeszcze nie zastosowane)"," (it switches between heating and cooling by itself)":" (sam przełącza między ogrzewaniem a chłodzeniem)"," The system is {0} now{1}.":" System jest teraz w trybie: {0}{1}.","(applied, waiting for the heating)":"(zastosowano, oczekiwanie na ogrzewanie)","(saved, but the heating has not confirmed it)":"(zapisano, ale ogrzewanie tego nie potwierdziło)",". Click to change.":". Kliknij, aby zmienić.","0.5° higher":"0,5° wyżej","0.5° lower":"0,5° niżej","7 days":"7 dni","A Home Assistant colour name (red, teal, deep-orange…) or a CSS colour. Empty = the theme's colour.":"Nazwa koloru Home Assistant (red, teal, deep-orange…) lub kolor CSS. Puste = kolor motywu.","A temporary temperature over the schedule, until it is ended":"Tymczasowa temperatura ponad harmonogramem, do jej zakończenia","A zone of the Zone Control, or the zone control itself (then the card shows the system).":"Strefa Zone Control albo sam Zone Control (wtedy karta pokazuje system).","Activity":"Aktywność","Activity list":"Lista aktywności","Add a comfort period":"Dodaj okres komfortu","Add a zone…":"Dodaj strefę…","Advanced":"Zaawansowane","All Zones":"Wszystkie strefy","All Zones / Zone: name":"Wszystkie strefy / Strefa: nazwa","all zones at the holiday temperature":"wszystkie strefy w temperaturze urlopowej","Applied":"Zastosowane","applied":"zastosowane","Applied ({0} call{1}). Checking with the heating…":"Zastosowano (żądania: {0}). Sprawdzanie w ogrzewaniu…","Applied. The heating confirms within a minute or two.":"Zastosowano. Ogrzewanie potwierdzi w ciągu minuty lub dwóch.","Applied. The heating reports the new target in about a minute…":"Zastosowano. Ogrzewanie poda nową temperaturę zadaną za około minutę…","Applied: confirmed by the heating ({0} requests).":"Zastosowano: potwierdzone przez ogrzewanie (żądania: {0}).","Applied: confirmed by the heating.":"Zastosowano: potwierdzone przez ogrzewanie.","Apply":"Zastosuj","Apply delay (s)":"Odstęp między żądaniami (s)","Applying {0} ({1}/{2})…":"Stosowanie: {0} ({1}/{2})…","Applying {0} failed: {1}. Nothing after it was sent; the pending changes are kept.":"Nie udało się zastosować: {0}: {1}. Nic więcej nie wysłano; oczekujące zmiany zostały zachowane.","Applying…":"Stosowanie…","Atlantic Zone Control Settings":"Ustawienia Atlantic Zone Control","Automatic (every zone of the controller); change it to fix the list":"Automatycznie (wszystkie strefy sterownika); zmień, aby ustalić listę","Cancel":"Anuluj","Changed here, not applied yet":"Zmienione tutaj, jeszcze nie zastosowane","Choose when the holiday ends.":"Wybierz koniec urlopu.","Close":"Zamknij","Colour strength":"Intensywność kolorów","Colours":"Kolory","Comfort":"Komfort","comfort":"komfort","Comfort / Eco for":"Komfort / Eko dla","Comfort and eco temperatures shown":"Pokazywane temperatury komfortu i eko","comfort ·":"komfort ·","Cool":"Chłodzenie","Cooling":"Chłodzenie","cooling":"chłodzenie","Cooling off":"Chłodzenie wyłączone","Cooling only":"Tylko chłodzenie","Copy Monday to Tuesday–Friday":"Skopiuj poniedziałek na wtorek–piątek","Copy Saturday to Sunday":"Skopiuj sobotę na niedzielę","Copy:":"Kopiuj:","could not be loaded":"nie udało się wczytać","current":"bieżące","Currently {0} °C":"Obecnie {0} °C","Days":"Dni","days":"dni","Days from the start (or from now) to the end. Changing it sets the end; with no holiday it starts one from now":"Dni od początku (lub od teraz) do końca. Zmiana ustawia datę końca; bez urlopu zaczyna go od teraz","Delete this comfort period":"Usuń ten okres komfortu","Delete {0} comfort period {1}":"Usuń okres komfortu {1}: {0}","drag it to move, drag its edges to resize, click an empty spot to add one, × to delete.":"przeciągnij, aby przesunąć; przeciągnij krawędź, aby zmienić długość; kliknij puste miejsce, aby dodać; × usuwa.","Drop the change":"Porzuć zmianę","Dry":"Osuszanie","dry":"osuszanie","dry ·":"osuszanie ·","Drying":"Osuszanie","drying":"osuszanie","Drying only":"Tylko osuszanie","e.g. /lovelace/heating":"np. /lovelace/heating","Each bar is a comfort period, up to {0} a day (eco outside them):":"Każdy pasek to okres komfortu, do {0} dziennie (poza nimi eko):","eco":"eko","Eco":"Eko","eco ·":"eko ·","Empty: the settings icon opens the Atlantic Zone Control Settings card over this page. With a path, it opens that dashboard view instead: the part of the view's address after the host, for example /lovelace/heating or /my-dashboard/zone-control.":"Puste: ikona ustawień otwiera kartę Ustawienia Atlantic Zone Control nad tą stroną. Ze ścieżką otwiera ten widok pulpitu: część adresu po nazwie hosta, na przykład /lovelace/heating lub /my-dashboard/zone-control.","End":"Koniec","Entity":"Encja","Entity {0} not found":"Nie znaleziono encji {0}","Error":"Błąd","Fill strength":"Intensywność wypełnienia","Fixed list":"Stała lista","Follow the schedule (comfort and eco periods)":"Według harmonogramu (okresy komfortu i eko)","Follows its schedule":"Działa według harmonogramu","Fri":"pt.","From":"Od","From now: the holiday starts when you press Apply. Pick a date and time to start later.":"Od teraz: urlop zaczyna się po naciśnięciu Zastosuj. Wybierz datę i godzinę, aby zacząć później.","Heat":"Ogrzewanie","heating":"ogrzewanie","Heating":"Ogrzewanie","Heating off":"Ogrzewanie wyłączone","Heating only":"Tylko ogrzewanie","Hide":"Ukryj","History of the last 24 hours":"Historia z ostatnich 24 godzin","Hold one temperature, without the schedule, until you change the mode":"Utrzymuj jedną temperaturę, bez harmonogramu, do zmiany trybu","Holiday":"Urlop","holiday":"urlop","Holiday end":"Koniec urlopu","Holiday on: from now for the chosen number of days, or between the dates above":"Urlop włączony: od teraz na wybraną liczbę dni albo między powyższymi datami","Holiday planned from {0} to {1}, at {2}°.":"Urlop zaplanowany od {0} do {1}, {2}°.","Holiday planned from {0} to {1}.":"Urlop zaplanowany od {0} do {1}.","Holiday planned from {0}.":"Urlop zaplanowany od {0}.","Holiday start":"Początek urlopu","Holiday temperature down":"Obniż temperaturę urlopową","Holiday temperature up":"Podnieś temperaturę urlopową","Holiday until {0}: all zones at {1}°.":"Urlop do {0}: wszystkie strefy {1}°.","holiday ·":"urlop ·","Holiday{0}: all zones are kept at the holiday temperature.":"Urlop{0}: wszystkie strefy utrzymują temperaturę urlopową.","Holiday{0}: the zone is kept at the holiday temperature. End the holiday in Zone Control to change it.":"Urlop{0}: strefa utrzymuje temperaturę urlopową. Zakończ urlop w Zone Control, aby ją zmienić.","Hour":"Godzina","How much colour in the fills; the rest is white (pastel). 100 = full colour.":"Ile koloru w wypełnieniach; reszta to biel (pastel). 100 = pełny kolor.","In Auto the system is {0} now":"W trybie Auto system jest teraz w trybie: {0}","Invalid date.":"Nieprawidłowa data.","Last 24 hours: what the system did and the room temperature of each zone":"Ostatnie 24 godziny: co robił system i temperatura w każdej strefie","Last:":"Ostatnio:","Latest end 23:59":"Najpóźniejszy koniec 23:59","Leave the date empty to start when you press Apply":"Zostaw datę pustą, aby zacząć po naciśnięciu Zastosuj","Length":"Długość","List":"Lista","List: pick the times":"Lista: wybierz godziny","Loading data from the heating…":"Wczytywanie danych z ogrzewania…","Loading the last 24 hours…":"Wczytywanie ostatnich 24 godzin…","loading…":"wczytywanie…","Look":"Wygląd","Lower the temperature by 0.5°":"Obniż temperaturę o 0,5°","manual":"ręczny","Manual":"Ręczny","manual {0}°":"ręczny {0}°","manual ·":"ręczny ·","Manual: holds this temperature, without the schedule, until the mode is changed":"Ręczny: utrzymuje tę temperaturę, bez harmonogramu, do zmiany trybu","Material (filled, no outlines)":"Material (wypełnione, bez obrysów)","Minutes":"Minuty","Mode":"Tryb","Mode {0}":"Tryb {0}","Mode ·":"Tryb ·","Mon":"pon.","Mon › Tue–Fri":"pon. › wt.–pt.","Move down":"W dół","Move up":"W górę","Name":"Nazwa","New temperature, not sent yet":"Nowa temperatura, jeszcze nie wysłana","next change {0}":"następna zmiana {0}","Next month":"Następny miesiąc","Next schedule change":"Następna zmiana harmonogramu","no comfort period in this programme":"brak okresu komfortu w tym harmonogramie","No heating or cooling":"Bez ogrzewania i chłodzenia","No history for the last 24 hours.":"Brak historii z ostatnich 24 godzin.","No holiday (cancels a running or planned one on Apply)":"Bez urlopu (po zastosowaniu anuluje trwający lub zaplanowany)","No holiday planned.":"Brak zaplanowanego urlopu.","No matching climate entity":"Brak pasującej encji climate","No overlap":"Bez nakładania","No pending changes":"Brak oczekujących zmian","no zone":"żadna strefa","Not changed with this card (room control, app or automation)":"Nie zmienione tą kartą (sterownik w pokoju, aplikacja lub automatyzacja)","not in use now":"obecnie nieużywane","Nothing in this period.":"Nic w tym okresie.","Now":"Teraz","Now line":"Linia bieżącej godziny","Now: heating {0}, cooling {1}. Choose a mode to set both.":"Teraz: ogrzewanie {0}, chłodzenie {1}. Wybierz tryb, aby ustawić oba.","Off":"Wył.","off":"wył.","Off / inactive":"Wyłączone / nieaktywne","off · time = next change · temperatures in °C":"wył. · godzina = następna zmiana · temperatury w °C","On":"Wł.","on":"wł.","On holiday since {0}, until {1}, at {2}°.":"Urlop od {0} do {1}, {2}°.","Open Home Assistant's History page":"Otwórz stronę Historia w Home Assistant","Override":"Nadpisanie","override":"nadpisanie","Override since":"Nadpisanie od","override {0}°":"nadpisanie {0}°","override ·":"nadpisanie ·","Override: this temperature over the schedule until it is ended":"Nadpisanie: ta temperatura ponad harmonogramem do jej zakończenia","Pause between the requests of one Apply (one per changed schedule, zone and the holiday). The Atlantic cloud is rate limited and refuses bursts; 2 s is proven to work. Lower values are untested.":"Przerwa między żądaniami jednego zastosowania (jedno na zmieniony harmonogram, strefę i urlop). Chmura Atlantic ogranicza liczbę żądań i odrzuca serie; 2 s jest sprawdzone. Niższe wartości nie były testowane.","Pending":"Oczekujące","pending":"oczekujące","Period":"Okres","Pick a date":"Wybierz datę","Pick a time":"Wybierz godzinę","Picker, a colour name (red, deep-orange, primary…) or any CSS colour; empty = theme.":"Próbnik, nazwa koloru (red, deep-orange, primary…) lub dowolny kolor CSS; puste = motyw.","Previous month":"Poprzedni miesiąc","Programme P{0}":"Harmonogram P{0}","Raise the temperature by 0.5°":"Podnieś temperaturę o 0,5°","Rejected by the heating: {0}.":"Odrzucone przez ogrzewanie: {0}.","Remove":"Usuń","Room":"Pokój","Room temperature now":"Aktualna temperatura w pokoju","Room temperature of the last 24 hours with the comfort and eco temperatures":"Temperatura w pokoju z ostatnich 24 godzin z temperaturami komfortu i eko","Room: {0} °C":"Pokój: {0} °C","Sat":"sob.","Sat › Sun":"sob. › niedz.","Schedule":"Harmonogram","schedule P{0}":"harmonogram P{0}","Schedule view":"Widok harmonogramów","Schedule: {0} since {1}; the heating still reports {2}. The Atlantic cloud may not have reported the switch yet.":"Harmonogram: {0} od {1}; ogrzewanie nadal podaje {2}. Chmura Atlantic mogła jeszcze nie zgłosić zmiany.","Schedules":"Harmonogramy","Sending {0} failed: {1}. It was not applied.":"Nie udało się wysłać: {0}: {1}. Nie zastosowano.","Sending {0}{1}…":"Wysyłanie: {0}{1}…","Sent, waiting for the heating to confirm":"Wysłano, oczekiwanie na potwierdzenie ogrzewania","Sent. Waiting for the heating to confirm…":"Wysłano. Oczekiwanie na potwierdzenie ogrzewania…","Settings view (optional)":"Widok ustawień (opcjonalnie)","Show":"Pokaż","Show and edit the {0} temperatures.":"Pokaż i edytuj temperatury trybu: {0}.","Show every zone of the controller again":"Pokaż ponownie wszystkie strefy sterownika","Show more":"Pokaż więcej","Show the history icon":"Pokaż ikonę historii","Show the name":"Pokaż nazwę","Show the settings icon":"Pokaż ikonę ustawień","Shown in this order. Without a list the card shows every zone of the controller.":"Pokazywane w tej kolejności. Bez listy karta pokazuje wszystkie strefy sterownika.","Standard":"Standardowy","Start":"Początek","Start before end, no overlap, last end 23:59":"Początek przed końcem, bez nakładania, najpóźniejszy koniec 23:59","Status:":"Stan:","Sun":"niedz.","Switch the whole system off":"Wyłącz cały system","Switch this zone off":"Wyłącz tę strefę","Switches between heating and cooling by itself":"Sam przełącza między ogrzewaniem a chłodzeniem","System mode":"Tryb systemu","System off":"System wyłączony","Target":"Zadana","Target:":"Zadana:","Temperature":"Temperatura","Temperature °C":"Temperatura °C","temperatures in °C":"temperatury w °C","The Atlantic cloud is not responding: {0} unavailable, values may be old. Changes can't be saved until it is back.":"Chmura Atlantic nie odpowiada: {0} — niedostępne, wartości mogą być nieaktualne. Zmian nie można zapisać, dopóki nie wróci.","The Atlantic Zone Control Settings card is not loaded (install overkiz-atlantic-zone-control-cards.js).":"Karta Ustawienia Atlantic Zone Control nie jest wczytana (zainstaluj overkiz-atlantic-zone-control-cards.js).","The controller reports error {0}. Check the Cozytouch app or the controller for details.":"Sterownik zgłasza błąd {0}. Sprawdź szczegóły w aplikacji Cozytouch lub na sterowniku.","The heating chooses heating or cooling itself":"System sam wybiera ogrzewanie lub chłodzenie","The heating did not confirm within {0} s. The card shows what it reports now.":"Ogrzewanie nie potwierdziło w ciągu {0} s. Karta pokazuje to, co teraz podaje.","The heating did not confirm {0} within 20 s. Nothing after it was sent; the other pending changes are kept.":"Ogrzewanie nie potwierdziło: {0} w ciągu 20 s. Nic więcej nie wysłano; pozostałe oczekujące zmiany zostały zachowane.","The heating did not confirm {0} within {1} s. The rest was not sent; the card shows what it reports now.":"Ogrzewanie nie potwierdziło: {0} w ciągu {1} s. Reszty nie wysłano; karta pokazuje to, co teraz podaje.","The heating reports error {0}. Check the controller or the Cozytouch app.":"Ogrzewanie zgłasza błąd {0}. Sprawdź sterownik lub aplikację Cozytouch.","The heating reports no end time: an override lasts until it is ended":"Ogrzewanie nie podaje końca: nadpisanie trwa do jego zakończenia","The heating system is drying. Choose another mode in Zone Control to heat or cool this zone.":"System ogrzewania osusza. Wybierz inny tryb w Zone Control, aby ogrzewać lub chłodzić tę strefę.","The heating system is off. Switch it on in Zone Control to heat or cool this zone.":"System ogrzewania jest wyłączony. Włącz go w Zone Control, aby ogrzewać lub chłodzić tę strefę.","The holiday end is in the past.":"Koniec urlopu jest w przeszłości.","The holiday must end after it starts.":"Urlop musi kończyć się po rozpoczęciu.","The holiday will be cancelled on Apply.":"Urlop zostanie anulowany po zastosowaniu.","the mode":"tryb","the override":"nadpisanie","the return to the schedule":"powrót do harmonogramu","The settings card could not be opened: {0}":"Nie udało się otworzyć karty ustawień: {0}","The system is off: no heating or cooling. Choose Auto or Heat above and press Apply to turn it on.":"System jest wyłączony: bez ogrzewania i chłodzenia. Wybierz powyżej Auto lub Ogrzewanie i naciśnij Zastosuj, aby go włączyć.","The system is {0} now: the {1} temperatures take effect when it is {2}":"System jest teraz w trybie: {0}; temperatury trybu {1} obowiązują, gdy działa w trybie: {2}","the system mode":"tryb systemu","the system mode (heating first)":"tryb systemu (najpierw ogrzewanie)","The temperature this zone is driven to now":"Temperatura, do której strefa teraz dąży","The zone control is not available. Home Assistant shows the last known values; changes can't be sent.":"Zone Control jest niedostępny. Home Assistant pokazuje ostatnie znane wartości; zmian nie można wysłać.","The zone is not available. Home Assistant shows the last known values; changes can't be sent.":"Strefa jest niedostępna. Home Assistant pokazuje ostatnie znane wartości; zmian nie można wysłać.","the zone on/off":"włączenie/wyłączenie strefy","theme":"motyw","theme default":"domyślne motywu","Thermostat dial":"Pokrętło termostatu","Thermostat icon":"Ikona termostatu","This zone is off":"Ta strefa jest wyłączona","Thu":"czw.","Title":"Tytuł","To":"Do","touch and hold a bar to select it (or an empty spot to add one), then drag it or its round handles; tap elsewhere to finish, × to delete.":"dotknij i przytrzymaj pasek, aby go zaznaczyć (lub puste miejsce, aby dodać), potem przeciągnij pasek lub jego okrągłe uchwyty; dotknij obok, aby zakończyć, × usuwa.","Tue":"wt.","Unavailable":"Niedostępne","Up to {0} comfort periods a day, 15-minute steps; eco outside them.":"Do {0} okresów komfortu dziennie, co 15 minut; poza nimi eko.","Use automatic":"Użyj automatycznej","used by":"używany przez","Wed":"śr.","Week":"Tydzień","Week (default)":"Tydzień (domyślnie)","Week chart: drag the comfort periods":"Widok tygodnia: przeciągaj okresy komfortu","What the heating has now":"To, co ogrzewanie ma teraz","What the zone aims for right now":"Do czego strefa teraz dąży","Zone":"Strefa","Zone control":"Zone Control","Zone Control settings":"Ustawienia Zone Control","Zone Control settings: schedules, comfort and eco temperatures, holiday, all zones":"Ustawienia Zone Control: harmonogramy, temperatury komfortu i eko, urlop, wszystkie strefy","Zone {0} was not found. Check the entity of this card.":"Nie znaleziono strefy {0}. Sprawdź encję tej karty.","Zone: {0}":"Strefa: {0}","Zones":"Strefy","zones":"strefy","{0} (auto switch)":"{0} (przełączanie automatyczne)","{0} comfort period {1} {2}":"{0} okres komfortu {1} {2}","{0} cooling schedule":"harmonogram chłodzenia: {0}","{0} date":"data: {0}","{0} does not fit: comfort periods must not overlap and the last end is 23:59.":"{0} nie pasuje: okresy komfortu nie mogą się nakładać, a najpóźniejszy koniec to 23:59.","{0} down":"{0} w dół","{0} mode":"tryb: {0}","{0} pending change{1} (kept in this browser tab, also through a reload)":"Oczekujące zmiany: {0} (zachowane w tej karcie przeglądarki, także po odświeżeniu)","{0} picker":"próbnik: {0}","{0} schedule":"harmonogram: {0}","{0} up":"{0} w górę","{0}: pick a colour":"{0}: wybierz kolor","· outside the card":"· poza kartą","· target":"· zadana"}};
 let oazcLang = "en";
 let oazcDecimal = ".";
 let oazcDateFormat = "language";
@@ -118,13 +117,16 @@ const ALERT_ICONS = {
   warn: "M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16",
   err: "M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z",
 };
-const TARGET_KINDS = { comfort: "C", eco: "E", override: "M", holiday: "H", drying: "D", off: "O" };
+const TARGET_KINDS = { comfort: "C", eco: "E", manual: "M", override: "T", holiday: "H", drying: "D", off: "O" };
+// what a kind letter stands for (legend, tooltips)
+const KIND_WORDS = { override: "override", drying: "dry" };
 // mdi:thermostat (Material Design Icons, Apache 2.0), inlined so the card needs no HA-internal icon element
 // mdi: thermostat-auto, fire, snowflake, power, close, check, calendar-week, format-list-bulleted (as in the thermostat card)
 const BTN_ICONS = {
   show: "M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z", // eye-outline
   hide: "M2,5.27L3.28,4L20,20.72L18.73,22L15.65,18.92C14.5,19.3 13.28,19.5 12,19.5C7,19.5 2.73,16.39 1,12C1.69,10.24 2.79,8.69 4.19,7.46L2,5.27M12,9A3,3 0 0,1 15,12C15,12.35 14.94,12.69 14.83,13L11,9.17C11.31,9.06 11.65,9 12,9M12,4.5C17,4.5 21.27,7.61 23,12C22.18,14.08 20.79,15.88 19,17.19L17.58,15.76C18.94,14.82 20.06,13.54 20.82,12C19.17,8.64 15.76,6.5 12,6.5C10.91,6.5 9.84,6.68 8.84,7L7.3,5.47C8.74,4.85 10.33,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C12.69,17.5 13.37,17.43 14,17.29L11.72,15C10.29,14.85 9.15,13.71 9,12.28L5.6,8.87C4.61,9.72 3.78,10.78 3.18,12Z", // eye-off-outline
   schedule: "M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z", // clock-outline
+  override: "M6,2H18V8H18V8L14,12L18,16V16H18V22H6V16H6V16L10,12L6,8V8H6V2M16,16.5L12,12.5L8,16.5V20H16V16.5M12,11.5L16,7.5V4H8V7.5L12,11.5M10,6H14V6.75L12,8.75L10,6.75V6Z", // timer-sand
   manual: "M21 7C21 5.62 19.88 4.5 18.5 4.5C18.33 4.5 18.16 4.5 18 4.55V4C18 2.62 16.88 1.5 15.5 1.5C15.27 1.5 15.04 1.53 14.83 1.59C14.46 .66 13.56 0 12.5 0C11.27 0 10.25 .89 10.04 2.06C9.87 2 9.69 2 9.5 2C8.12 2 7 3.12 7 4.5V10.39C6.66 10.08 6.24 9.85 5.78 9.73L5 9.5C4.18 9.29 3.31 9.61 2.82 10.35C2.44 10.92 2.42 11.66 2.67 12.3L5.23 18.73C6.5 21.91 9.57 24 13 24C17.42 24 21 20.42 21 16V7M19 16C19 19.31 16.31 22 13 22C10.39 22 8.05 20.41 7.09 18L4.5 11.45L5 11.59C5.5 11.71 5.85 12.05 6 12.5L7 15H9V4.5C9 4.22 9.22 4 9.5 4S10 4.22 10 4.5V12H12V2.5C12 2.22 12.22 2 12.5 2S13 2.22 13 2.5V12H15V4C15 3.72 15.22 3.5 15.5 3.5S16 3.72 16 4V12H18V7C18 6.72 18.22 6.5 18.5 6.5S19 6.72 19 7V16Z", // hand-back-right-outline
   zoff: "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4M9,9V15H15V9", // stop-circle-outline
   auto: "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22C12.4 22 12.7 22 13.1 21.9L15.4 15.3L14.8 14.7C15.5 14 16 13 16 11.9C16 11.2 15.8 10.5 15.4 9.9L17.6 7.7C18.5 9 19 10.4 19 12H20C20.3 12 20.6 12.1 20.8 12.2C20.8 12.2 20.9 12.2 20.9 12.3C21.3 12.5 21.7 12.9 21.9 13.4C22 12.9 22 12.5 22 12C22 6.5 17.5 2 12 2M14 8.6C13.4 8.2 12.7 8 12 8C9.8 8 8 9.8 8 12C8 13.1 8.4 14.1 9.2 14.8L7.1 16.9C5.8 15.7 5 13.9 5 12C5 8.1 8.1 5 12 5C13.6 5 15 5.5 16.2 6.4L14 8.6M20 14H18L14.8 23H16.7L17.4 21H20.6L21.3 23H23.2L20 14M17.8 19.7L19 16L20.2 19.7H17.8Z",
@@ -982,7 +984,7 @@ class ZoneControlCard extends HTMLElement {
         <div class="h">${tr("Zone")}</div><div class="h" title="${tra("Room temperature now")}">${tr("Now")}</div><div class="h" title="${tra("What the zone aims for right now")}">${tr("Target")}</div><div class="h">${tr("Schedule")}</div><div class="h">${tr("Comfort")}</div><div class="h">${tr("Eco")}</div><div class="h">${tr("Mode")}</div>
         ${rows}
       </div>
-      <div class="klegend"><span>${tr("Target:")}</span>${Object.entries(TARGET_KINDS).map(([k, l]) => `<span><b>${l}</b> ${tr(k === "override" ? "manual" : k === "drying" ? "dry" : k)}</span>`).join("")}<span>${tr("temperatures in °C")}</span></div>
+      <div class="klegend"><span>${tr("Target:")}</span>${Object.entries(TARGET_KINDS).map(([k, l]) => `<span><b>${l}</b> ${tr(KIND_WORDS[k] || k)}</span>`).join("")}<span>${tr("temperatures in °C")}</span></div>
     </section>`;
   }
 
@@ -991,6 +993,7 @@ class ZoneControlCard extends HTMLElement {
   _targetKind(z, view) { // view = the system's operating mode (the target belongs to it, not to the shown temperatures)
     if (z.a.derogation === true) return "override";
     if (this._absenceDev().active || z.a.heating_profile === "absence") return "holiday";
+    if (this._devManual(z)) return "manual";
     const t = num(z.a.current_target_temperature);
     const f = TEMP_FIELDS[view === "cooling" ? "cooling" : "heating"];
     const c = this._zoneDev(z, f.comfort);
@@ -1039,7 +1042,7 @@ class ZoneControlCard extends HTMLElement {
   }
 
   _kindBadge(kind) {
-    return kind ? `<span class="kind${kind === "drying" ? " dry" : ""}" title="${esc(tr(kind === "override" ? "manual" : kind === "drying" ? "dry" : kind))}">${TARGET_KINDS[kind] || ""}</span>` : "";
+    return kind ? `<span class="kind${kind === "drying" ? " dry" : ""}" title="${esc(tr(KIND_WORDS[kind] || kind))}">${TARGET_KINDS[kind] || ""}</span>` : "";
   }
 
   _overrideBase(z) {
@@ -1048,26 +1051,33 @@ class ZoneControlCard extends HTMLElement {
     return num(z.a.current_target_temperature) ?? num(mode === "cooling" ? z.a.target_temp_high : z.a.target_temp_low) ?? 20;
   }
 
-  // what a zone does, pending changes included: off | manual | schedule
+  // the zone's own mode on the heating: manual ("manu": one temperature, no schedule) or its schedule
+  _devManual(z) { return z.a.heating_mode === "manu" || z.a.cooling_mode === "manu"; }
+
+  // what a zone does, pending changes included: off | override | manual | schedule
+  // (override = the controller's temporary derogation over the schedule; manual = its manual mode, held until changed)
   _zoneMode(z, e) {
     const val = (f) => (e[f] !== undefined ? e[f] : this._zoneDev(z, f));
     const h = val("heating_on");
     const c = val("cooling_on");
     if ((h !== null || c !== null) && h !== true && c !== true) return "off";
-    if (e.derogation === false) return "schedule";
-    return e.derogation_temperature !== undefined || z.a.derogation === true ? "manual" : "schedule";
+    if (e.derogation_temperature !== undefined) return "override";
+    if (e.zmode) return e.zmode;
+    if (e.derogation === false) return this._devManual(z) ? "manual" : "schedule";
+    if (z.a.derogation === true) return "override";
+    return this._devManual(z) ? "manual" : "schedule";
   }
 
   _hasOnOff(z) { return this._zoneDev(z, "heating_on") !== null || this._zoneDev(z, "cooling_on") !== null; }
 
-  // the temperature a manual period starts with: the running or pending one, else the target, else (zone off: no
-  // target) the last manual temperature, else comfort
+  // the temperature manual mode or an override starts with: the running or pending one, else the target, else (zone off:
+  // no target) the last manual / override temperature, else comfort
   _manualTemp(z, e) {
     const mode = this._mode() === "cooling" ? "cooling" : "heating";
     const [lo, hi] = this._limits(z, mode);
     const ok = (v) => (v !== null && v !== undefined && v >= lo && v <= hi ? v : null);
     const last = num(mode === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
-    const v = e.derogation_temperature ?? (z.a.derogation === true ? ok(last) : null)
+    const v = e.manual_temperature ?? e.derogation_temperature ?? (z.a.derogation === true || this._devManual(z) ? ok(last) : null)
       ?? (this._zoneMode(z, {}) === "off" ? null : ok(num(z.a.current_target_temperature)))
       ?? ok(last) ?? ok(this._zoneDev(z, TEMP_FIELDS[mode].comfort)) ?? lo;
     return Math.min(hi, Math.max(lo, half(v)));
@@ -1076,13 +1086,19 @@ class ZoneControlCard extends HTMLElement {
   // set a zone's mode as pending changes (sent with Apply); choosing what the heating already does leaves nothing pending
   _setZoneMode(z, m, temp) {
     for (const f of ["heating_on", "cooling_on"]) if (this._zoneDev(z, f) !== null) this._setZoneEdit(z, f, m !== "off");
-    const on = z.a.derogation === true;
+    const set = (f, v) => this._setZoneEdit(z, f, v);
+    if (m === "off") { for (const f of ["derogation", "derogation_temperature", "zmode", "manual_temperature"]) set(f, undefined); return; }
+    const ovr = z.a.derogation === true;
+    const man = this._devManual(z);
     const dev = num(this._mode() === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
-    this._setZoneEdit(z, "derogation", m === "schedule" && on ? false : undefined);
-    this._setZoneEdit(z, "derogation_temperature", m === "manual" && !(on && temp === dev) ? temp : undefined);
+    // an override runs over the schedule: from manual mode it goes back to the schedule first (one request)
+    set("derogation", m !== "override" && ovr ? false : undefined);
+    set("derogation_temperature", m === "override" && !(ovr && !man && temp === dev) ? temp : undefined);
+    set("zmode", m === "override" ? (man ? "schedule" : undefined) : (m === "manual") !== man ? m : undefined);
+    set("manual_temperature", m === "manual" && !(man && !ovr && temp === dev) ? temp : undefined);
   }
 
-  _modePending(e) { return e.heating_on !== undefined || e.cooling_on !== undefined || e.derogation !== undefined || e.derogation_temperature !== undefined; }
+  _modePending(e) { return ["heating_on", "cooling_on", "derogation", "derogation_temperature", "zmode", "manual_temperature"].some((f) => e[f] !== undefined); }
 
   _modeHtml(z, e, mode) {
     if (mode !== "heating" && mode !== "cooling") return `<span class="muted">–</span>`;
@@ -1096,39 +1112,42 @@ class ZoneControlCard extends HTMLElement {
     const id = esc(z.entity);
     const pend = this._modePending(e);
     const sent = this._modeSent(z);
-    const label = { schedule: `${bi("schedule")}${tr("Schedule")}`, manual: `${bi("manual")}${t1(this._manualTemp(z, e))}°`, off: `${bi("zoff")}${tr("Off")}` }[m];
-    const tip = { schedule: tr("Follows its schedule"), manual: tr("Manual: holds this temperature until it is ended"), off: tr("This zone is off") }[m]
+    const label = { schedule: `${bi("schedule")}${tr("Schedule")}`, manual: `${bi("manual")}${t1(this._manualTemp(z, e))}°`, override: `${bi("override")}${t1(this._manualTemp(z, e))}°`, off: `${bi("zoff")}${tr("Off")}` }[m];
+    const tip = { schedule: tr("Follows its schedule"), manual: tr("Manual: holds this temperature, without the schedule, until the mode is changed"), override: tr("Override: this temperature over the schedule until it is ended"), off: tr("This zone is off") }[m]
       + (pend ? tr(" (changed, not applied yet)") : "") + tr(". Click to change.");
     const open = this._ovrOpen === z.entity;
-    return `<button class="ovr-btn mode ${pend ? "pend" : sent ? "sent" : m === "manual" ? "on" : ""}" data-act="ovr-open" data-z="${id}" aria-haspopup="dialog" aria-expanded="${open}" title="${esc(tip)}">${label}</button>
+    return `<button class="ovr-btn mode ${pend ? "pend" : sent ? "sent" : m === "manual" || m === "override" ? "on" : ""}" data-act="ovr-open" data-z="${id}" aria-haspopup="dialog" aria-expanded="${open}" title="${esc(tip)}">${label}</button>
       ${open ? this._modePopup(z) : ""}`;
   }
 
   // applied, the heating has not reported it yet
   _modeSent(z) {
-    return [["derogation", z.a.derogation === true], ["heating_on", this._zoneDev(z, "heating_on")], ["cooling_on", this._zoneDev(z, "cooling_on")]]
+    const dev = num(this._mode() === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
+    return [["derogation", z.a.derogation === true], ["heating_on", this._zoneDev(z, "heating_on")], ["cooling_on", this._zoneDev(z, "cooling_on")],
+      ["zmode", this._devManual(z) ? "manual" : "schedule"], ["manual_temperature", dev]]
       .map(([f, dev]) => this._sentState(`${z.entity}|${f}`, dev)).includes("sent");
   }
 
   _modeSeg(z, cur, act, pend, sent) {
     const id = esc(z.entity);
     const btn = (v, label, tip) => `<button data-act="${act}" data-z="${id}" data-v="${v}" class="${cur === v ? (pend ? "sel pend" : sent ? "sel sent" : "sel") : ""}" aria-pressed="${cur === v}" title="${tip}">${bi(v === "off" ? "zoff" : v)}${label}</button>`;
-    return `<span class="seg" role="radiogroup" aria-label="${tra("{0} mode", [esc(z.name)])}">
+    return `<span class="seg zmodes" role="radiogroup" aria-label="${tra("{0} mode", [esc(z.name)])}">
       ${btn("schedule", tr("Schedule"), tr("Follow the schedule (comfort and eco periods)"))}
-      ${btn("manual", tr("Manual"), tr("Hold one temperature until you go back to the schedule"))}
+      ${btn("manual", tr("Manual"), tr("Hold one temperature, without the schedule, until you change the mode"))}
+      ${btn("override", tr("Override"), tr("A temporary temperature over the schedule, until it is ended"))}
       ${this._hasOnOff(z) ? btn("off", tr("Off"), tr("Switch this zone off")) : ""}</span>`;
   }
 
   // the popup works on a draft: OK makes it a pending change, Cancel (Escape, a click outside) drops it
   _modePopup(z) {
     const d = this._md || {};
-    const man = d.mode === "manual";
-    const st = man && z.a.derogation === true ? this._overrideStart(z) : null;
+    const man = d.mode === "manual" || d.mode === "override";
+    const st = d.mode === "override" && z.a.derogation === true ? this._overrideStart(z) : null;
     return `<div class="pop mdp" role="dialog" aria-label="${tra("Mode {0}", [esc(z.name)])}">
       <div class="pop-t">${tr("Mode ·")} ${esc(z.name)}</div>
       ${this._modeSeg(z, d.mode, "md-mode", false)}
-      <div class="md-t ${man ? "" : "dis"}"><span class="muted">${tr("Temperature °C")}</span>${this._stepper("md-temp", z, "derogation_temperature", d.temp, "", tr("Manual"), man ? "" : "disabled", false)}</div>
-      ${st ? `<div class="muted" title="${tra("Manual lasts until it is ended")}">${tr("Manual since")} ${fmt(st.getHours() * 60 + st.getMinutes())}</div>` : ""}
+      <div class="md-t ${man ? "" : "dis"}"><span class="muted">${tr("Temperature °C")}</span>${this._stepper("md-temp", z, "derogation_temperature", d.temp, "", d.mode === "override" ? tr("Override") : tr("Manual"), man ? "" : "disabled", false)}</div>
+      ${st ? `<div class="muted" title="${tra("The heating reports no end time: an override lasts until it is ended")}">${tr("Override since")} ${fmt(st.getHours() * 60 + st.getMinutes())}</div>` : ""}
       <div class="pop-a"><button data-act="ovr-close">${tr("Cancel")}</button><button data-act="md-ok" data-z="${esc(z.entity)}" class="ok">${tr("OK")}</button></div>
     </div>`;
   }
@@ -1139,7 +1158,7 @@ class ZoneControlCard extends HTMLElement {
     const pend = this._modePending(e);
     const sent = !pend && this._modeSent(z);
     return `${this._modeSeg(z, m, "zmode", pend, sent)}
-      ${m === "manual" ? this._stepper("ovr", z, "derogation_temperature", this._manualTemp(z, e), e.derogation_temperature !== undefined ? "pend" : sent ? "sent" : "on-v", tr("Manual"), "", false) : ""}`;
+      ${m === "manual" || m === "override" ? this._stepper("ovr", z, m === "manual" ? "manual_temperature" : "derogation_temperature", this._manualTemp(z, e), e.derogation_temperature !== undefined || e.manual_temperature !== undefined ? "pend" : sent ? "sent" : "on-v", m === "manual" ? tr("Manual") : tr("Override"), "", false) : ""}`;
   }
 
   _holidayHtml(ab) {
@@ -1603,11 +1622,16 @@ class ZoneControlCard extends HTMLElement {
         const mode = this._mode();
         const [lo, hi] = this._limits(z, mode);
         const dev = num(mode === "cooling" ? z.a.cooling_target_temperature : z.a.heating_target_temperature);
-        const cur = this._manualTemp(z, this._zoneEdit(z));
-        this._setZoneEdit(z, "derogation", undefined);
+        const e = this._zoneEdit(z);
+        const cur = this._manualTemp(z, e);
         const v = Math.min(hi, Math.max(lo, half(cur + +b.dataset.d)));
-        // back at the active override's value = no change (the controller rejects a no-op)
-        this._setZoneEdit(z, "derogation_temperature", z.a.derogation === true && v === dev ? undefined : v);
+        // back at the running value = no change (the controller rejects a no-op)
+        if (this._zoneMode(z, e) === "manual") {
+          this._setZoneEdit(z, "manual_temperature", this._devManual(z) && z.a.derogation !== true && !e.zmode && v === dev ? undefined : v);
+          break;
+        }
+        this._setZoneEdit(z, "derogation", undefined);
+        this._setZoneEdit(z, "derogation_temperature", z.a.derogation === true && !e.zmode && v === dev ? undefined : v);
         break;
       }
       case "tp-open": {
@@ -1669,7 +1693,7 @@ class ZoneControlCard extends HTMLElement {
       }
       case "zmode": {
         const e = this._zoneEdit(z);
-        this._setZoneMode(z, b.dataset.v, b.dataset.v === "manual" ? this._manualTemp(z, e) : undefined);
+        this._setZoneMode(z, b.dataset.v, b.dataset.v === "manual" || b.dataset.v === "override" ? this._manualTemp(z, e) : undefined);
         break;
       }
       case "md-mode":
@@ -1682,7 +1706,7 @@ class ZoneControlCard extends HTMLElement {
         break;
       }
       case "md-ok":
-        if (this._md) this._setZoneMode(z, this._md.mode, this._md.mode === "manual" ? this._md.temp : undefined);
+        if (this._md) this._setZoneMode(z, this._md.mode, this._md.mode === "manual" || this._md.mode === "override" ? this._md.temp : undefined);
         this._ovrOpen = null;
         break;
       case "ovr-open":
@@ -1903,13 +1927,15 @@ class ZoneControlCard extends HTMLElement {
         calls.push({ label: `${z.name} ${l}`, domain: "number", service: "set_value", data: { entity_id: numEnt, value: ze[f] },
           ent: z.entity, desc: `${z.name}: ${l} ${t1(ze[f])}°`, expect: (c) => c.some((x) => /^set(Comfort|Eco)(Heating|Cooling)TargetTemperature/.test(x)), done: sentField(f, ze[f]) });
       }
+      if (ze.zmode !== undefined) data.mode = ze.zmode;
+      if (ze.manual_temperature !== undefined) data.manual_temperature = ze.manual_temperature;
       if (ze.derogation_temperature !== undefined) data.derogation_temperature = ze.derogation_temperature;
       if (ze.derogation === false) {
         const ovrEnt = this._zoneEnt(z, "derogation");
         if (ovrEnt) {
           viaEntity.push("derogation");
-          calls.push({ label: `${z.name} manual`, domain: "switch", service: "turn_off", data: { entity_id: ovrEnt },
-            ent: z.entity, desc: `${z.name}: manual ended`, expect: (c) => c.includes("setDerogationOnOffState"), done: sentField("derogation", false) });
+          calls.push({ label: `${z.name} override`, domain: "switch", service: "turn_off", data: { entity_id: ovrEnt },
+            ent: z.entity, desc: `${z.name}: override ended`, expect: (c) => c.includes("setDerogationOnOffState"), done: sentField("derogation", false) });
         } else data.derogation = false;
       }
       for (const [f, l, cmd] of [["heating_on", "heating", "setHeatingOnOffState"], ["cooling_on", "cooling", "setCoolingOnOffState"]]) {
@@ -1925,14 +1951,16 @@ class ZoneControlCard extends HTMLElement {
       if (ze.program !== undefined && !viaEntity.includes("program")) parts.push(tr("schedule P{0}", [ze.program]));
       for (const [f, l] of [["comfort_heating", "comfort"], ["eco_heating", "eco"], ["comfort_cooling", "cooling comfort"], ["eco_cooling", "cooling eco"]])
         if (ze[f] !== undefined && !viaEntity.includes(f)) parts.push(`${l} ${t1(ze[f])}°`);
-      if (ze.derogation_temperature !== undefined) parts.push(tr("manual {0}°", [t1(ze.derogation_temperature)]));
-      if (ze.derogation === false && !viaEntity.includes("derogation")) parts.push("manual ended");
+      if (ze.zmode !== undefined) parts.push(ze.zmode === "manual" ? "manual mode" : "back to the schedule");
+      if (ze.manual_temperature !== undefined) parts.push(tr("manual {0}°", [t1(ze.manual_temperature)]));
+      if (ze.derogation_temperature !== undefined) parts.push(tr("override {0}°", [t1(ze.derogation_temperature)]));
+      if (ze.derogation === false && !viaEntity.includes("derogation")) parts.push("override ended");
       if (ze.heating_on !== undefined && !viaEntity.includes("heating_on")) parts.push(`heating ${ze.heating_on ? "on" : "off"}`);
       if (ze.cooling_on !== undefined && !viaEntity.includes("cooling_on")) parts.push(`cooling ${ze.cooling_on ? "on" : "off"}`);
       if (Object.keys(data).length > 1) calls.push({
         label: z.name, service: "set_zone_settings", data,
         ent: z.entity, desc: `${z.name}: ${parts.join(", ")}`,
-        expect: (c) => c.some((x) => /^set(Active|Comfort|Eco|Heating|Cooling|Derogation)/.test(x)),
+        expect: (c) => c.some((x) => /^set(Active|Comfort|Eco|Heating|Cooling|Derogation|PassAPC)/.test(x)),
         done: () => {
           const now = Date.now();
           const cur = this._edits.zones[z.entity] || {};
@@ -2113,8 +2141,12 @@ class ZoneControlCard extends HTMLElement {
               if ("auto_switch" in prev && (prev.auto_switch !== at.auto_switch || prev.operating_mode !== at.operating_mode))
                 out.push(`System: ${at.auto_switch === "on" ? "auto" : at.operating_mode === "stop" ? "off" : at.operating_mode}`);
             } else {
-              if (prev.derogation === false && at.derogation === true) out.push(`manual ${t1(at.heating_target_temperature)}° started`);
-              if (prev.derogation === true && at.derogation === false) out.push("manual ended");
+              if (prev.derogation === false && at.derogation === true) out.push(`override ${t1(at.heating_target_temperature)}° started`);
+              if (prev.derogation === true && at.derogation === false) out.push("override ended");
+              if (prev.heating_mode && at.heating_mode && prev.heating_mode !== at.heating_mode)
+                out.push(at.heating_mode === "manu" ? `manual mode ${t1(at.heating_target_temperature)}°` : "back to the schedule");
+              else if (at.heating_mode === "manu" && prev.heating_target_temperature !== undefined && prev.heating_target_temperature !== at.heating_target_temperature && !at.derogation)
+                out.push(`manual ${t1(prev.heating_target_temperature)}° → ${t1(at.heating_target_temperature)}°`);
               if ("heating_on" in prev && prev.heating_on !== at.heating_on) out.push(`heating ${at.heating_on ? "on" : "off"}`);
               if ("cooling_on" in prev && prev.cooling_on !== at.cooling_on) out.push(`cooling ${at.cooling_on ? "on" : "off"}`);
               if (prev.active_heating_time_program !== undefined && prev.active_heating_time_program !== at.active_heating_time_program)
@@ -2476,7 +2508,8 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
  *
  * It looks like Home Assistant's thermostat card, but follows what the zone really does:
  *  - the dial shows the temperature the zone is driven to now (comfort / eco by its schedule, manual, holiday), not the
- *    last manual temperature that the climate entity reports as its target ("manual" = the controller's override);
+ *    last temperature that the climate entity reports as its target ("override" = the controller's temporary derogation
+ *    over the schedule; "manual" = its manual mode: one temperature, no schedule, until the mode is changed);
  *  - a change (mode, dial) is only marked; the Apply button sends it and shows a spinner until the heating reports it;
  *  - below the dial: the programme the zone follows and its next change, comfort / eco temperatures, heating / cooling
  *    on-off
@@ -2509,7 +2542,7 @@ if (!window.customCards.some((c) => c.type === "overkiz-atlantic-zone-control-se
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "58";
+const ZT_VERSION = "59";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -2525,7 +2558,7 @@ const ZT_ENTITIES = {
   cooling_on: ["switch", "core:CoolingOnOffState"],
   derogation: ["switch", "core:DerogationOnOffState"],
 };
-const ZT_KIND_WORDS = { comfort: "Comfort", eco: "Eco", override: "Manual", holiday: "Holiday" };
+const ZT_KIND_WORDS = { comfort: "Comfort", eco: "Eco", manual: "Manual", override: "Override", holiday: "Holiday" };
 // a theme can set these for the cards only: --overkiz-atlantic-zone-control-<name>-color
 const ZT_COLORS = {
   heating: "var(--overkiz-atlantic-zone-control-heating-color, var(--state-climate-heat-color, #ff8100))",
@@ -2540,6 +2573,7 @@ const ZT_COLORS = {
 // mdi icons, inlined: clock-outline, hand-back-right-outline, chart-box-outline, thermostat, check, stop-circle-outline
 const ZT_ICONS = {
   programme: "M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z",
+  override: "M6,2H18V8H18V8L14,12L18,16V16H18V22H6V16H6V16L10,12L6,8V8H6V2M16,16.5L12,12.5L8,16.5V20H16V16.5M12,11.5L16,7.5V4H8V7.5L12,11.5M10,6H14V6.75L12,8.75L10,6.75V6Z", // timer-sand
   manual: "M21 7C21 5.62 19.88 4.5 18.5 4.5C18.33 4.5 18.16 4.5 18 4.55V4C18 2.62 16.88 1.5 15.5 1.5C15.27 1.5 15.04 1.53 14.83 1.59C14.46 .66 13.56 0 12.5 0C11.27 0 10.25 .89 10.04 2.06C9.87 2 9.69 2 9.5 2C8.12 2 7 3.12 7 4.5V10.39C6.66 10.08 6.24 9.85 5.78 9.73L5 9.5C4.18 9.29 3.31 9.61 2.82 10.35C2.44 10.92 2.42 11.66 2.67 12.3L5.23 18.73C6.5 21.91 9.57 24 13 24C17.42 24 21 20.42 21 16V7M19 16C19 19.31 16.31 22 13 22C10.39 22 8.05 20.41 7.09 18L4.5 11.45L5 11.59C5.5 11.71 5.85 12.05 6 12.5L7 15H9V4.5C9 4.22 9.22 4 9.5 4S10 4.22 10 4.5V12H12V2.5C12 2.22 12.22 2 12.5 2S13 2.22 13 2.5V12H15V4C15 3.72 15.22 3.5 15.5 3.5S16 3.72 16 4V12H18V7C18 6.72 18.22 6.5 18.5 6.5S19 6.72 19 7V16Z",
   history: "M9 17H7V10H9V17M13 17H11V7H13V17M17 17H15V13H17V17M19 19H5V5H19V19.1M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3Z",
   zc: "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", // thermostat, as in the Zone Control card's title
@@ -2825,8 +2859,9 @@ class ZoneThermostatCard extends HTMLElement {
     if (this._dev(mode === "cooling" ? "cooling_on" : "heating_on") === false) return { state: "zoneoff" };
     const hol = this._holiday();
     if (hol.active) return { state: "on", kind: "holiday", target: ztNum(a.current_target_temperature) ?? hol.temp };
-    if (this._dev("derogation") === true)
-      return { state: "on", kind: "override", target: ztNum(mode === "cooling" ? a.cooling_target_temperature ?? a.target_temp_high : a.heating_target_temperature ?? a.target_temp_low) };
+    const own = ztNum(mode === "cooling" ? a.cooling_target_temperature ?? a.target_temp_high : a.heating_target_temperature ?? a.target_temp_low);
+    if (this._dev("derogation") === true) return { state: "on", kind: "override", target: own };
+    if (this._devManual()) return { state: "on", kind: "manual", target: own };
     const t = ztNum(a.current_target_temperature);
     const c = this._dev(mode === "cooling" ? "comfort_cooling" : "comfort_heating");
     const e = this._dev(mode === "cooling" ? "eco_cooling" : "eco_heating");
@@ -2838,6 +2873,22 @@ class ZoneThermostatCard extends HTMLElement {
     }
     // without the attribute of the local patch, fall back to the temperature of the programme's period
     return { state: "on", kind, target: t ?? (kind === "comfort" ? c : kind === "eco" ? e : null) };
+  }
+
+  // the zone's own mode on the heating: manual ("manu") instead of its schedule
+  _devManual() { return this._a.heating_mode === "manu" || this._a.cooling_mode === "manu"; }
+
+  // the mode shown, pending changes included: off | override | manual | programme
+  _curMode(now) {
+    const h = this._val("heating_on");
+    const c = this._val("cooling_on");
+    if ((h !== null || c !== null) && h !== true && c !== true) return "off";
+    const e = this._e;
+    if (e.ovr !== undefined) return "override";
+    if (e.zmode) return e.zmode === "manual" ? "manual" : "programme";
+    if (e.ovr_end) return this._devManual() ? "manual" : "programme";
+    if (now.kind === "override") return "override";
+    return now.kind === "manual" || this._devManual() ? "manual" : "programme";
   }
 
   _sentState(field) {
@@ -3072,7 +3123,7 @@ class ZoneThermostatCard extends HTMLElement {
     const sub = dev === "auto" ? (op === "cooling" ? "cooling" : op === "heating" ? "heating" : "") : "";
     const arc = ztArc(ZT_START, ZT_START + ZT_SWEEP);
     // per zone: name, room >>> target with the letter of what it does now, and the next change of its schedule
-    const letters = { comfort: "C", eco: "E", override: "M", holiday: "H", drying: "D" };
+    const letters = { comfort: "C", eco: "E", manual: "M", override: "T", holiday: "H", drying: "D" };
     const zones = this._zoneList().map((id) => {
       const za = this._hass.states[id].attributes;
       const m = op === "cooling" ? "cooling" : "heating";
@@ -3086,6 +3137,7 @@ class ZoneThermostatCard extends HTMLElement {
         const e = ztNum(za[`eco_${m}_temperature`]);
         if (a.absence_active || za.heating_profile === "absence") kind = "holiday";
         else if (za.derogation === true) { kind = "override"; target = ztNum(za[`${m}_target_temperature`]) ?? target; }
+        else if (za.heating_mode === "manu" || za.cooling_mode === "manu") { kind = "manual"; target = ztNum(za[`${m}_target_temperature`]) ?? target; }
         else if (target !== null && c !== e && (target === c || target === e)) kind = target === c ? "comfort" : "eco";
         else { const p = za[`${m}_profile`]; kind = p === "comfort" || p === "eco" ? p : ""; }
       }
@@ -3095,7 +3147,7 @@ class ZoneThermostatCard extends HTMLElement {
       const label = String(za.friendly_name || id).replace(new RegExp(`^${String(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "") || za.friendly_name || id;
       return `<span class="zn">${ztEsc(label)}</span>
         <span class="zv">${ztT1(ztNum(za.current_temperature))}°</span><span class="muted">&gt;&gt;</span><span class="zv">${off ? "–" : `${ztT1(target)}°`}</span>
-        <span class="zk" ${kind === "drying" ? `style="color: ${this._colors.drying}"` : ""} title="${ztEsc(tr(off ? "off" : kind === "override" ? "manual" : kind === "drying" ? "dry" : kind || ""))}">${off ? "O" : letters[kind] || ""}</span>
+        <span class="zk" ${kind === "drying" ? `style="color: ${this._colors.drying}"` : ""} title="${ztEsc(tr(off ? "off" : kind === "drying" ? "dry" : kind || ""))}">${off ? "O" : letters[kind] || ""}</span>
         <span class="zx muted">${ztEsc(next)}</span>`;
     }).join("");
     const act = this._actHtml();
@@ -3119,7 +3171,7 @@ class ZoneThermostatCard extends HTMLElement {
           title="${{ auto: tr("The heating chooses heating or cooling itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), drying: tr("Drying only"), off: tr("Switch the whole system off") }[m]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[m === "off" ? "power" : m]}"/></svg>${{ auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), drying: tr("Dry"), off: tr("Off") }[m]}</button>`).join("")}</span></span>${act}</div>
       ${this._msgHtml()}
       ${zones ? `<div class="zl">${zones}</div>
-      <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>H</b> ${tr("holiday ·")} <b>D</b> ${tr("dry ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
+      <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>T</b> ${tr("override ·")} <b>H</b> ${tr("holiday ·")} <b>D</b> ${tr("dry ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
       ${this._histHtml()}`;
   }
 
@@ -3179,8 +3231,8 @@ class ZoneThermostatCard extends HTMLElement {
     return "";
   }
 
-  // the temperature on the dial: the pending override, else what the zone is driven to
-  _dialValue(now) { return this._e.ovr !== undefined ? this._e.ovr : now.state === "on" ? now.target : null; }
+  // the temperature on the dial: the pending override or manual temperature, else what the zone is driven to
+  _dialValue(now) { return this._e.ovr ?? this._e.man ?? (now.state === "on" ? now.target : null); }
 
   // a zone that is off counts once switching it on is chosen (Off -> Manual in one Apply)
   _canOverride(now) {
@@ -3188,10 +3240,11 @@ class ZoneThermostatCard extends HTMLElement {
     return now.state === "on" && now.kind !== "holiday";
   }
 
-  // the dial and - / + set a temperature only in Manual mode (an override running or being started)
+  // the dial and - / + set a temperature only in Manual or Override mode (running or being started)
   _dialOn(now) {
     const goingOff = this._e.heating_on === false || this._e.cooling_on === false;
-    return this._canOverride(now) && !goingOff && !this._e.ovr_end && (now.kind === "override" || this._e.ovr !== undefined);
+    const m = this._curMode(now);
+    return this._canOverride(now) && !goingOff && (m === "override" || m === "manual");
   }
 
   // the arc and the knob glide to a new value: − / +, a click on the ring, a value from the heating.
@@ -3234,8 +3287,8 @@ class ZoneThermostatCard extends HTMLElement {
     const lim = this._limits(mode);
     const goingOff = this._e.heating_on === false || this._e.cooling_on === false; // Off chosen, not applied yet
     const value = goingOff ? null : this._dialValue(now);
-    const pend = !goingOff && this._e.ovr !== undefined;
-    const sent = !pend && this._sentState("derogation_temperature");
+    const pend = !goingOff && (this._e.ovr !== undefined || this._e.man !== undefined);
+    const sent = !pend && (this._sentState("derogation_temperature") || this._sentState("manual_temperature"));
     const can = this._dialOn(now);
     const dialCls = goingOff ? "off" : this._canOverride(now) ? (can ? "" : "ro") : "off";
     const room = ztNum(this._a.current_temperature);
@@ -3248,7 +3301,7 @@ class ZoneThermostatCard extends HTMLElement {
       fill = d ? `<path class="fill ${pend ? "pend" : sent ? "sent" : ""}" d="${d}"/>` : "";
       const [x, y] = ztPoint(ang);
       knob = `<circle class="grab" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="44" data-knob="1" aria-hidden="true"/><circle class="knob ${pend ? "pend" : ""}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="13" tabindex="${can ? 0 : -1}" role="slider"
-        aria-label="${tra("Manual temperature")}" aria-valuemin="${lim[0]}" aria-valuemax="${lim[1]}" aria-valuenow="${value}" data-knob="1"/>`;
+        aria-label="${tra("Temperature")}" aria-valuemin="${lim[0]}" aria-valuemax="${lim[1]}" aria-valuenow="${value}" data-knob="1"/>`;
     }
     if (value === null) this._angNow = null;
     let roomDot = "";
@@ -3260,14 +3313,15 @@ class ZoneThermostatCard extends HTMLElement {
     let kind;
     let big;
     const fn = this._fnIcon(mode); // what the system does (flame / snowflake), next to the zone's mode
-    const kd = (k) => `<div class="kind">${this._icon(k === "override" ? "manual" : k)}${tr(ZT_KIND_WORDS[k])}<span class="sep">·</span>${fn}</div>`;
+    const kd = (k) => `<div class="kind">${this._icon(k)}${tr(ZT_KIND_WORDS[k])}<span class="sep">·</span>${fn}</div>`;
     // a mode chosen but not applied yet shows here at once
     const e = this._e;
+    const cm = this._curMode(now);
     if (e.heating_on === false || e.cooling_on === false) {
       kind = `<div class="kind"></div>`; // the big "Off" below says it
-    } else if (pend) {
-      kind = kd("override");
-    } else if (e.ovr_end || e.heating_on === true || e.cooling_on === true) {
+    } else if (pend || ((e.ovr_end || e.zmode) && (cm === "manual" || cm === "override"))) {
+      kind = kd(cm === "manual" ? "manual" : "override");
+    } else if (e.ovr_end || e.zmode || e.heating_on === true || e.cooling_on === true) {
       kind = `<div class="kind">${this._icon("programme")}${tr("Schedule")}<span class="sep">·</span>${fn}</div>`;
     } else if (now.state === "on") {
       kind = ZT_KIND_WORDS[now.kind] ? kd(now.kind) : `<div class="kind">${fn}</div>`;
@@ -3276,7 +3330,7 @@ class ZoneThermostatCard extends HTMLElement {
     }
     if (value !== null) {
       const [i, f] = (+value).toFixed(1).split(".");
-      big = `<div class="big" title="${pend ? tr("New manual temperature, not sent yet") : tr("The temperature this zone is driven to now")}">${i}<small>${oazcDecimal}${f}</small><sup>°C</sup></div>`;
+      big = `<div class="big" title="${pend ? tr("New temperature, not sent yet") : tr("The temperature this zone is driven to now")}">${i}<small>${oazcDecimal}${f}</small><sup>°C</sup></div>`;
     } else {
       big = now.state === "zoneoff" || goingOff ? `<div class="big word wi">${this._icon("off")}${tr("Off")}</div>`
         : now.state === "sysdry" ? `<div class="big word wi acc">${this._icon("drying")}${tr("Drying")}</div>` : `<div class="big word">${ztEsc(words[now.state] ?? "–")}</div>`;
@@ -3295,8 +3349,8 @@ class ZoneThermostatCard extends HTMLElement {
           ${big}
           <div class="cur">${room === null ? "" : tr("Currently {0} °C", [ztT1(room)])}</div>
           <div class="pm">
-            <button class="round" data-act="ovr-step" data-d="-0.5" ${can ? "" : "disabled"} aria-label="${tra("Lower the manual temperature by 0.5°")}" title="${tra("0.5° lower")}">−</button>
-            <button class="round" data-act="ovr-step" data-d="0.5" ${can ? "" : "disabled"} aria-label="${tra("Raise the manual temperature by 0.5°")}" title="${tra("0.5° higher")}">+</button>
+            <button class="round" data-act="ovr-step" data-d="-0.5" ${can ? "" : "disabled"} aria-label="${tra("Lower the temperature by 0.5°")}" title="${tra("0.5° lower")}">−</button>
+            <button class="round" data-act="ovr-step" data-d="0.5" ${can ? "" : "disabled"} aria-label="${tra("Raise the temperature by 0.5°")}" title="${tra("0.5° higher")}">+</button>
           </div>
         </div>
       </div>`;
@@ -3306,7 +3360,8 @@ class ZoneThermostatCard extends HTMLElement {
     return `<div class="gap"></div>`;
   }
 
-  // Programme | Manual | Off. Manual = an override of the programme; Off = the zone off (heating and cooling together, as
+  // Schedule | Manual | Override | Off. Manual = the controller's manual mode (one temperature, no schedule, until the mode
+  // is changed); Override = a temporary temperature over the schedule (until ended); Off = the zone off (heating and cooling together, as
   // in the Cozytouch app: with only one of them off the heating reports a target of 8, seen 2026-12-19). Which programme
   // the zone follows is chosen in Zone Control.
   _modeHtml(next) {
@@ -3318,12 +3373,9 @@ class ZoneThermostatCard extends HTMLElement {
     const mixed = hasSw && !off && (h === false || c === false);
     const swPend = this._e.heating_on !== undefined || this._e.cooling_on !== undefined;
     const swSent = !swPend && (this._sentState("heating_on") || this._sentState("cooling_on"));
-    const active = now.kind === "override";
-    const startPend = this._e.ovr !== undefined && !active;
-    const endPend = !!this._e.ovr_end;
-    const manual = !off && ((active && !endPend) || startPend);
-    const cur = off ? "off" : manual ? "manual" : "programme";
-    const pend = { off: swPend, manual: startPend, programme: endPend || swPend }[cur];
+    const cur = this._curMode(now);
+    const ed = this._e;
+    const pend = swPend || ed.ovr !== undefined || !!ed.ovr_end || ed.zmode !== undefined || ed.man !== undefined;
     const st = this._st.state !== "unavailable" && !this._busy;
     const canManual = st && (this._canOverride(now) || (swPend && off && now.kind !== "holiday" && now.state === "on")
       || (now.state === "zoneoff" && hasSw && !this._holiday().active));
@@ -3334,7 +3386,8 @@ class ZoneThermostatCard extends HTMLElement {
       aria-pressed="${cur === v}" ${enabled ? "" : "disabled"} title="${tip}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[v]}"/></svg>${label}</button>`;
     return `<span class="c mid"><span class="seg">
         ${btn("programme", tr("Schedule"), tr("Follow the schedule (comfort and eco periods)"), st)}
-        ${btn("manual", tr("Manual"), tr("Hold one temperature until you go back to the schedule"), canManual)}
+        ${btn("manual", tr("Manual"), tr("Hold one temperature, without the schedule, until you change the mode"), canManual)}
+        ${btn("override", tr("Override"), tr("A temporary temperature over the schedule, until it is ended"), canManual)}
         ${hasSw ? btn("off", tr("Off"), tr("Switch this zone off"), st) : ""}</span></span>
       ${mixed ? `<span class="muted full">${ztEsc(info)}</span>` : ""}
       ${this._actHtml()}`;
@@ -3354,7 +3407,7 @@ class ZoneThermostatCard extends HTMLElement {
   _rowsHtml() {
     return `
       <div class="rows">
-        ${this._modeHtml(this._nextChange())}
+        ${this._modeHtml(this._devManual() ? "" : this._nextChange())}
       </div>`;
   }
 
@@ -3372,9 +3425,15 @@ class ZoneThermostatCard extends HTMLElement {
     return Math.min(lim[1], Math.max(lim[0], ztHalf(lim[0] + (rel / ZT_SWEEP) * (lim[1] - lim[0]))));
   }
 
+  // a temperature from the dial or - / +: the manual temperature in Manual mode, else the override
   _setOverride(v) {
     const now = this._now();
     // back on the value that is on the heating = nothing pending
+    if (this._curMode(now) === "manual") {
+      if (now.state === "on" && now.kind === "manual" && !this._e.zmode && v === now.target) delete this._e.man;
+      else this._e.man = v;
+      return;
+    }
     delete this._e.ovr_end;
     if (now.state === "on" && now.kind === "override" && v === now.target) delete this._e.ovr;
     else this._e.ovr = v;
@@ -3464,18 +3523,29 @@ class ZoneThermostatCard extends HTMLElement {
       case "mode": {
         const v = b.dataset.v;
         const zoneOn = (on) => { for (const fld of ["heating_on", "cooling_on"]) if (this._dev(fld) !== null) this._setEdit(fld, on); };
-        delete this._e.ovr; delete this._e.ovr_end;
+        delete this._e.ovr; delete this._e.ovr_end; delete this._e.zmode; delete this._e.man;
         zoneOn(v !== "off");
+        if (v === "off") break;
         const now = this._now();
         const active = now.kind === "override";
-        if (v === "manual" && !active && this._canOverride(now)) {
+        const man = this._devManual();
+        const start = () => {
           const lim = this._limits(this._mode());
-          // from Off there is no target: start at the last manual temperature, else comfort
+          // from Off there is no target: start at the last manual / override temperature, else comfort
           const m = this._mode() === "cooling" ? "cooling" : "heating";
           const last = ztNum(m === "cooling" ? this._a.cooling_target_temperature : this._a.heating_target_temperature);
           const base = now.target ?? (last !== null && last >= lim[0] && last <= lim[1] ? last : this._dev(`comfort_${m}`));
-          this._e.ovr = Math.min(lim[1], Math.max(lim[0], ztHalf(base ?? lim[0])));
-        } else if (v === "programme" && active) this._e.ovr_end = true;
+          return Math.min(lim[1], Math.max(lim[0], ztHalf(base ?? lim[0])));
+        };
+        if (v === "override") {
+          // an override runs over the schedule: from manual mode the zone goes back to its schedule in the same request
+          if (man) this._e.zmode = "schedule";
+          if ((!active || man) && this._canOverride(now)) this._e.ovr = start();
+        } else {
+          if (active) this._e.ovr_end = true;
+          if (v === "manual" && !man) { this._e.zmode = "manual"; if (this._canOverride(now)) this._e.man = start(); }
+          if (v === "programme" && man) this._e.zmode = "schedule";
+        }
         break;
       }
       case "system":
@@ -3528,9 +3598,18 @@ class ZoneThermostatCard extends HTMLElement {
     } else {
       calls = this._zoneCalls();
       const goingOff = e.heating_on === false || e.cooling_on === false;
-      if (goingOff) { delete e.ovr; delete e.ovr_end; }
+      if (goingOff) { delete e.ovr; delete e.ovr_end; delete e.zmode; delete e.man; }
       for (const f of ["heating_on", "cooling_on"]) if (e[f] !== undefined) { const v = e[f]; checks.push(() => this._dev(f) === v); }
-      if (e.ovr_end) {
+      if (e.zmode !== undefined || e.man !== undefined) {
+        // the zone's mode (schedule / manual), the manual temperature and the override in ONE request
+        const c = this._modeCall();
+        if (!c) { this._e = {}; this._render(true); return; }
+        calls.push(c);
+        if (e.zmode !== undefined) { const want = e.zmode === "manual"; checks.push(() => this._devManual() === want); }
+        if (e.man !== undefined) { const v = e.man; checks.push(() => { const n = this._now(); return n.kind === "manual" && n.target === v; }); }
+        if (e.ovr !== undefined) { const v = e.ovr; checks.push(() => { const n = this._now(); return n.kind === "override" && n.target === v; }); }
+        if (e.ovr_end) checks.push(() => this._dev("derogation") === false);
+      } else if (e.ovr_end) {
         calls.push(this._endOverrideCall());
         checks.push(() => this._dev("derogation") === false);
       } else if (e.ovr !== undefined) {
@@ -3658,7 +3737,8 @@ class ZoneThermostatCard extends HTMLElement {
           if (r.s === "unavailable") k = "unavailable";
           else if (la[`${mode}_on`] === false) k = "off";
           else if (la.heating_profile === "absence") k = "holiday";
-          else if (la.derogation === true) k = "manual";
+          else if (la.derogation === true) k = "override";
+          else if (la.heating_mode === "manu" || la.cooling_mode === "manu") k = "manual";
           else {
             const tg = ztNum(la.current_target_temperature);
             const c = ztNum(la[`comfort_${mode}_temperature`]);
@@ -3735,7 +3815,7 @@ class ZoneThermostatCard extends HTMLElement {
       grid += `<line class="ax" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${bottom}"/><text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(new Date(t).getHours()).padStart(2, "0")}:00</text>`;
     const last = (pts) => (pts.length ? `${ztT1(pts[pts.length - 1][1])}°` : "–");
     const col = d.mode === "cooling" ? this._colors.cooling : this._colors.heating;
-    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away };
+    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", override: "color-mix(in srgb, var(--primary-text-color) 55%, transparent)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away };
     const strip = this._stripSvg(d.states, fill, x, bottom + 4, SH, d.t1);
     const seen = [...new Set(d.states.map((st) => st[1]))].filter((k) => fill[k]);
     this._histMeta = { W, L, R, t0: d.t0, t1: d.t1, states: d.states,
@@ -3965,6 +4045,22 @@ class ZoneThermostatCard extends HTMLElement {
     }
   }
 
+  _modeCall() {
+    const e = this._e;
+    const name = this._cfg.name || this._a.friendly_name || this._cfg.entity;
+    if (!(this._hass.services.overkiz || {}).set_zone_settings) {
+      this._status = { error: true, text: "Manual mode needs the overkiz.set_zone_settings action, which this Home Assistant does not have." };
+      return null;
+    }
+    const data = { entity_id: this._cfg.entity };
+    const parts = [];
+    if (e.zmode !== undefined) { data.mode = e.zmode; parts.push(e.zmode === "manual" ? "manual mode" : "back to the schedule"); }
+    if (e.man !== undefined) { data.manual_temperature = e.man; parts.push(`manual ${ztT1(e.man)}°`); }
+    if (e.ovr !== undefined) { data.derogation_temperature = e.ovr; parts.push(`override ${ztT1(e.ovr)}°`); }
+    if (e.ovr_end) { data.derogation = false; parts.push("override ended"); }
+    return { label: tr("the mode"), domain: "overkiz", service: "set_zone_settings", data, desc: `${name}: ${parts.join(", ")}` };
+  }
+
   _startOverrideCall() {
     const v = this._e.ovr;
     const name = this._cfg.name || this._a.friendly_name || this._cfg.entity;
@@ -3973,8 +4069,8 @@ class ZoneThermostatCard extends HTMLElement {
       return null;
     }
     return {
-      label: tr("the manual temperature"), domain: "overkiz", service: "set_zone_settings", data: { entity_id: this._cfg.entity, derogation_temperature: v },
-      desc: `${name}: manual ${ztT1(v)}°`,
+      label: tr("the override"), domain: "overkiz", service: "set_zone_settings", data: { entity_id: this._cfg.entity, derogation_temperature: v },
+      desc: `${name}: override ${ztT1(v)}°`,
     };
   }
 
@@ -3984,7 +4080,7 @@ class ZoneThermostatCard extends HTMLElement {
     const call = sw
       ? { domain: "switch", service: "turn_off", data: { entity_id: sw } }
       : { domain: "overkiz", service: "set_zone_settings", data: { entity_id: this._cfg.entity, derogation: false } };
-    return { ...call, label: tr("the return to the schedule"), desc: `${name}: manual ended, back to the schedule` };
+    return { ...call, label: tr("the return to the schedule"), desc: `${name}: override ended, back to the schedule` };
   }
 
   // zone on / off: heating and cooling of the zone, each through its switch (only the ones that differ are pending)

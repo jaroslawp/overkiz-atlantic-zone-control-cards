@@ -3,7 +3,8 @@
  *
  * It looks like Home Assistant's thermostat card, but follows what the zone really does:
  *  - the dial shows the temperature the zone is driven to now (comfort / eco by its schedule, manual, holiday), not the
- *    last manual temperature that the climate entity reports as its target ("manual" = the controller's override);
+ *    last temperature that the climate entity reports as its target ("override" = the controller's temporary derogation
+ *    over the schedule; "manual" = its manual mode: one temperature, no schedule, until the mode is changed);
  *  - a change (mode, dial) is only marked; the Apply button sends it and shows a spinner until the heating reports it;
  *  - below the dial: the programme the zone follows and its next change, comfort / eco temperatures, heating / cooling
  *    on-off
@@ -36,7 +37,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "58";
+const ZT_VERSION = "59";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -52,7 +53,7 @@ const ZT_ENTITIES = {
   cooling_on: ["switch", "core:CoolingOnOffState"],
   derogation: ["switch", "core:DerogationOnOffState"],
 };
-const ZT_KIND_WORDS = { comfort: "Comfort", eco: "Eco", override: "Manual", holiday: "Holiday" };
+const ZT_KIND_WORDS = { comfort: "Comfort", eco: "Eco", manual: "Manual", override: "Override", holiday: "Holiday" };
 // a theme can set these for the cards only: --overkiz-atlantic-zone-control-<name>-color
 const ZT_COLORS = {
   heating: "var(--overkiz-atlantic-zone-control-heating-color, var(--state-climate-heat-color, #ff8100))",
@@ -67,6 +68,7 @@ const ZT_COLORS = {
 // mdi icons, inlined: clock-outline, hand-back-right-outline, chart-box-outline, thermostat, check, stop-circle-outline
 const ZT_ICONS = {
   programme: "M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z",
+  override: "M6,2H18V8H18V8L14,12L18,16V16H18V22H6V16H6V16L10,12L6,8V8H6V2M16,16.5L12,12.5L8,16.5V20H16V16.5M12,11.5L16,7.5V4H8V7.5L12,11.5M10,6H14V6.75L12,8.75L10,6.75V6Z", // timer-sand
   manual: "M21 7C21 5.62 19.88 4.5 18.5 4.5C18.33 4.5 18.16 4.5 18 4.55V4C18 2.62 16.88 1.5 15.5 1.5C15.27 1.5 15.04 1.53 14.83 1.59C14.46 .66 13.56 0 12.5 0C11.27 0 10.25 .89 10.04 2.06C9.87 2 9.69 2 9.5 2C8.12 2 7 3.12 7 4.5V10.39C6.66 10.08 6.24 9.85 5.78 9.73L5 9.5C4.18 9.29 3.31 9.61 2.82 10.35C2.44 10.92 2.42 11.66 2.67 12.3L5.23 18.73C6.5 21.91 9.57 24 13 24C17.42 24 21 20.42 21 16V7M19 16C19 19.31 16.31 22 13 22C10.39 22 8.05 20.41 7.09 18L4.5 11.45L5 11.59C5.5 11.71 5.85 12.05 6 12.5L7 15H9V4.5C9 4.22 9.22 4 9.5 4S10 4.22 10 4.5V12H12V2.5C12 2.22 12.22 2 12.5 2S13 2.22 13 2.5V12H15V4C15 3.72 15.22 3.5 15.5 3.5S16 3.72 16 4V12H18V7C18 6.72 18.22 6.5 18.5 6.5S19 6.72 19 7V16Z",
   history: "M9 17H7V10H9V17M13 17H11V7H13V17M17 17H15V13H17V17M19 19H5V5H19V19.1M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3Z",
   zc: "M16.95,16.95L14.83,14.83C15.55,14.1 16,13.1 16,12C16,11.26 15.79,10.57 15.43,10L17.6,7.81C18.5,9 19,10.43 19,12C19,13.93 18.22,15.68 16.95,16.95M12,5C13.57,5 15,5.5 16.19,6.4L14,8.56C13.43,8.21 12.74,8 12,8A4,4 0 0,0 8,12C8,13.1 8.45,14.1 9.17,14.83L7.05,16.95C5.78,15.68 5,13.93 5,12A7,7 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z", // thermostat, as in the Zone Control card's title
@@ -352,8 +354,9 @@ class ZoneThermostatCard extends HTMLElement {
     if (this._dev(mode === "cooling" ? "cooling_on" : "heating_on") === false) return { state: "zoneoff" };
     const hol = this._holiday();
     if (hol.active) return { state: "on", kind: "holiday", target: ztNum(a.current_target_temperature) ?? hol.temp };
-    if (this._dev("derogation") === true)
-      return { state: "on", kind: "override", target: ztNum(mode === "cooling" ? a.cooling_target_temperature ?? a.target_temp_high : a.heating_target_temperature ?? a.target_temp_low) };
+    const own = ztNum(mode === "cooling" ? a.cooling_target_temperature ?? a.target_temp_high : a.heating_target_temperature ?? a.target_temp_low);
+    if (this._dev("derogation") === true) return { state: "on", kind: "override", target: own };
+    if (this._devManual()) return { state: "on", kind: "manual", target: own };
     const t = ztNum(a.current_target_temperature);
     const c = this._dev(mode === "cooling" ? "comfort_cooling" : "comfort_heating");
     const e = this._dev(mode === "cooling" ? "eco_cooling" : "eco_heating");
@@ -365,6 +368,22 @@ class ZoneThermostatCard extends HTMLElement {
     }
     // without the attribute of the local patch, fall back to the temperature of the programme's period
     return { state: "on", kind, target: t ?? (kind === "comfort" ? c : kind === "eco" ? e : null) };
+  }
+
+  // the zone's own mode on the heating: manual ("manu") instead of its schedule
+  _devManual() { return this._a.heating_mode === "manu" || this._a.cooling_mode === "manu"; }
+
+  // the mode shown, pending changes included: off | override | manual | programme
+  _curMode(now) {
+    const h = this._val("heating_on");
+    const c = this._val("cooling_on");
+    if ((h !== null || c !== null) && h !== true && c !== true) return "off";
+    const e = this._e;
+    if (e.ovr !== undefined) return "override";
+    if (e.zmode) return e.zmode === "manual" ? "manual" : "programme";
+    if (e.ovr_end) return this._devManual() ? "manual" : "programme";
+    if (now.kind === "override") return "override";
+    return now.kind === "manual" || this._devManual() ? "manual" : "programme";
   }
 
   _sentState(field) {
@@ -599,7 +618,7 @@ class ZoneThermostatCard extends HTMLElement {
     const sub = dev === "auto" ? (op === "cooling" ? "cooling" : op === "heating" ? "heating" : "") : "";
     const arc = ztArc(ZT_START, ZT_START + ZT_SWEEP);
     // per zone: name, room >>> target with the letter of what it does now, and the next change of its schedule
-    const letters = { comfort: "C", eco: "E", override: "M", holiday: "H", drying: "D" };
+    const letters = { comfort: "C", eco: "E", manual: "M", override: "T", holiday: "H", drying: "D" };
     const zones = this._zoneList().map((id) => {
       const za = this._hass.states[id].attributes;
       const m = op === "cooling" ? "cooling" : "heating";
@@ -613,6 +632,7 @@ class ZoneThermostatCard extends HTMLElement {
         const e = ztNum(za[`eco_${m}_temperature`]);
         if (a.absence_active || za.heating_profile === "absence") kind = "holiday";
         else if (za.derogation === true) { kind = "override"; target = ztNum(za[`${m}_target_temperature`]) ?? target; }
+        else if (za.heating_mode === "manu" || za.cooling_mode === "manu") { kind = "manual"; target = ztNum(za[`${m}_target_temperature`]) ?? target; }
         else if (target !== null && c !== e && (target === c || target === e)) kind = target === c ? "comfort" : "eco";
         else { const p = za[`${m}_profile`]; kind = p === "comfort" || p === "eco" ? p : ""; }
       }
@@ -622,7 +642,7 @@ class ZoneThermostatCard extends HTMLElement {
       const label = String(za.friendly_name || id).replace(new RegExp(`^${String(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "") || za.friendly_name || id;
       return `<span class="zn">${ztEsc(label)}</span>
         <span class="zv">${ztT1(ztNum(za.current_temperature))}°</span><span class="muted">&gt;&gt;</span><span class="zv">${off ? "–" : `${ztT1(target)}°`}</span>
-        <span class="zk" ${kind === "drying" ? `style="color: ${this._colors.drying}"` : ""} title="${ztEsc(tr(off ? "off" : kind === "override" ? "manual" : kind === "drying" ? "dry" : kind || ""))}">${off ? "O" : letters[kind] || ""}</span>
+        <span class="zk" ${kind === "drying" ? `style="color: ${this._colors.drying}"` : ""} title="${ztEsc(tr(off ? "off" : kind === "drying" ? "dry" : kind || ""))}">${off ? "O" : letters[kind] || ""}</span>
         <span class="zx muted">${ztEsc(next)}</span>`;
     }).join("");
     const act = this._actHtml();
@@ -646,7 +666,7 @@ class ZoneThermostatCard extends HTMLElement {
           title="${{ auto: tr("The heating chooses heating or cooling itself"), heating: tr("Heating only"), cooling: tr("Cooling only"), drying: tr("Drying only"), off: tr("Switch the whole system off") }[m]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[m === "off" ? "power" : m]}"/></svg>${{ auto: tr("Auto"), heating: tr("Heat"), cooling: tr("Cool"), drying: tr("Dry"), off: tr("Off") }[m]}</button>`).join("")}</span></span>${act}</div>
       ${this._msgHtml()}
       ${zones ? `<div class="zl">${zones}</div>
-      <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>H</b> ${tr("holiday ·")} <b>D</b> ${tr("dry ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
+      <div class="lgd muted"><b>C</b> ${tr("comfort ·")} <b>E</b> ${tr("eco ·")} <b>M</b> ${tr("manual ·")} <b>T</b> ${tr("override ·")} <b>H</b> ${tr("holiday ·")} <b>D</b> ${tr("dry ·")} <b>O</b> ${tr("off · time = next change · temperatures in °C")}</div>` : ""}
       ${this._histHtml()}`;
   }
 
@@ -706,8 +726,8 @@ class ZoneThermostatCard extends HTMLElement {
     return "";
   }
 
-  // the temperature on the dial: the pending override, else what the zone is driven to
-  _dialValue(now) { return this._e.ovr !== undefined ? this._e.ovr : now.state === "on" ? now.target : null; }
+  // the temperature on the dial: the pending override or manual temperature, else what the zone is driven to
+  _dialValue(now) { return this._e.ovr ?? this._e.man ?? (now.state === "on" ? now.target : null); }
 
   // a zone that is off counts once switching it on is chosen (Off -> Manual in one Apply)
   _canOverride(now) {
@@ -715,10 +735,11 @@ class ZoneThermostatCard extends HTMLElement {
     return now.state === "on" && now.kind !== "holiday";
   }
 
-  // the dial and - / + set a temperature only in Manual mode (an override running or being started)
+  // the dial and - / + set a temperature only in Manual or Override mode (running or being started)
   _dialOn(now) {
     const goingOff = this._e.heating_on === false || this._e.cooling_on === false;
-    return this._canOverride(now) && !goingOff && !this._e.ovr_end && (now.kind === "override" || this._e.ovr !== undefined);
+    const m = this._curMode(now);
+    return this._canOverride(now) && !goingOff && (m === "override" || m === "manual");
   }
 
   // the arc and the knob glide to a new value: − / +, a click on the ring, a value from the heating.
@@ -761,8 +782,8 @@ class ZoneThermostatCard extends HTMLElement {
     const lim = this._limits(mode);
     const goingOff = this._e.heating_on === false || this._e.cooling_on === false; // Off chosen, not applied yet
     const value = goingOff ? null : this._dialValue(now);
-    const pend = !goingOff && this._e.ovr !== undefined;
-    const sent = !pend && this._sentState("derogation_temperature");
+    const pend = !goingOff && (this._e.ovr !== undefined || this._e.man !== undefined);
+    const sent = !pend && (this._sentState("derogation_temperature") || this._sentState("manual_temperature"));
     const can = this._dialOn(now);
     const dialCls = goingOff ? "off" : this._canOverride(now) ? (can ? "" : "ro") : "off";
     const room = ztNum(this._a.current_temperature);
@@ -775,7 +796,7 @@ class ZoneThermostatCard extends HTMLElement {
       fill = d ? `<path class="fill ${pend ? "pend" : sent ? "sent" : ""}" d="${d}"/>` : "";
       const [x, y] = ztPoint(ang);
       knob = `<circle class="grab" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="44" data-knob="1" aria-hidden="true"/><circle class="knob ${pend ? "pend" : ""}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="13" tabindex="${can ? 0 : -1}" role="slider"
-        aria-label="${tra("Manual temperature")}" aria-valuemin="${lim[0]}" aria-valuemax="${lim[1]}" aria-valuenow="${value}" data-knob="1"/>`;
+        aria-label="${tra("Temperature")}" aria-valuemin="${lim[0]}" aria-valuemax="${lim[1]}" aria-valuenow="${value}" data-knob="1"/>`;
     }
     if (value === null) this._angNow = null;
     let roomDot = "";
@@ -787,14 +808,15 @@ class ZoneThermostatCard extends HTMLElement {
     let kind;
     let big;
     const fn = this._fnIcon(mode); // what the system does (flame / snowflake), next to the zone's mode
-    const kd = (k) => `<div class="kind">${this._icon(k === "override" ? "manual" : k)}${tr(ZT_KIND_WORDS[k])}<span class="sep">·</span>${fn}</div>`;
+    const kd = (k) => `<div class="kind">${this._icon(k)}${tr(ZT_KIND_WORDS[k])}<span class="sep">·</span>${fn}</div>`;
     // a mode chosen but not applied yet shows here at once
     const e = this._e;
+    const cm = this._curMode(now);
     if (e.heating_on === false || e.cooling_on === false) {
       kind = `<div class="kind"></div>`; // the big "Off" below says it
-    } else if (pend) {
-      kind = kd("override");
-    } else if (e.ovr_end || e.heating_on === true || e.cooling_on === true) {
+    } else if (pend || ((e.ovr_end || e.zmode) && (cm === "manual" || cm === "override"))) {
+      kind = kd(cm === "manual" ? "manual" : "override");
+    } else if (e.ovr_end || e.zmode || e.heating_on === true || e.cooling_on === true) {
       kind = `<div class="kind">${this._icon("programme")}${tr("Schedule")}<span class="sep">·</span>${fn}</div>`;
     } else if (now.state === "on") {
       kind = ZT_KIND_WORDS[now.kind] ? kd(now.kind) : `<div class="kind">${fn}</div>`;
@@ -803,7 +825,7 @@ class ZoneThermostatCard extends HTMLElement {
     }
     if (value !== null) {
       const [i, f] = (+value).toFixed(1).split(".");
-      big = `<div class="big" title="${pend ? tr("New manual temperature, not sent yet") : tr("The temperature this zone is driven to now")}">${i}<small>${oazcDecimal}${f}</small><sup>°C</sup></div>`;
+      big = `<div class="big" title="${pend ? tr("New temperature, not sent yet") : tr("The temperature this zone is driven to now")}">${i}<small>${oazcDecimal}${f}</small><sup>°C</sup></div>`;
     } else {
       big = now.state === "zoneoff" || goingOff ? `<div class="big word wi">${this._icon("off")}${tr("Off")}</div>`
         : now.state === "sysdry" ? `<div class="big word wi acc">${this._icon("drying")}${tr("Drying")}</div>` : `<div class="big word">${ztEsc(words[now.state] ?? "–")}</div>`;
@@ -822,8 +844,8 @@ class ZoneThermostatCard extends HTMLElement {
           ${big}
           <div class="cur">${room === null ? "" : tr("Currently {0} °C", [ztT1(room)])}</div>
           <div class="pm">
-            <button class="round" data-act="ovr-step" data-d="-0.5" ${can ? "" : "disabled"} aria-label="${tra("Lower the manual temperature by 0.5°")}" title="${tra("0.5° lower")}">−</button>
-            <button class="round" data-act="ovr-step" data-d="0.5" ${can ? "" : "disabled"} aria-label="${tra("Raise the manual temperature by 0.5°")}" title="${tra("0.5° higher")}">+</button>
+            <button class="round" data-act="ovr-step" data-d="-0.5" ${can ? "" : "disabled"} aria-label="${tra("Lower the temperature by 0.5°")}" title="${tra("0.5° lower")}">−</button>
+            <button class="round" data-act="ovr-step" data-d="0.5" ${can ? "" : "disabled"} aria-label="${tra("Raise the temperature by 0.5°")}" title="${tra("0.5° higher")}">+</button>
           </div>
         </div>
       </div>`;
@@ -833,7 +855,8 @@ class ZoneThermostatCard extends HTMLElement {
     return `<div class="gap"></div>`;
   }
 
-  // Programme | Manual | Off. Manual = an override of the programme; Off = the zone off (heating and cooling together, as
+  // Schedule | Manual | Override | Off. Manual = the controller's manual mode (one temperature, no schedule, until the mode
+  // is changed); Override = a temporary temperature over the schedule (until ended); Off = the zone off (heating and cooling together, as
   // in the Cozytouch app: with only one of them off the heating reports a target of 8, seen 2026-12-19). Which programme
   // the zone follows is chosen in Zone Control.
   _modeHtml(next) {
@@ -845,12 +868,9 @@ class ZoneThermostatCard extends HTMLElement {
     const mixed = hasSw && !off && (h === false || c === false);
     const swPend = this._e.heating_on !== undefined || this._e.cooling_on !== undefined;
     const swSent = !swPend && (this._sentState("heating_on") || this._sentState("cooling_on"));
-    const active = now.kind === "override";
-    const startPend = this._e.ovr !== undefined && !active;
-    const endPend = !!this._e.ovr_end;
-    const manual = !off && ((active && !endPend) || startPend);
-    const cur = off ? "off" : manual ? "manual" : "programme";
-    const pend = { off: swPend, manual: startPend, programme: endPend || swPend }[cur];
+    const cur = this._curMode(now);
+    const ed = this._e;
+    const pend = swPend || ed.ovr !== undefined || !!ed.ovr_end || ed.zmode !== undefined || ed.man !== undefined;
     const st = this._st.state !== "unavailable" && !this._busy;
     const canManual = st && (this._canOverride(now) || (swPend && off && now.kind !== "holiday" && now.state === "on")
       || (now.state === "zoneoff" && hasSw && !this._holiday().active));
@@ -861,7 +881,8 @@ class ZoneThermostatCard extends HTMLElement {
       aria-pressed="${cur === v}" ${enabled ? "" : "disabled"} title="${tip}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[v]}"/></svg>${label}</button>`;
     return `<span class="c mid"><span class="seg">
         ${btn("programme", tr("Schedule"), tr("Follow the schedule (comfort and eco periods)"), st)}
-        ${btn("manual", tr("Manual"), tr("Hold one temperature until you go back to the schedule"), canManual)}
+        ${btn("manual", tr("Manual"), tr("Hold one temperature, without the schedule, until you change the mode"), canManual)}
+        ${btn("override", tr("Override"), tr("A temporary temperature over the schedule, until it is ended"), canManual)}
         ${hasSw ? btn("off", tr("Off"), tr("Switch this zone off"), st) : ""}</span></span>
       ${mixed ? `<span class="muted full">${ztEsc(info)}</span>` : ""}
       ${this._actHtml()}`;
@@ -881,7 +902,7 @@ class ZoneThermostatCard extends HTMLElement {
   _rowsHtml() {
     return `
       <div class="rows">
-        ${this._modeHtml(this._nextChange())}
+        ${this._modeHtml(this._devManual() ? "" : this._nextChange())}
       </div>`;
   }
 
@@ -899,9 +920,15 @@ class ZoneThermostatCard extends HTMLElement {
     return Math.min(lim[1], Math.max(lim[0], ztHalf(lim[0] + (rel / ZT_SWEEP) * (lim[1] - lim[0]))));
   }
 
+  // a temperature from the dial or - / +: the manual temperature in Manual mode, else the override
   _setOverride(v) {
     const now = this._now();
     // back on the value that is on the heating = nothing pending
+    if (this._curMode(now) === "manual") {
+      if (now.state === "on" && now.kind === "manual" && !this._e.zmode && v === now.target) delete this._e.man;
+      else this._e.man = v;
+      return;
+    }
     delete this._e.ovr_end;
     if (now.state === "on" && now.kind === "override" && v === now.target) delete this._e.ovr;
     else this._e.ovr = v;
@@ -991,18 +1018,29 @@ class ZoneThermostatCard extends HTMLElement {
       case "mode": {
         const v = b.dataset.v;
         const zoneOn = (on) => { for (const fld of ["heating_on", "cooling_on"]) if (this._dev(fld) !== null) this._setEdit(fld, on); };
-        delete this._e.ovr; delete this._e.ovr_end;
+        delete this._e.ovr; delete this._e.ovr_end; delete this._e.zmode; delete this._e.man;
         zoneOn(v !== "off");
+        if (v === "off") break;
         const now = this._now();
         const active = now.kind === "override";
-        if (v === "manual" && !active && this._canOverride(now)) {
+        const man = this._devManual();
+        const start = () => {
           const lim = this._limits(this._mode());
-          // from Off there is no target: start at the last manual temperature, else comfort
+          // from Off there is no target: start at the last manual / override temperature, else comfort
           const m = this._mode() === "cooling" ? "cooling" : "heating";
           const last = ztNum(m === "cooling" ? this._a.cooling_target_temperature : this._a.heating_target_temperature);
           const base = now.target ?? (last !== null && last >= lim[0] && last <= lim[1] ? last : this._dev(`comfort_${m}`));
-          this._e.ovr = Math.min(lim[1], Math.max(lim[0], ztHalf(base ?? lim[0])));
-        } else if (v === "programme" && active) this._e.ovr_end = true;
+          return Math.min(lim[1], Math.max(lim[0], ztHalf(base ?? lim[0])));
+        };
+        if (v === "override") {
+          // an override runs over the schedule: from manual mode the zone goes back to its schedule in the same request
+          if (man) this._e.zmode = "schedule";
+          if ((!active || man) && this._canOverride(now)) this._e.ovr = start();
+        } else {
+          if (active) this._e.ovr_end = true;
+          if (v === "manual" && !man) { this._e.zmode = "manual"; if (this._canOverride(now)) this._e.man = start(); }
+          if (v === "programme" && man) this._e.zmode = "schedule";
+        }
         break;
       }
       case "system":
@@ -1055,9 +1093,18 @@ class ZoneThermostatCard extends HTMLElement {
     } else {
       calls = this._zoneCalls();
       const goingOff = e.heating_on === false || e.cooling_on === false;
-      if (goingOff) { delete e.ovr; delete e.ovr_end; }
+      if (goingOff) { delete e.ovr; delete e.ovr_end; delete e.zmode; delete e.man; }
       for (const f of ["heating_on", "cooling_on"]) if (e[f] !== undefined) { const v = e[f]; checks.push(() => this._dev(f) === v); }
-      if (e.ovr_end) {
+      if (e.zmode !== undefined || e.man !== undefined) {
+        // the zone's mode (schedule / manual), the manual temperature and the override in ONE request
+        const c = this._modeCall();
+        if (!c) { this._e = {}; this._render(true); return; }
+        calls.push(c);
+        if (e.zmode !== undefined) { const want = e.zmode === "manual"; checks.push(() => this._devManual() === want); }
+        if (e.man !== undefined) { const v = e.man; checks.push(() => { const n = this._now(); return n.kind === "manual" && n.target === v; }); }
+        if (e.ovr !== undefined) { const v = e.ovr; checks.push(() => { const n = this._now(); return n.kind === "override" && n.target === v; }); }
+        if (e.ovr_end) checks.push(() => this._dev("derogation") === false);
+      } else if (e.ovr_end) {
         calls.push(this._endOverrideCall());
         checks.push(() => this._dev("derogation") === false);
       } else if (e.ovr !== undefined) {
@@ -1185,7 +1232,8 @@ class ZoneThermostatCard extends HTMLElement {
           if (r.s === "unavailable") k = "unavailable";
           else if (la[`${mode}_on`] === false) k = "off";
           else if (la.heating_profile === "absence") k = "holiday";
-          else if (la.derogation === true) k = "manual";
+          else if (la.derogation === true) k = "override";
+          else if (la.heating_mode === "manu" || la.cooling_mode === "manu") k = "manual";
           else {
             const tg = ztNum(la.current_target_temperature);
             const c = ztNum(la[`comfort_${mode}_temperature`]);
@@ -1262,7 +1310,7 @@ class ZoneThermostatCard extends HTMLElement {
       grid += `<line class="ax" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${bottom}"/><text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(new Date(t).getHours()).padStart(2, "0")}:00</text>`;
     const last = (pts) => (pts.length ? `${ztT1(pts[pts.length - 1][1])}°` : "–");
     const col = d.mode === "cooling" ? this._colors.cooling : this._colors.heating;
-    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away };
+    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", override: "color-mix(in srgb, var(--primary-text-color) 55%, transparent)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away };
     const strip = this._stripSvg(d.states, fill, x, bottom + 4, SH, d.t1);
     const seen = [...new Set(d.states.map((st) => st[1]))].filter((k) => fill[k]);
     this._histMeta = { W, L, R, t0: d.t0, t1: d.t1, states: d.states,
@@ -1492,6 +1540,22 @@ class ZoneThermostatCard extends HTMLElement {
     }
   }
 
+  _modeCall() {
+    const e = this._e;
+    const name = this._cfg.name || this._a.friendly_name || this._cfg.entity;
+    if (!(this._hass.services.overkiz || {}).set_zone_settings) {
+      this._status = { error: true, text: "Manual mode needs the overkiz.set_zone_settings action, which this Home Assistant does not have." };
+      return null;
+    }
+    const data = { entity_id: this._cfg.entity };
+    const parts = [];
+    if (e.zmode !== undefined) { data.mode = e.zmode; parts.push(e.zmode === "manual" ? "manual mode" : "back to the schedule"); }
+    if (e.man !== undefined) { data.manual_temperature = e.man; parts.push(`manual ${ztT1(e.man)}°`); }
+    if (e.ovr !== undefined) { data.derogation_temperature = e.ovr; parts.push(`override ${ztT1(e.ovr)}°`); }
+    if (e.ovr_end) { data.derogation = false; parts.push("override ended"); }
+    return { label: tr("the mode"), domain: "overkiz", service: "set_zone_settings", data, desc: `${name}: ${parts.join(", ")}` };
+  }
+
   _startOverrideCall() {
     const v = this._e.ovr;
     const name = this._cfg.name || this._a.friendly_name || this._cfg.entity;
@@ -1500,8 +1564,8 @@ class ZoneThermostatCard extends HTMLElement {
       return null;
     }
     return {
-      label: tr("the manual temperature"), domain: "overkiz", service: "set_zone_settings", data: { entity_id: this._cfg.entity, derogation_temperature: v },
-      desc: `${name}: manual ${ztT1(v)}°`,
+      label: tr("the override"), domain: "overkiz", service: "set_zone_settings", data: { entity_id: this._cfg.entity, derogation_temperature: v },
+      desc: `${name}: override ${ztT1(v)}°`,
     };
   }
 
@@ -1511,7 +1575,7 @@ class ZoneThermostatCard extends HTMLElement {
     const call = sw
       ? { domain: "switch", service: "turn_off", data: { entity_id: sw } }
       : { domain: "overkiz", service: "set_zone_settings", data: { entity_id: this._cfg.entity, derogation: false } };
-    return { ...call, label: tr("the return to the schedule"), desc: `${name}: manual ended, back to the schedule` };
+    return { ...call, label: tr("the return to the schedule"), desc: `${name}: override ended, back to the schedule` };
   }
 
   // zone on / off: heating and cooling of the zone, each through its switch (only the ones that differ are pending)
