@@ -505,6 +505,10 @@ class ZoneControlCard extends HTMLElement {
         .seg.sys button { grid-column: span 2; }
         .seg.sys button:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--oazc-line, var(--divider-color, var(--ha-color-border-neutral-quiet))); }
         .seg.sys button:nth-child(4) { border-left: 0; }
+        /* the four zone modes: two rows of two */
+        .seg.zmodes { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; border-radius: var(--ha-border-radius-xl, 16px) !important; }
+        .seg.zmodes button:nth-child(n+3) { border-top: 1px solid var(--oazc-line, var(--divider-color, var(--ha-color-border-neutral-quiet))); }
+        .seg.zmodes button:nth-child(3) { border-left: 0; }
       }
       .sysnow { display: inline-flex; align-items: center; gap: 2px; font-size: var(--ha-font-size-s, 12px); font-weight: 500; }
       .sysnow .bi { width: 16px; height: 16px; }
@@ -2135,7 +2139,7 @@ class ZoneControlCard extends HTMLElement {
     };
     const row = (x) => `<div class="ar ${/rejected|failed/.test(x.text) ? "bad" : ""}"><span class="at">${when(x.t)}</span>
       <span class="tx">${esc(x.text)}${x.card ? "" : `<span class="muted" title="${tra("Not changed with this card (room control, app or automation)")}"> ${tr("· outside the card")}</span>`}</span></div>`;
-    const last = a.items[0];
+    const last = a.items.slice(0, 3); // collapsed: the last three
     return `<section class="act">
       <h3>${tr("Activity")} <span class="seg" role="radiogroup" aria-label="${tra("Period")}">
           <button data-act="act-days" data-v="1" class="${(a.days || 1) === 1 ? "sel" : ""}" aria-pressed="${(a.days || 1) === 1}">${bi("schedule")}24 h</button>
@@ -2145,7 +2149,7 @@ class ZoneControlCard extends HTMLElement {
           <button data-act="act-show" data-v="1" class="${a.open ? "sel" : ""}" aria-pressed="${!!a.open}">${bi("show")}${tr("Show")}</button>
           <button data-act="act-show" data-v="0" class="${a.open ? "" : "sel"}" aria-pressed="${!a.open}">${bi("hide")}${tr("Hide")}</button></span></h3>
       ${a.open ? (a.items.length ? `<div class="alist">${a.items.map(row).join("")}</div>` : `<div class="muted">${tr("Nothing in this period.")}</div>`)
-        : last ? `<div class="ar last ${/rejected|failed/.test(last.text) ? "bad" : ""}"><span class="muted">${tr("Last:")}</span> <span class="at">${when(last.t)}</span> <span class="tx">${esc(last.text)}</span></div>` : `<div class="muted">${tr("Nothing in this period.")}</div>`}
+        : last.length ? `<div class="alist last">${last.map(row).join("")}</div>` : `<div class="muted">${tr("Nothing in this period.")}</div>`}
     </section>`;
   }
 }

@@ -37,7 +37,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "59";
+const ZT_VERSION = "60";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -505,6 +505,12 @@ class ZoneThermostatCard extends HTMLElement {
         .seg.sys button:nth-child(3) { border-left: 0; }
         .seg.sys button:nth-child(n+3) { border-top: 1px solid var(--oazc-line, var(--divider-color, var(--ha-color-border-neutral-quiet))); }
       }
+      /* phones: Schedule | Manual over Override | Off */
+      @container (max-width: 420px) {
+        .seg.zmodes { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--ha-border-radius-lg, 12px); }
+        .seg.zmodes button:nth-child(3) { border-left: 0; }
+        .seg.zmodes button:nth-child(n+3) { border-top: 1px solid var(--oazc-line, var(--divider-color, var(--ha-color-border-neutral-quiet))); }
+      }
       .seg.act button.sel:disabled { opacity: 1; }
       .spin { animation: zt-spin 0.9s linear infinite; }
       .spin circle { fill: none; stroke: currentColor; stroke-width: 3; stroke-dasharray: 38 19; stroke-linecap: round; }
@@ -879,7 +885,7 @@ class ZoneThermostatCard extends HTMLElement {
       : off ? "" : [prog ? tr("Programme P{0}", [prog]) : "", next && !next.startsWith("no ") ? tr("next change {0}", [next]) : next].filter(Boolean).join(" · ");
     const btn = (v, label, tip, enabled) => `<button data-act="mode" data-v="${v}" class="${cur === v ? `sel ${pend ? "pend" : swSent ? "sent" : ""}` : ""}"
       aria-pressed="${cur === v}" ${enabled ? "" : "disabled"} title="${tip}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ZT_ICONS[v]}"/></svg>${label}</button>`;
-    return `<span class="c mid"><span class="seg">
+    return `<span class="c mid"><span class="seg zmodes">
         ${btn("programme", tr("Schedule"), tr("Follow the schedule (comfort and eco periods)"), st)}
         ${btn("manual", tr("Manual"), tr("Hold one temperature, without the schedule, until you change the mode"), canManual)}
         ${btn("override", tr("Override"), tr("A temporary temperature over the schedule, until it is ended"), canManual)}
