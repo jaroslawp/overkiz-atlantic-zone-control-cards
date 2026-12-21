@@ -11,6 +11,11 @@
 >
 > Until they are merged and released, a patched copy of the Overkiz integration with all of it is available at
 > [jaroslawp/ha-overkiz-atlantic-zone-control](https://github.com/jaroslawp/ha-overkiz-atlantic-zone-control).
+>
+> More pull requests will follow once these five are reviewed: the cards also use parts of the patched copy that are
+> not proposed yet (the `overkiz.set_zone_settings` action, which sends a zone's settings, its Schedule / Manual mode and
+> an override in one request, and the zone attributes). Until those are in Home Assistant, the patched copy is needed
+> for the Manual mode, the holiday and the one-request saves.
 
 Two Home Assistant dashboard cards for the Atlantic Pass APC Zone Control (Overkiz integration), shipped as one file,
 `overkiz-atlantic-zone-control-cards.js`.
