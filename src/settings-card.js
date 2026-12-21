@@ -1113,8 +1113,8 @@ class ZoneControlCard extends HTMLElement {
           <button class="icon" data-act="abs-temp" data-d="-0.5" aria-label="${tra("Holiday temperature down")}" ${cancelPending ? "disabled" : ""}>−</button>
           <span class="v ${pendTemp}">${t1(temp)}°</span>
           <button class="icon" data-act="abs-temp" data-d="0.5" aria-label="${tra("Holiday temperature up")}" ${cancelPending ? "disabled" : ""}>+</button></span></span>
-        <span class="hf"><span class="muted">${tr("Length")}</span><input type="number" min="1" max="365" step="1" data-in="abs-days" value="${this._days || 7}" style="width:70px" aria-label="${tra("Days")}"
-          title="${tra("Used when you switch the holiday on without an end date: from now for this many days")}"> ${tr("days")}</span>
+        <span class="hf"><span class="muted">${tr("Length")}</span><input type="number" min="1" max="365" step="1" data-in="abs-days" value="${this._holLength(start, end)}" style="width:70px" aria-label="${tra("Days")}" ${cancelPending ? "disabled" : ""}
+          title="${tra("Days from the start (or from now) to the end. Changing it sets the end; with no holiday it starts one from now")}"> ${tr("days")}</span>
       </div>
       ${err ? `<div class="msg err">${esc(err)}</div>` : ""}
     </section>`;
@@ -1691,7 +1691,16 @@ class ZoneControlCard extends HTMLElement {
     this._render(true);
   }
 
-  _daysEnd() {
+  // Length field: days from the start (or from now) to the end; without an end, the length "On" uses
+  _holLength(start, end) {
+    if (!end) return this._days || 7;
+    const d = (Date.parse(end) - (start ? Date.parse(start) : Date.now())) / 86400000;
+    return d > 0 ? Math.max(1, Math.round(d)) : 0; // whole days
+  }
+
+  // end = start + length; without a start (holiday from now): now + length, rounded up to the next quarter hour
+  _daysEnd(startIso) {
+    if (startIso) return new Date(Date.parse(startIso) + (this._days || 7) * 86400000).toISOString();
     const end = new Date(Date.now() + (this._days || 7) * 86400000);
     end.setMinutes(Math.ceil(end.getMinutes() / 15) * 15, 0, 0);
     return end.toISOString();
@@ -1750,10 +1759,15 @@ class ZoneControlCard extends HTMLElement {
         break;
       }
       case "abs-days": {
-        this._days = Math.max(1, Math.min(365, Math.round(+t.value || 7)));
-        const e = this._edits.absence;
-        if (!(e && !e.cancel && !e.start)) return;
-        e.end = this._daysEnd(); // holiday from now: the length sets the end
+        // the length always sets the end: from the start, or from now when there is none (no holiday yet: starts one from now)
+        const v = Math.round(+t.value); // whole days
+        if (!(v >= 1)) { t.classList.add("bad"); return; }
+        if (this._edits.absence && this._edits.absence.cancel) return;
+        this._days = Math.min(365, v);
+        const e = this._absenceEditBase(ab);
+        e.end = this._daysEnd(e.start);
+        this._edits.absence = e;
+        this._dropAbsenceIfSame(ab);
         break;
       }
       default:
