@@ -68,9 +68,10 @@ Change the `?v=` number after every update: Home Assistant's service worker keep
 
 Both cards have a visual editor and offer themselves in "Add to dashboard → By entity". Options include `zones`, `title`,
 `colors`, `look: material` (filled controls without outlines), `save_delay`, `default_view`, `show_settings`,
-`zone_control_path`.
+`zone_control_path`, `window_pause` (thermostat card of a zone: an entity that is not empty / `on` while your own automation keeps
+the zone off because a window is open; the history then shows these pauses and their times).
 
-Theme variables: `--overkiz-atlantic-zone-control-{heating,cooling,drying,pending,sent,error,away,now}-color`.
+Theme variables: `--overkiz-atlantic-zone-control-{heating,cooling,drying,pending,sent,error,away,now,window}-color`.
 
 Nothing is sent to the heating before Apply is pressed. The Atlantic cloud is strictly rate limited: each Apply is one
 request per changed schedule / zone / holiday.
