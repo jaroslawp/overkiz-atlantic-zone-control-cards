@@ -22,8 +22,6 @@
  *   show_icons: true                          # top right: History (the card's own 24 h chart)
  *   show_settings: true                       # top right: the icon that opens the Atlantic Zone Control Settings card: over the page,
  *                                             # or the view in zone_control_path when that is set
- *   window_pause: input_text.my_window_pause  # optional, a zone's card: an entity that is not empty / off while your own automation keeps
- *                                             # the zone off because a window is open: the history shows these pauses and lists their times
  *   look: material                            # filled controls without outlines or separator lines, 40 px high (Material themes)
  *   show_name: true                           # false inside a popup that has its own title
  *   save_delay: 2                             # seconds between requests
@@ -39,7 +37,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "62";
+const ZT_VERSION = "60";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -1059,11 +1057,11 @@ class ZoneThermostatCard extends HTMLElement {
       case "info": this._toggleHistory(); return;
       case "hist-more": {
         // the same things as the card's chart: room temperature (the zone's thermometer; the climate entity would add its
-        // target high / low lines), comfort and eco temperatures, manual, on / off and the window pauses
+        // target high / low lines), comfort and eco temperatures, manual and on / off
         const m = this._mode() === "cooling" ? "cooling" : "heating";
         const en = this._ents || {};
         const ids = (this._isSystem ? [this._cfg.entity, ...this._zoneList()]
-          : [this._roomSensor() || this._cfg.entity, en[`comfort_${m}`], en[`eco_${m}`], en.derogation, en[`${m}_on`], this._cfg.window_pause]).filter(Boolean);
+          : [this._roomSensor() || this._cfg.entity, en[`comfort_${m}`], en[`eco_${m}`], en.derogation, en[`${m}_on`]]).filter(Boolean);
         this._closePopup();
         history.pushState(null, "", `/history?entity_id=${encodeURIComponent(ids.join(","))}`);
         window.dispatchEvent(new CustomEvent("location-changed", { bubbles: true, composed: true, detail: { replace: false } }));
@@ -1221,8 +1219,7 @@ class ZoneThermostatCard extends HTMLElement {
     const comf = this._ent(`comfort_${mode}`);
     const eco = this._ent(`eco_${mode}`);
     const main = this._mainId;
-    const win = this._cfg.window_pause;
-    const ids = [zone, comf, eco, main, win].filter(Boolean);
+    const ids = [zone, comf, eco, main].filter(Boolean);
     const t1 = Date.now();
     const t0 = t1 - 24 * 3600e3;
     h.loading = true;
@@ -1260,33 +1257,6 @@ class ZoneThermostatCard extends HTMLElement {
           const pts = ((res && res[id]) || []).map((r) => [Math.max(t0, (r.lu || r.lc) * 1000), ztNum(r.s)]).filter((x) => x[1] !== null);
           return pts.length ? [...attr.filter((x) => x[0] < pts[0][0]), ...pts] : attr;
         };
-        const at = (list, t) => { let v; for (const x of list) { if (x[0] > t) break; v = x[1]; } return v; };
-        // off because a window is open (window_pause option)
-        const paused = [];
-        for (const r of (win && res && res[win]) || []) {
-          if (r.s === "unavailable") continue;
-          const p = !["", "unknown", "off", "0", "none", "None"].includes(String(r.s).trim());
-          if (!paused.length || paused[paused.length - 1][1] !== p) paused.push([Math.max(t0, (r.lu || r.lc) * 1000), p]);
-        }
-        if (paused.some((x) => x[1])) {
-          const zoneStates = states.slice();
-          states.length = 0;
-          for (const t of [...new Set([...zoneStates, ...paused].map((x) => x[0]))].sort((a, b) => a - b)) {
-            const z = at(zoneStates, t) ?? "unknown";
-            const k = z === "off" && at(paused, t) ? "window" : z;
-            if (!states.length || states[states.length - 1][1] !== k) states.push([t, k]);
-          }
-        }
-        // the pauses as [from, to]; a short gap without data (a restart) does not split one
-        const pauses = [];
-        states.forEach((st, i) => {
-          if (st[1] !== "window") return;
-          const end = i + 1 < states.length ? states[i + 1][0] : null;
-          const prev = pauses[pauses.length - 1];
-          const between = prev ? states.filter((q) => q[0] >= prev[1] && q[0] < st[0]) : [];
-          if (prev && between.every((q) => q[1] === "unavailable" || q[1] === "unknown")) prev[1] = end;
-          else pauses.push([st[0], end]);
-        });
         // the stretches in which the system was drying replace what the zone did then
         const dry = [];
         let ma = {};
@@ -1296,6 +1266,7 @@ class ZoneThermostatCard extends HTMLElement {
           if (!dry.length || dry[dry.length - 1][1] !== d) dry.push([Math.max(t0, (r.lu || r.lc) * 1000), d]);
         }
         if (dry.some((x) => x[1])) {
+          const at = (list, t) => { let v; for (const x of list) { if (x[0] > t) break; v = x[1]; } return v; };
           const zoneStates = states.slice();
           states.length = 0;
           for (const t of [...new Set([...zoneStates, ...dry].map((x) => x[0]))].sort((a, b) => a - b)) {
@@ -1303,7 +1274,7 @@ class ZoneThermostatCard extends HTMLElement {
             if (!states.length || states[states.length - 1][1] !== k) states.push([t, k]);
           }
         }
-        h.data = { t0, t1, mode, room, states, pauses, comfort: ofEnt(comf, fromAttr.comfort), eco: ofEnt(eco, fromAttr.eco) };
+        h.data = { t0, t1, mode, room, states, comfort: ofEnt(comf, fromAttr.comfort), eco: ofEnt(eco, fromAttr.eco) };
         h.error = null;
       })
       .catch((err) => { h.error = (err && err.message) || tr("could not be loaded"); })
@@ -1345,11 +1316,9 @@ class ZoneThermostatCard extends HTMLElement {
       grid += `<line class="ax" x1="${x(t).toFixed(1)}" x2="${x(t).toFixed(1)}" y1="${T}" y2="${bottom}"/><text x="${x(t).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(new Date(t).getHours()).padStart(2, "0")}:00</text>`;
     const last = (pts) => (pts.length ? `${ztT1(pts[pts.length - 1][1])}°` : "–");
     const col = d.mode === "cooling" ? this._colors.cooling : this._colors.heating;
-    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", override: "color-mix(in srgb, var(--primary-text-color) 55%, transparent)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away, window: "var(--overkiz-atlantic-zone-control-window-color, #ab47bc)" };
+    const fill = { comfort: col, eco: `color-mix(in srgb, ${col} 40%, transparent)`, manual: "var(--primary-text-color)", override: "color-mix(in srgb, var(--primary-text-color) 55%, transparent)", holiday: "var(--info-color, #039be5)", drying: this._colors.drying, off: this._colors.away };
     const strip = this._stripSvg(d.states, fill, x, bottom + 4, SH, d.t1);
     const seen = [...new Set(d.states.map((st) => st[1]))].filter((k) => fill[k]);
-    const hm = (t) => { const w = new Date(t); return ztFmt(w.getHours() * 60 + w.getMinutes()); };
-    const pauses = (d.pauses || []).slice(-6).map((p) => (p[1] === null ? tr("since {0}", [hm(p[0])]) : `${p[0] <= d.t0 ? "…" : hm(p[0])}–${hm(p[1])}`));
     this._histMeta = { W, L, R, t0: d.t0, t1: d.t1, states: d.states,
       rows: [{ label: tr("Room"), pts: d.room }, { label: tr("Comfort"), pts: d.comfort }, { label: tr("Eco"), pts: d.eco }] };
     return `<div class="hist" style="--zt-hist: ${col}">
@@ -1361,8 +1330,7 @@ class ZoneThermostatCard extends HTMLElement {
       </svg><div class="tip" hidden></div>
       <div class="lg"><span><i style="color: var(--primary-text-color)"></i>${tr("Room")} ${last(d.room)}</span><span><i style="color: ${col}"></i>${tr("Comfort")} ${last(d.comfort)}</span>
         <span><i style="color: ${col}; border-top-style: dashed"></i>${tr("Eco")} ${last(d.eco)}</span></div>
-      <div class="lg">${seen.map((k) => `<span><i style="color: ${fill[k]}; border-top-width: 6px"></i>${k === "window" ? tr("window open") : k}</span>`).join("")}<span>24 h</span><button class="lnk" data-act="hist-more" title="${tra("Open Home Assistant's History page")}">${tr("Show more")}</button></div>${pauses.length ? `
-      <div class="lg">${tr("Off, window open: {0}", [pauses.join(", ")])}</div>` : ""}</div>`;
+      <div class="lg">${seen.map((k) => `<span><i style="color: ${fill[k]}; border-top-width: 6px"></i>${k}</span>`).join("")}<span>24 h</span><button class="lnk" data-act="hist-more" title="${tra("Open Home Assistant's History page")}">${tr("Show more")}</button></div></div>`;
   }
 
   _stripSvg(states, fill, x, yTop, h, t1) {
@@ -1389,7 +1357,7 @@ class ZoneThermostatCard extends HTMLElement {
     xh.setAttribute("x1", px.toFixed(1)); xh.setAttribute("x2", px.toFixed(1)); xh.style.display = "";
     const dt = new Date(t);
     const st = at(m.states);
-    tip.innerHTML = `<b>${tr(ZT_DAY_LABELS[(dt.getDay() + 6) % 7])} ${ztFmt(dt.getHours() * 60 + dt.getMinutes())}</b>${st && st !== "unknown" ? ` · ${ztEsc(st === "window" ? tr("window open") : st)}` : ""}<br>` +
+    tip.innerHTML = `<b>${tr(ZT_DAY_LABELS[(dt.getDay() + 6) % 7])} ${ztFmt(dt.getHours() * 60 + dt.getMinutes())}</b>${st && st !== "unknown" ? ` · ${ztEsc(st)}` : ""}<br>` +
       m.rows.map((row) => `${ztEsc(row.label)} ${ztT1(at(row.pts))}°`).join("<br>");
     tip.hidden = false;
     const frac = px / m.W;
@@ -1685,8 +1653,6 @@ class ZoneThermostatCardEditor extends HTMLElement {
       <label for="look">${tr("Look")}</label><select id="look"><option value="">${tr("Standard")}</option><option value="material">${tr("Material (filled, no outlines)")}</option></select>
       <label for="zone_control_path">${tr("Settings view (optional)")}</label><input type="text" id="zone_control_path" placeholder="${tra("e.g. /lovelace/heating")}">
       <div class="hint">${tr("Empty: the settings icon opens the Atlantic Zone Control Settings card over this page. With a path, it opens that dashboard view instead: the part of the view's address after the host, for example /lovelace/heating or /my-dashboard/zone-control.")}</div>
-      <label for="window_pause">${tr("Window pause entity (optional)")}</label><input type="text" id="window_pause" placeholder="${tra("e.g. input_text.window_pause")}">
-      <div class="hint">${tr("An entity that is not empty (or on) while an automation of yours keeps the zone off because a window is open: the history shows these pauses.")}</div>
       <h4>${tr("Colours")}</h4>
       <div class="hint">${tr("A Home Assistant colour name (red, teal, deep-orange…) or a CSS colour. Empty = the theme's colour.")}</div>
       ${ZT_EDITOR_COLORS.map(([k, l]) => `<label for="c_${k}">${tr(l)}</label><div class="row"><input type="text" id="c_${k}" data-color="${k}" placeholder="${tra("theme")}"><input type="color" data-pick="${k}" aria-label="${tra("{0}: pick a colour", [l])}"></div>`).join("")}
@@ -1718,7 +1684,6 @@ class ZoneThermostatCardEditor extends HTMLElement {
     set("entity", c.entity);
     set("name", c.name);
     set("zone_control_path", c.zone_control_path);
-    set("window_pause", c.window_pause);
     this._root.getElementById("show_name").checked = c.show_name !== false;
     this._root.getElementById("show_icons").checked = c.show_icons !== false;
     this._root.getElementById("show_settings").checked = c.show_settings !== false;
@@ -1819,7 +1784,6 @@ class ZoneThermostatCardEditor extends HTMLElement {
     } else if (t.id === "entity") { if (!t.value.trim()) return; cfg.entity = t.value.trim(); }
     else if (t.id === "name") put("name", t.value.trim());
     else if (t.id === "zone_control_path") put("zone_control_path", t.value.trim());
-    else if (t.id === "window_pause") put("window_pause", t.value.trim());
     else if (t.id === "show_name") put("show_name", t.checked, true);
     else if (t.id === "show_icons") put("show_icons", t.checked, true);
     else if (t.id === "show_settings") put("show_settings", t.checked, true);
