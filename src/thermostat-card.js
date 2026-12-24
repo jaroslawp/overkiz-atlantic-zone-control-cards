@@ -39,7 +39,7 @@
  *       data: { title: Guest, content: { type: custom:overkiz-atlantic-zone-control-thermostat-card, entity: climate.zone_control_guest, show_name: false } }
  */
 
-const ZT_VERSION = "61";
+const ZT_VERSION = "62";
 const ZT_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const ZT_DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const ZT_PROGRAMS = ["1", "2", "3", "4"];
@@ -1059,11 +1059,11 @@ class ZoneThermostatCard extends HTMLElement {
       case "info": this._toggleHistory(); return;
       case "hist-more": {
         // the same things as the card's chart: room temperature (the zone's thermometer; the climate entity would add its
-        // target high / low lines), comfort and eco temperatures, manual and on / off
+        // target high / low lines), comfort and eco temperatures, manual, on / off and the window pauses
         const m = this._mode() === "cooling" ? "cooling" : "heating";
         const en = this._ents || {};
         const ids = (this._isSystem ? [this._cfg.entity, ...this._zoneList()]
-          : [this._roomSensor() || this._cfg.entity, en[`comfort_${m}`], en[`eco_${m}`], en.derogation, en[`${m}_on`]]).filter(Boolean);
+          : [this._roomSensor() || this._cfg.entity, en[`comfort_${m}`], en[`eco_${m}`], en.derogation, en[`${m}_on`], this._cfg.window_pause]).filter(Boolean);
         this._closePopup();
         history.pushState(null, "", `/history?entity_id=${encodeURIComponent(ids.join(","))}`);
         window.dispatchEvent(new CustomEvent("location-changed", { bubbles: true, composed: true, detail: { replace: false } }));
