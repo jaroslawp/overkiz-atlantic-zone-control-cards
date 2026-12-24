@@ -291,5 +291,11 @@
  "{0} up": "{0} w górę",
  "{0}: pick a colour": "{0}: wybierz kolor",
  "· outside the card": "· poza kartą",
- "· target": "· zadana"
+ "· target": "· zadana",
+ "window open": "otwarte okno",
+ "Off, window open: {0}": "Wyłączone, otwarte okno: {0}",
+ "Window pause entity (optional)": "Encja pauzy okna (opcjonalnie)",
+ "e.g. input_text.window_pause": "np. input_text.window_pause",
+ "An entity that is not empty (or on) while an automation of yours keeps the zone off because a window is open: the history shows these pauses.": "Encja, która nie jest pusta (lub jest on), gdy Twoja automatyzacja trzyma strefę wyłączoną z powodu otwartego okna: historia pokazuje te pauzy.",
+ "since {0}": "od {0}"
 }
